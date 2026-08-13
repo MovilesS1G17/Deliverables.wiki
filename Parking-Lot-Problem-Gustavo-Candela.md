@@ -7,10 +7,8 @@ Welcomer | Interviewer | Conducted interview, extracted insights, podcast segmen
 [Team Member 4] | Interviewer | [Interview 4]
 [Team Member 5] | Interviewer | [Interview 5]
 
-<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Files &amp; Links</h2><ul style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><a href="https://claude.ai/chat/link-here">Interview Transcript - Google Drive</a></li><li><a href="https://claude.ai/chat/link-here">Interview Video - Google Drive</a></li><li><a href="https://claude.ai/chat/link-here">Podcast Segment - MP4</a></li><li><a href="https://claude.ai/chat/link-here">Journey Map PDF</a></li><li><a href="https://claude.ai/chat/link-here">Insights Document - Docx</a></li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Last Updated:</strong><span class="Apple-converted-space"> </span>August 12, 2026<br><strong>Status:</strong><span class="Apple-converted-space"> </span>Complete (awaiting team contributions for interviews 2-5)</p># Sprint 1 Deliverables: Gabriel Bohorquez Interview
+<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Files &amp; Links</h2><ul style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><a href="https://claude.ai/chat/link-here">Interview Transcript - Google Drive</a></li><li><a href="https://claude.ai/chat/link-here">Interview Video - Google Drive</a></li><li><a href="https://claude.ai/chat/link-here">Podcast Segment - MP4</a></li><li><a href="https://claude.ai/chat/link-here">Journey Map PDF</a></li><li><a href="https://claude.ai/chat/link-here">Insights Document - Docx</a></li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p style="caret-color: rgb(255, 255, 255); color: rgb(255, 255, 255); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>Last Updated:</strong><span class="Apple-converted-space"> </span>August 12, 2026<br><strong>Status:</strong><span class="Apple-converted-space"> </span>Complete (awaiting team contributions for interviews 2-5)</p># Sprint 1 Deliverables: Gabriel Bohorquez Interview by Gustavo Candela
 
-## Overview
-This page contains the complete deliverables for Gabriel Bohorquez's parking lot interview conducted on August 12, 2026.
 
 ---
 
@@ -22,14 +20,13 @@ This page contains the complete deliverables for Gabriel Bohorquez's parking lot
 **Date:** August 12, 2026  
 
 **Interviewee:** Gabriel Bohorquez (Student, 5 days/week parking user)  
-**Interviewer:** Welcomer
+**Interviewer:** Gustavo Candela
 
 [[Download transcript from Google Drive](https://drive.google.com/your-link-here)](https://drive.google.com/your-link-here) 
 
 ### 2. Interview Video/Audio
 **File:** Gabriel_Bohorquez_Interview_Video.mp4  
 **Format:** Video recording  
-**Size:** [size]  
 **Link:** [Link to Google Drive video]
 
 ---
@@ -112,17 +109,6 @@ The journey map captures 6 key stages in Gabriel's parking experience:
 - Campus wayfinding if parked in alternative lot
 - Learning that a reservation app exists could completely change behavior
 
----
-
-## Team Participation
-
-| Member | Role | Contribution |
-|--------|------|--------------|
-| Welcomer | Interviewer | Conducted interview, extracted insights, podcast segment, journey map |
-| [Team Member 2] | Interviewer | [Interview 2] |
-| [Team Member 3] | Interviewer | [Interview 3] |
-| [Team Member 4] | Interviewer | [Interview 4] |
-| [Team Member 5] | Interviewer | [Interview 5] |
 
 ---
 
@@ -136,5 +122,3 @@ The journey map captures 6 key stages in Gabriel's parking experience:
 
 ---
 
-**Last Updated:** August 12, 2026  
-**Status:** Complete (awaiting team contributions for interviews 2-5)
