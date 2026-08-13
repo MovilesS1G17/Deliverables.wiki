@@ -74,7 +74,7 @@ https://docs.google.com/document/d/1p_5WIksDxvjcyL2Xnp7a-fyVrMha4e8PJFlm2KKVMhk/
 
 **Title:** Gabriel Bohorquez Parking Journey  
 **Format:** PDF / Handwritten (photographed)  
-**Link:** [Link to journey map PDF/image]
+**Link:** [Link to journey map PDF/image](https://drive.google.com/file/d/1qgdixtSuxnu7H-Q5HcqaD_AGMj1A68jF/view?usp=sharing)
 
 **Description:**
 The journey map captures 6 key stages in Gabriel's parking experience:
