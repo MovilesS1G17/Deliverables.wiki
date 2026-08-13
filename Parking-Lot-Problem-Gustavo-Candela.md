@@ -63,7 +63,7 @@ https://docs.google.com/document/d/1p_5WIksDxvjcyL2Xnp7a-fyVrMha4e8PJFlm2KKVMhk/
 **Title:** Parking Lots - Gabriel Bohorquez Interview Summary  
 **Duration:** ~1 minute  
 **Format:** MP4 audio/video  
-**Link:** [Link to podcast mp4]
+**Link:** https://drive.google.com/file/d/10SdZiZz4Lf6NTQbQ0ZHJpc7TPrqXxQY5/view?usp=sharing
 
 **Transcript:**
 "In our research on parking challenges at Los Andes University, we interviewed Gabriel Bohorquez, a student who drives to campus five days a week. We discovered a central problem: the lack of real-time information. Gabriel leaves an hour and a half before class, hoping to find a spot in Edificio SD. But he never knows if there's actually space available. The result? He still arrives 10 minutes late to class. He told us: 'I only find spots after noon. Before that, SD is always full.' The issue isn't just a shortage of parking. It's uncertainty. Gabriel is willing to arrive early, but without real-time data, he's playing a guessing game. A mobile app showing live availability would be game-changing. He's even willing to pay 4,000 pesos per month for advance reservations. But Gabriel mentioned something critical: if people reserve spots and don't show up, the whole system collapses. That's why he suggests penalties for no-shows. For him, trust is fundamental: 'If someone reserves and doesn't come, they're taking my opportunity.' A clear lesson for designing our solution."
