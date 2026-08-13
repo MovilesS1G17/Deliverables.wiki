@@ -101,13 +101,5 @@ The journey map captures 6 key stages in Gabriel's parking experience:
 
 ---
 
-## Files & Links
 
-- [[Interview Transcript - Google Drive](https://claude.ai/chat/link-here)](link-here)
-- [[Interview Video - Google Drive](https://claude.ai/chat/link-here)](link-here)
-- [[Podcast Segment - MP4](https://claude.ai/chat/link-here)](link-here)
-- [[Journey Map PDF](https://claude.ai/chat/link-here)](link-here)
-- [[Insights Document - Docx](https://claude.ai/chat/link-here)](link-here)
-
----
 
