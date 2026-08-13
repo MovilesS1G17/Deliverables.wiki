@@ -11,7 +11,7 @@
 **Interviewee:** Gabriel Bohorquez (Student, 5 days/week parking user)  
 **Interviewer:** Gustavo Candela
 
-[[[Download transcript from Google Drive](https://drive.google.com/your-link-here)](https://drive.google.com/your-link-here) ](https://docs.google.com/document/d/1p_5WIksDxvjcyL2Xnp7a-fyVrMha4e8PJFlm2KKVMhk/edit?usp=sharing)
+https://docs.google.com/document/d/1p_5WIksDxvjcyL2Xnp7a-fyVrMha4e8PJFlm2KKVMhk/edit?usp=sharing
 
 ### 2. Interview Video/Audio
 **File:** Gabriel_Bohorquez_Interview_Video.mp4  
