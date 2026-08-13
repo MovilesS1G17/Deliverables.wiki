@@ -16,7 +16,7 @@
 ### 2. Interview Video/Audio
 **File:** Gabriel_Bohorquez_Interview_Video.mp4  
 **Format:** Video recording  
-**Link:** [Link to Google Drive video]
+**Link:** [[Link to Google Drive video]](https://drive.google.com/file/d/1_XknOf7JXNuHyTLSdFNWC_ZpKB5qWZCF/view?usp=sharing)
 
 ---
 
