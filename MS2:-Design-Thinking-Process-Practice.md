@@ -122,9 +122,11 @@ Interview Data
   | Insight 4 | The student would be willing to use an app that recommends food places on campus based on preferences and student reviews. | Because such an app would make it easier to discover new places while still feeling confident about her choice. | She shows openness and enthusiasm toward the idea, as long as the app provides trustworthy reviews and does not overemphasize commercial or overly popular restaurants. | A digitally open student who trusts recommendations from other students and seeks practical tools to improve her campus experience. |
 
 ## 5. Group Journey Maps
-*Based on our research, we developed two distinct journey maps.*
+*Based on our research, we developed journey maps for each problem area.*
+ 
 | Problem | Journey Map |
 | :--- |:--- |
+| **Parking Lot (Gustavo Candela)** | **Title:** Gabriel Bohorquez Parking Journey<br/><br/>**Format:** PDF / Handwritten (photographed)<br/><br/>**Link:** [Link to journey map PDF/image](https://drive.google.com/file/d/1qgdixtSuxnu7H-Q5HcqaD_AGMj1A68jF/view?usp=sharing)<br/><br/>**Description:** The journey map captures 6 key stages in Gabriel's parking experience:<br/>1. **Planning the Trip** - Waking up, realizing he has an 8:00 AM class (Anxiety, uncertainty)<br/>2. **Driving to Campus** - 30-40 min drive without parking information (Frustrated, no info)<br/>3. **Arriving at SD** - Reaches lot at 7:15 AM (Hopeful then stressed)<br/>4. **Searching for a Spot** - Queues or explores alternatives (Very frustrated, time pressured)<br/>5. **Parking & Walking** - Finally parks, walks to class (Relief + anxiety if far lot)<br/>6. **Reflection** - In class, frustrated about experience (Resignation, thinks "there must be a better way")<br/><br/>**Key Metrics:**<br/>- Wait time: 10-40 minutes<br/>- On-time arrival rate: 30%<br/>- Stress level arc: High → Higher → Peak → Relief → Frustration<br/>- Information gap: 100% (zero data until arrival)<br/><br/>**Opportunities Identified:**<br/>- Real-time app notification showing current lot status<br/>- Reserved spot confirmation to eliminate guesswork<br/>- Alternative lot ratings (security, lighting, distance)<br/>- Campus wayfinding if parked in alternative lot<br/>- Learning that a reservation app exists could completely change behavior |
 |||
 |||
 
@@ -137,6 +139,8 @@ Interview Data
 | Usuarios no confían en lotes alternativos por seguridad | 1. Sistema de ratings 2. Fotos del lote 3. Estadísticas de crímenes 4. Acompañantes | App muestra ratings de seguridad por lote (iluminación, cámaras, personal) |
 | Congestión severa en horas pico (8-10 AM) sin distribuir demanda | 1. Incentivos off-peak 2. Reservas obligatorias 3. Precios dinámicos 4. Shuttles | Sistema de reservas con precios dinámicos (más barato fuera de peak hours) |
 | Usuarios abusan de reservas sin penalizaciones | 1. Sistema de karma 2. Depósito refundable 3. Blacklist 4. Advertencias progresivas | App implementa penalizaciones progresivas (warning → ban → fee) y rewards por buen comportamiento |
+
+
 ## 7. Brainstorming Process
 **link
 
