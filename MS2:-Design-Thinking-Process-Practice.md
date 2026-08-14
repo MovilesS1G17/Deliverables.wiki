@@ -77,7 +77,7 @@ Interview Data
 | **Enrique Gomez** | Student | xxxx |
 | **Alejandro Abril** | Student | xxxx |
 | **David Caro** | Student | xxxx |
-| **Gustavo Candela** | Student | [Link to Podcast Segment Audio] (https://drive.google.com/file/d/10SdZiZz4Lf6NTQbQ0ZHJpc7TPrqXxQY5/view?usp=sharing) |
+| **Gustavo Candela** | Student | [Link to Interview](https://drive.google.com/file/d/10SdZiZz4Lf6NTQbQ0ZHJpc7TPrqXxQY5/view?usp=sharing) |
 | **Alejandro Charry** | Student | [Link to Interview](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/Interview_Alejandro_Charry.mp3) |
 
 ## 4. Methodology: What, How, Why, Who
