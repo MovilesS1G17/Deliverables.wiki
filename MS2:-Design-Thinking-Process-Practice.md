@@ -40,6 +40,35 @@
 
 <details>
   <summary><b>(David Caro)</b></summary>
+<html><head></head><body><h1>Estructura de Entrevista — Content Centralization</h1>
+<p><strong>Problema explorado:</strong> Las personas guardan contenido valioso (posts, reels, videos, hilos) en distintas redes sociales, pero con el tiempo ese contenido se pierde entre carpetas, likes, capturas de pantalla y apps distintas. Encontrarlo después se vuelve difícil o imposible.</p>
+<p><strong>Duración estimada:</strong> 20–25 minutos
+<strong>Formato:</strong> Semiestructurada (preguntas guía + espacio para profundizar según las respuestas)</p>
+<hr>
+<h2>1. Introducción (no puntuable, contexto para el entrevistado)</h2>
+<p>Antes de empezar, se le explica al entrevistado:</p>
+<ul>
+<li>Quiénes somos y qué estamos investigando (sin revelar la solución que ya tenemos en mente, para no sesgar sus respuestas).</li>
+<li>Que no hay respuestas correctas o incorrectas, solo nos interesa su experiencia real.</li>
+<li>Que la conversación se va a grabar (audio) solo para uso interno del equipo, y se pide consentimiento verbal.</li>
+</ul>
+<hr>
+<h2>2. Preguntas de caldeamiento (Rapport / Warm-up)</h2>
+
+# | Pregunta | Propósito
+-- | -- | --
+1 | Cuéntame un poco sobre ti: ¿qué haces en tu día a día y qué redes sociales usas más? | Conocer al entrevistado y su contexto general antes de entrar al tema.
+2 | ¿Cuánto tiempo dirías que pasas al día consumiendo contenido en redes sociales? | Establecer una línea base de exposición al problema (a mayor consumo, mayor probabilidad de haber vivido el problema).
+
+
+<hr>
+<h2>Notas para quien entrevista</h2>
+<ul>
+<li>Evitar preguntas cerradas tipo "¿te gustaría una app que...?" — sesgan la respuesta hacia la solución que ya tenemos en mente.</li>
+<li>Usar silencios: después de una respuesta corta, esperar un momento antes de repreguntar; muchas veces la persona añade detalle por sí sola.</li>
+<li>Repreguntar con "¿por qué?" o "cuéntame más" cuando la respuesta sea vaga, para llegar a situaciones concretas (necesarias para el punto 4 del MS2: identificar situaciones completas con metodología What–How–Why).</li>
+<li>Grabar toda la entrevista completa (no solo fragmentos) para poder generar después el resumen tipo podcast y el transcript individual que pide el MS2.</li>
+</ul></body></html>
 </details>
 
 <details>
