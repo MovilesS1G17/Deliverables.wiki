@@ -1,1 +1,0 @@
-# David Caro - Content Centralization Problem
