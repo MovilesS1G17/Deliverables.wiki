@@ -2,10 +2,10 @@
 | Member | Problem|
 | :--- | :--- |
 | **Enrique Gomez** | Carpooling |
-| **Alejandro Abril** | Bartering / Marketing |
+| **Alejandro Abril** | SMS Scams (Smishing) |
 | **David Caro** | Content Centralization |
 | **Gustavo Candela** | Parking Lot |
-| **Alejandro Charry** | University Gatronomic Offer |
+| **Alejandro Charry** | University Gastronomic Offer |
 
 
 ## 2. Individual Interview Structures 
@@ -16,6 +16,26 @@
 
 <details>
   <summary><b>(Alejandro Abril)</b></summary>
+
+  ### Interview Design — SMS Scams (Smishing)
+  **Objective:** To understand students' experiences with SMS scams (smishing), how they identify fraudulent messages, and what they would expect from a tool that helps detect them.
+
+  | Question | Purpose of the question |
+  |----------|-------------------------|
+  | Could you tell me a little about yourself? What do you do and how much do you use your phone daily? | To understand the interviewee's background and context. |
+  | Have you ever received a text message (SMS) that seemed suspicious or turned out to be a scam? | To confirm lived experience and open the central topic. |
+  | What did that message say, and what did you do when you received it? | To understand real behavior (for the "How"). |
+  | What made you suspect it (or what made you believe it was real)? | To identify warning signs he does/doesn't recognize. |
+  | Did you click on any link, reply, or give any information? What happened next? | To understand consequences and risk exposure. |
+  | How did you feel in that moment (before, during, and after)? | To capture the emotional dimension (for journey map). |
+  | Who did you talk to about this situation? Did you report the message to anyone (bank, carrier, authority)? | To understand support network and reporting channels. |
+  | What do you normally do when you get an SMS from an unknown number? | To identify habits and decision routine. |
+  | Do you know of any tool or method that helps you identify if a message is a scam? | To detect knowledge/tool gaps. |
+  | If there were an app or feature that helped you detect these messages before you act, what would you want it to do? | To explore expectations for the solution design. |
+
+  **Interviewee:** Julián (Student)  
+  **Interviewer:** Alejandro Abril
+
 </details>
 
 <details>
@@ -53,12 +73,12 @@ Interview Data
 
   | Question | Purpose of the question |
   |----------|-------------------------|
-  | Can you tell me a little about yourself? | To understand the person’s background (student, semester, faculty). |
+  | Can you tell me a little about yourself? | To understand the person's background (student, semester, faculty). |
   | How often do you eat on campus during the week? | To understand eating habits on campus. |
   | Where do you usually eat when you are at the university? | To identify commonly used food places. |
   | How do you usually decide where to eat on campus? | To understand the current decision-making process. |
-  | Do you feel there is enough variety in the university’s gastronomic offer? Why or why not? | To explore perceptions of diversity and satisfaction. |
-  | Have you ever wanted to try a new place on campus but didn’t know what to choose? | To identify pain points related to exploration. |
+  | Do you feel there is enough variety in the university's gastronomic offer? Why or why not? | To explore perceptions of diversity and satisfaction. |
+  | Have you ever wanted to try a new place on campus but didn't know what to choose? | To identify pain points related to exploration. |
   | How do you usually find out about new food places or meals at the university? | To understand current discovery channels. |
   | What information would you like to know before trying a new place (price, waiting time, reviews, menu, etc.)? | To identify key features for the app. |
   | Would you trust recommendations made by other students? Why? | To explore social influence and trust. |
@@ -75,7 +95,7 @@ Interview Data
 | Member | Role | Link Complete Interview |
 | :--- | :--- | :--- |
 | **Enrique Gomez** | Student | xxxx |
-| **Alejandro Abril** | Student | xxxx |
+| **Alejandro Abril** | Student | [Link to Interview (audio + transcript)](https://drive.google.com/drive/folders/1eE5CxWN4tBIyltftux8Yypof8b12TZtN?usp=drive_link) |
 | **David Caro** | Student | [Link to Interview](https://drive.google.com/file/d/1D7QkmC9oi-il82pchPq13MBdtkNc2usT/view?usp=sharing) |
 | **Gustavo Candela** | Student | [Link to Interview](https://drive.google.com/file/d/10SdZiZz4Lf6NTQbQ0ZHJpc7TPrqXxQY5/view?usp=sharing) |
 | **Alejandro Charry** | Student | [Link to Interview](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/Interview_Alejandro_Charry.mp3) |
@@ -90,13 +110,15 @@ Interview Data
 | Insight 3 | | | | |
 | Insight 4 | | | | |
 
-### Alejandro Abril (Bartering / Marketing)
-| Situation | What | Why | How | Who |
+### Alejandro Abril (SMS Scams / Smishing)
+*Interviewee: Julián*
+
+| Situation | What? | Why? | How? | Who? |
 |------------|------|------|------|------|
-| Insight 1 | | | | |
-| Insight 2 | | | | |
-| Insight 3 | | | | |
-| Insight 4 | | | | |
+| Insight 1 | Julián frequently receives SMS messages pretending to be from a delivery company, claiming a package is "on hold" and asking him to pay through a link. | Because scammers exploit the fear of losing a package and the urgency of a pending payment to pressure the victim into acting without thinking. | He doesn't click: he carefully checks the link and, noticing it doesn't contain the real company name after the "www" but random letters instead, identifies it as fake and ignores it. | A systems engineering student who uses his phone 3 to 5 hours a day and has strong technical judgment for spotting anomalies in URLs. |
+| Insight 2 | Julián's father did fall for a similar message: he entered his username and password on a fake page that mimicked a real login process. | Because the page visually imitated the real login process, and the father did not have the same level of technical suspicion nor carefully checked the link. | The family only realized afterward, when the page "wouldn't actually log in" — a late warning sign, by which point the damage (stolen credentials) was already done. | An older adult (Julián's father) who reused the same password across multiple accounts, increasing the impact of the theft. |
+| Insight 3 | After the incident, the family had to change all of the father's passwords, since he used a single password for everything. | Because they never reported the case to any entity (bank, carrier, authority) — the problem was resolved only within the family, reactively rather than preventively. | They handle the situation privately and quietly, without seeking outside help or filing a report, suggesting a lack of awareness of official reporting channels. | A typical Colombian family with no prior experience in digital security or fraud-reporting processes. |
+| Insight 4 | Nowadays Julián ignores SMS from unknown numbers by default, even though he acknowledges some could be legitimate and important messages (e.g., from a bank). | Because he doesn't trust his own ability (nor any existing tool) to quickly tell a real message from a fake one, so he prefers to avoid the risk entirely. | He applies a blanket rule of "avoid anything with links," sacrificing potentially useful messages to avoid falling for a scam — and asks for a feature that verifies the sender's number and automatically filters deceptive messages. | A digitally aware and cautious user who has already experienced the problem closely (through his father) and is actively looking for a reliable technological solution. |
 
 ### David Caro (Content Centralization)
 | Situation | What | Why | How | Who |
@@ -113,12 +135,13 @@ Interview Data
 | Insight 2: Security Perception Creates Lot Hierarchy (SD > Alternatives) | Gabriel strongly prefers Edificio SD over nearby parking alternatives. Even when full, alternatives feel unsafe because they require leaving car keys with staff or involve walking from remote locations. | Security is Gabriel's top concern—more significant than cost increases. The feeling of unsafety creates psychological friction and drives avoidance behavior. | The app could highlight security ratings for each lot (lit, camera coverage, staff presence, proximity). This removes the perception gap and makes alternatives viable without sacrificing safety peace-of-mind. | A security-conscious student who prioritizes safety over convenience and avoids uncertain or risky parking situations. |
 | Insight 3: Peak Hours (8-10 AM) Create Disproportionate Demand Concentration | Gabriel identifies 8:00 AM - 10:00 AM as the worst time to park. Before 12:00 PM, SD is almost always full; after 6:30 PM it opens up. | Classes are concentrated in early morning hours at Los Andes. This is a predictable, structural problem—not randomness. It's caused by academic schedule concentration, not random variation. | The app could use historical occupancy curves to show peak times and recommend off-peak parking. Dynamic pricing or reservation incentives could smooth demand by encouraging users to shift to off-peak hours. | A morning class attendee who is directly affected by predictable peak-hour congestion and could benefit from incentive-based demand management. |
 | Insight 4: Commitment & Fairness—Penalty System Must Be Enforced | Gabriel suggests a penalty system for users who reserve a spot and don't use it. He frames this as a fairness issue: if someone reserves and wastes the spot, they're stealing opportunity from others. | Gabriel understands tragedy-of-the-commons dynamics. The system only works if users honor reservations. Without enforcement, people abuse the system (reserve multiple spots, no-show), which collapses trust and utility. | Implement multi-tier penalties: warnings for first offense, reservation bans for second offense, higher fees for repeat offenders. Communicate compliance metrics ("95% of reservations today were honored") to build social proof and trust in system integrity. | A fair-minded, community-conscious user who recognizes that shared systems require accountability and is willing to accept penalties to maintain system integrity for everyone. |
+
 ### Alejandro Charry (University Gastronomic Offer)
 | Insight | What? | Why? | How? | Who? |
   |---------|-------|------|------|------|
   | Insight 1 | The student usually eats at the same well-known food places on campus and rarely tries new options. | Because she already knows what to expect from these places and does not have enough information or motivation to explore new options. Lack of visibility and guidance discourages her from trying something different. | She behaves in a routine-oriented way, choosing familiar chains and traditional restaurants. She seems cautious and avoids experimentation when it comes to food choices.| A psychology student in her ninth semester who spends a significant amount of time on campus and values certainty and familiarity in her daily decisions. |
   | Insight 2 | The student perceives that there is enough gastronomic offer at the university, but she is not aware of most available options. | Because there is no clear or centralized way to discover all the available food places, making it hard for her to explore beyond her usual choices. | She acknowledges the diversity in theory, but in practice feels disconnected from it. Her knowledge of food options is limited to a few places she already knows. | A senior university student who is aware that options exist but lacks tools to easily access or compare them. |
-  | Insight 3 | The student relies heavily on recommendations, reviews, and prices before deciding to try a new place to eat. | Because food decisions involve money, time, and expectations, and she wants to reduce the risk of having a bad experience. | She carefully evaluates information such as prices and other people’s opinions, showing a thoughtful and selective decision-making process. | A budget-conscious student who values peer opinions and uses social proof to guide her choices. |
+  | Insight 3 | The student relies heavily on recommendations, reviews, and prices before deciding to try a new place to eat. | Because food decisions involve money, time, and expectations, and she wants to reduce the risk of having a bad experience. | She carefully evaluates information such as prices and other people's opinions, showing a thoughtful and selective decision-making process. | A budget-conscious student who values peer opinions and uses social proof to guide her choices. |
   | Insight 4 | The student would be willing to use an app that recommends food places on campus based on preferences and student reviews. | Because such an app would make it easier to discover new places while still feeling confident about her choice. | She shows openness and enthusiasm toward the idea, as long as the app provides trustworthy reviews and does not overemphasize commercial or overly popular restaurants. | A digitally open student who trusts recommendations from other students and seeks practical tools to improve her campus experience. |
 
 ## 5. Group Journey Maps
@@ -127,7 +150,7 @@ Interview Data
 | Problem | Journey Map |
 | :--- |:--- |
 | **Parking Lot (Gustavo Candela)** | **Title:** Gabriel Bohorquez Parking Journey<br/><br/>**Format:** PDF / Handwritten (photographed)<br/><br/>**Link:** [Link to journey map PDF/image](https://drive.google.com/file/d/1qgdixtSuxnu7H-Q5HcqaD_AGMj1A68jF/view?usp=sharing)<br/><br/>**Description:** The journey map captures 6 key stages in Gabriel's parking experience:<br/>1. **Planning the Trip** - Waking up, realizing he has an 8:00 AM class (Anxiety, uncertainty)<br/>2. **Driving to Campus** - 30-40 min drive without parking information (Frustrated, no info)<br/>3. **Arriving at SD** - Reaches lot at 7:15 AM (Hopeful then stressed)<br/>4. **Searching for a Spot** - Queues or explores alternatives (Very frustrated, time pressured)<br/>5. **Parking & Walking** - Finally parks, walks to class (Relief + anxiety if far lot)<br/>6. **Reflection** - In class, frustrated about experience (Resignation, thinks "there must be a better way")<br/><br/>**Key Metrics:**<br/>- Wait time: 10-40 minutes<br/>- On-time arrival rate: 30%<br/>- Stress level arc: High → Higher → Peak → Relief → Frustration<br/>- Information gap: 100% (zero data until arrival)<br/><br/>**Opportunities Identified:**<br/>- Real-time app notification showing current lot status<br/>- Reserved spot confirmation to eliminate guesswork<br/>- Alternative lot ratings (security, lighting, distance)<br/>- Campus wayfinding if parked in alternative lot<br/>- Learning that a reservation app exists could completely change behavior |
-| | [Journey Map - Pending] |
+| **SMS Scams (Alejandro Abril)** | [Journey Map - Pending] |
 
 ## 6. PAS  
 ### Gustavo Candela (Parking Lot)
