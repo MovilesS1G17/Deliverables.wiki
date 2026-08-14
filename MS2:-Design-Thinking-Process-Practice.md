@@ -24,7 +24,7 @@
 
 <details>
   <summary><b>(Gustavo Candela)</b></summary>
-## Interview Data
+Interview Data
 
 ### 1. Interview Transcript
 **File:** Gabriel_Bohorquez_Interview_Transcript.txt  
@@ -40,6 +40,9 @@
 **File:** Gabriel_Bohorquez_Interview_Video.mp4  
 **Format:** Video recording  
 **Link:** [[Link to Interview video]](https://drive.google.com/file/d/1_XknOf7JXNuHyTLSdFNWC_ZpKB5qWZCF/view?usp=sharing)
+
+### 3. Interview Template
+**Link:** [[Link to Interview Template]](https://docs.google.com/document/d/1-gt01R4-8g-8QM9Q4U1E3PUHfCiFbALSXT0CSwZDmaw/edit?usp=sharing)
 </details>
 
 <details>
