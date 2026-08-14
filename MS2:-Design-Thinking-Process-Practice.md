@@ -59,7 +59,7 @@
 | **Alejandro Abril** | Student | xxxx |
 | **David Caro** | Student | xxxx |
 | **Gustavo Candela** | Student | xxxx |
-| **Alejandro Charry** | Student | xxxx |
+| **Alejandro Charry** | Student | [Link to Interview](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/Interview_Alejandro_Charry.mp3) |
 
 ## 4. Methodology: What, How, Why, Who
 
