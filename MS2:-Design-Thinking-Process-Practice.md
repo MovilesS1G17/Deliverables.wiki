@@ -40,35 +40,51 @@
 
 <details>
   <summary><b>(David Caro)</b></summary>
-<html><head></head><body><h1>Estructura de Entrevista — Content Centralization</h1>
-<p><strong>Problema explorado:</strong> Las personas guardan contenido valioso (posts, reels, videos, hilos) en distintas redes sociales, pero con el tiempo ese contenido se pierde entre carpetas, likes, capturas de pantalla y apps distintas. Encontrarlo después se vuelve difícil o imposible.</p>
-<p><strong>Duración estimada:</strong> 20–25 minutos
-<strong>Formato:</strong> Semiestructurada (preguntas guía + espacio para profundizar según las respuestas)</p>
-<hr>
-<h2>1. Introducción (no puntuable, contexto para el entrevistado)</h2>
-<p>Antes de empezar, se le explica al entrevistado:</p>
-<ul>
-<li>Quiénes somos y qué estamos investigando (sin revelar la solución que ya tenemos en mente, para no sesgar sus respuestas).</li>
-<li>Que no hay respuestas correctas o incorrectas, solo nos interesa su experiencia real.</li>
-<li>Que la conversación se va a grabar (audio) solo para uso interno del equipo, y se pide consentimiento verbal.</li>
-</ul>
-<hr>
-<h2>2. Preguntas de caldeamiento (Rapport / Warm-up)</h2>
-
-# | Pregunta | Propósito
--- | -- | --
-1 | Cuéntame un poco sobre ti: ¿qué haces en tu día a día y qué redes sociales usas más? | Conocer al entrevistado y su contexto general antes de entrar al tema.
-2 | ¿Cuánto tiempo dirías que pasas al día consumiendo contenido en redes sociales? | Establecer una línea base de exposición al problema (a mayor consumo, mayor probabilidad de haber vivido el problema).
-
-
-<hr>
-<h2>Notas para quien entrevista</h2>
-<ul>
-<li>Evitar preguntas cerradas tipo "¿te gustaría una app que...?" — sesgan la respuesta hacia la solución que ya tenemos en mente.</li>
-<li>Usar silencios: después de una respuesta corta, esperar un momento antes de repreguntar; muchas veces la persona añade detalle por sí sola.</li>
-<li>Repreguntar con "¿por qué?" o "cuéntame más" cuando la respuesta sea vaga, para llegar a situaciones concretas (necesarias para el punto 4 del MS2: identificar situaciones completas con metodología What–How–Why).</li>
-<li>Grabar toda la entrevista completa (no solo fragmentos) para poder generar después el resumen tipo podcast y el transcript individual que pide el MS2.</li>
-</ul></body></html>
+# Interview Structure — Content Centralization
+ 
+**Problem explored:** People save valuable content (posts, reels, videos, shorts) across different social media platforms, but over time that content gets lost among folders, likes, screenshots, and different apps. Finding it again later becomes tedious or even impossible. 
+---
+ 
+## 1. Introduction
+ 
+Before starting, explain to the interviewee:
+- Who we are and what we're researching (without revealing the solution we already have in mind, to avoid biasing their answers).
+- That there are no right or wrong answers, we're only interested in their real experience.
+---
+ 
+## 2. Warm-up questions 
+ 
+| # | Question | Purpose |
+|---|----------|---------|
+| 1 | Tell me a bit about yourself: what do you do day to day, and which social media platforms do you use the most? | Get to know the interviewee and their general context before diving into the topic. |
+| 2 | How much time would you say you spend per day consuming content on social media? | Establish a baseline of exposure to the problem (higher consumption increases the likelihood of having experienced it). |
+ 
+---
+ 
+## 3. Problem exploration questions
+ 
+| # | Question | Purpose |
+|---|----------|---------|
+| 3 | Tell me about the last time you saved something on social media because you found it useful or interesting (a video, a post, a recipe, a thread, etc.). What exactly did you do to save it? | Understand the problem through a concrete, recent experience rather than a hypothetical one. |
+| 4 | What app or method did you use to save it (favorites, collections, screenshots, notes, messaging it to yourself, etc.)? | Clarify specific aspects of their experience: identify the tools they currently use. |
+| 5 | Have you ever wanted to find something you saved again and couldn't? Tell me what happened. | Understand the problem — validate whether "content lost among folders" described in the idea is real for this person. |
+| 6 | What did you do at that moment? Did you search another way, give up, ask someone else? | Clarify specific aspects: understand the "recovery" strategies the person uses. |
+| 7 | How many different apps or places would you say you currently have content saved in? | Understand the problem — gauge the fragmentation/dispersion of saved content. |
+| 8 | When you save something, do you usually organize it in any way (folders, tags, categories)? Why or why not? | Understand the problem — identify whether the lack of organization is due to missing tools, time, or motivation. |
+| 9 | Have you ever gone back to saved content and actually used it for something (made that recipe, watched that video, used that idea)? | Clarify specific aspects — understand the gap between "saving" and "using" content. |
+| 10 | If you could change just one thing about how you save and find content on social media, what would it be? | Understand the problem from the interviewee's perspective, leaving room for insights the team hasn't anticipated. |
+ 
+---
+ 
+## 4. Closing questions
+ 
+| # | Question | Purpose |
+|---|----------|---------|
+| 11 | Is there anything else about this topic that I haven't asked about that you think is important to mention? | Provide open space for relevant information not covered by the guiding questions to surface. |
+ 
+---
+ **Interviewee:** Sakura (Student)  
+ **Interviewer:** David Caro
 </details>
 
 <details>
