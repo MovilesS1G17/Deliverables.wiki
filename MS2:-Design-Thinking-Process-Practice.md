@@ -24,6 +24,22 @@
 
 <details>
   <summary><b>(Gustavo Candela)</b></summary>
+## Interview Data
+
+### 1. Interview Transcript
+**File:** Gabriel_Bohorquez_Interview_Transcript.txt  
+**Duration:** ~26 minutes  
+**Date:** August 12, 2026  
+
+**Interviewee:** Gabriel Bohorquez (Student, 5 days/week parking user)  
+**Interviewer:** Gustavo Candela
+
+**Link:** [[Link to Interview Transcript]](https://docs.google.com/document/d/1p_5WIksDxvjcyL2Xnp7a-fyVrMha4e8PJFlm2KKVMhk/edit?usp=sharing)
+
+### 2. Interview Video/Audio
+**File:** Gabriel_Bohorquez_Interview_Video.mp4  
+**Format:** Video recording  
+**Link:** [[Link to Interview video]](https://drive.google.com/file/d/1_XknOf7JXNuHyTLSdFNWC_ZpKB5qWZCF/view?usp=sharing)
 </details>
 
 <details>
