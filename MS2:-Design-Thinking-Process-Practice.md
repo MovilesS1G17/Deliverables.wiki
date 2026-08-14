@@ -40,6 +40,7 @@
 
 <details>
   <summary><b>(David Caro)</b></summary>
+
 # Interview Structure — Content Centralization
  
 **Problem explored:** People save valuable content (posts, reels, videos, shorts) across different social media platforms, but over time that content gets lost among folders, likes, screenshots, and different apps. Finding it again later becomes tedious or even impossible. 
