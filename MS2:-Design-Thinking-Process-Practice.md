@@ -168,11 +168,11 @@ Interview Data
 
 ### David Caro (Content Centralization)
 | Situation | What | Why | How | Who |
-|------------|------|------|------|------|
-| Insight 1 | | | | |
-| Insight 2 | | | | |
-| Insight 3 | | | | |
-| Insight 4 | | | | |
+|-----------|------|-----|-----|-----|
+| Insight 1 | Sakura guarda un video de receta el día antes de la entrevista sin ningún tipo de organización. | Porque el contenido de formato corto (TikTok/Reels) va directo al grano y ella quiere tenerlo disponible para usarlo después. | Busca el contenido en la app, lo encuentra y simplemente le da "me gusta" o lo guarda en favoritos, sin clasificarlo por categoría ni carpeta. | Sakura Oquendo (estudiante, usuaria de TikTok e Instagram ~5-6h al día). |
+| Insight 2 | En vez de guardarlo en favoritos, Sakura envía un post/receta directamente a otra persona por WhatsApp. | Para asegurarse de que el contenido quede guardado en un lugar donde sabe que sí lo va a poder volver a encontrar, ya que confía más en poder filtrar la conversación de WhatsApp que en sus favoritos desorganizados. | Manda el contenido al chat de la persona con quien va a usarlo (ej. hacer la receta juntas) y luego, para recuperarlo, filtra la conversación por palabra clave (ej. "receta"). | Sakura Oquendo. |
+| Insight 3 | Sakura intenta encontrar un video que había guardado previamente y no lo logra. | Porque acumula contenido útil e inútil por igual, sin ningún orden, lo que hace que con el tiempo sea imposible ubicar algo específico entre tantos videos guardados. | Busca por unos 10 minutos, se frustra al no encontrarlo, y en vez de insistir vuelve a buscar contenido similar y lo guarda de nuevo — generando un ciclo de acumulación. | Sakura Oquendo. |
+| Insight 4 | Sakura nunca ha explorado si TikTok o Instagram le permiten organizar su contenido guardado en carpetas o categorías. | Porque no le ha dedicado tiempo a investigarlo, y por defecto simplemente guarda todo en el mismo lugar (favoritos) sin pensar en un sistema de organización. | Guarda todo sin clasificar, pero expresa que le encantaría poder separar el contenido por carpetas (ej. "útil" vs "no útil", o una carpeta específica de "recetas"). | Sakura Oquendo. |
 
 ### Gustavo Candela (Parking Lot)
 | Situation | What | Why | How | Who |
