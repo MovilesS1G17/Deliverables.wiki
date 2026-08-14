@@ -128,7 +128,7 @@ Interview Data
 |||
 |||
 
-## 6.PAS  
+## 6. PAS  
 ### Gustavo Candela (Parking Lot)
 
 | PROBLEM | ALTERNATIVES | SOLUTION |
@@ -137,10 +137,10 @@ Interview Data
 | Usuarios no confían en lotes alternativos por seguridad | 1. Sistema de ratings 2. Fotos del lote 3. Estadísticas de crímenes 4. Acompañantes | App muestra ratings de seguridad por lote (iluminación, cámaras, personal) |
 | Congestión severa en horas pico (8-10 AM) sin distribuir demanda | 1. Incentivos off-peak 2. Reservas obligatorias 3. Precios dinámicos 4. Shuttles | Sistema de reservas con precios dinámicos (más barato fuera de peak hours) |
 | Usuarios abusan de reservas sin penalizaciones | 1. Sistema de karma 2. Depósito refundable 3. Blacklist 4. Advertencias progresivas | App implementa penalizaciones progresivas (warning → ban → fee) y rewards por buen comportamiento |
-## 6. Brainstorming Process
+## 7. Brainstorming Process
 **link
 
-## 7. Prototype & Prototype Video
+## 8. Prototype & Prototype Video
 
 | **Prototype** | xxx |
 | :--- | :--- |
