@@ -196,7 +196,7 @@ Interview Data
 | Problem | Journey Map |
 | :--- |:--- |
 | **Parking Lot (Gustavo Candela)** | **Title:** Gabriel Bohorquez Parking Journey<br/><br/>**Format:** PDF / Handwritten (photographed)<br/><br/>**Link:** [Link to journey map PDF/image](https://drive.google.com/file/d/1qgdixtSuxnu7H-Q5HcqaD_AGMj1A68jF/view?usp=sharing)<br/><br/>**Description:** The journey map captures 6 key stages in Gabriel's parking experience:<br/>1. **Planning the Trip** - Waking up, realizing he has an 8:00 AM class (Anxiety, uncertainty)<br/>2. **Driving to Campus** - 30-40 min drive without parking information (Frustrated, no info)<br/>3. **Arriving at SD** - Reaches lot at 7:15 AM (Hopeful then stressed)<br/>4. **Searching for a Spot** - Queues or explores alternatives (Very frustrated, time pressured)<br/>5. **Parking & Walking** - Finally parks, walks to class (Relief + anxiety if far lot)<br/>6. **Reflection** - In class, frustrated about experience (Resignation, thinks "there must be a better way")<br/><br/>**Key Metrics:**<br/>- Wait time: 10-40 minutes<br/>- On-time arrival rate: 30%<br/>- Stress level arc: High → Higher → Peak → Relief → Frustration<br/>- Information gap: 100% (zero data until arrival)<br/><br/>**Opportunities Identified:**<br/>- Real-time app notification showing current lot status<br/>- Reserved spot confirmation to eliminate guesswork<br/>- Alternative lot ratings (security, lighting, distance)<br/>- Campus wayfinding if parked in alternative lot<br/>- Learning that a reservation app exists could completely change behavior |
-| **SMS Scams (Alejandro Abril)** | [Journey Map - Pending] |
+| **Content Centralization (David Caro)** | [Journey Map - Pending] |
 
 ## 6. PAS  
 ### Gustavo Candela (Parking Lot)
