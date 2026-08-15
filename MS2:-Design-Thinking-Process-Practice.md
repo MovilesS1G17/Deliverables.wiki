@@ -231,8 +231,8 @@ The brainstorming process was conducted using Miro.
 
 ## 8. Prototype & Prototype Video
 
-| **Prototype** | xxx |
+| **Prototype** | [Click here to try it!](https://stitch.withgoogle.com/projects/1851155036131834887)|
 | :--- | :--- |
-| **Prototype Video** | xxx |
+| **Prototype Video** | [Click here to watch!](https://youtu.be/thEvnGfLM-k) |
 
 
