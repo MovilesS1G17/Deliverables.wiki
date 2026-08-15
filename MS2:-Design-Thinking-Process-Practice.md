@@ -140,7 +140,7 @@ Interview Data
 
 | Member | Role | Link Complete Interview |
 | :--- | :--- | :--- |
-| **Enrique Gomez** | Student | xxxx |
+| **Enrique Gomez** | Student | [Link to Interview (audio + transcript)](https://drive.google.com/drive/folders/1AAytljEUNYAk3FFo9I34O2Z-z_tUPJZW?usp=drive_link) |
 | **Alejandro Abril** | Student | [Link to Interview (audio + transcript)](https://drive.google.com/drive/folders/1eE5CxWN4tBIyltftux8Yypof8b12TZtN?usp=drive_link) |
 | **David Caro** | Student | [Link to Interview](https://drive.google.com/file/d/1D7QkmC9oi-il82pchPq13MBdtkNc2usT/view?usp=sharing) |
 | **Gustavo Candela** | Student | [Link to Interview](https://drive.google.com/file/d/10SdZiZz4Lf6NTQbQ0ZHJpc7TPrqXxQY5/view?usp=sharing) |
