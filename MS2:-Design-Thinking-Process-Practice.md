@@ -12,6 +12,15 @@
 
 <details>
   <summary><b>(Enrique Gomez)</b></summary>
+
+| # | Question Asked (Original Spanish) | English Translation | Purpose of the Question |
+| :--- | :--- | :--- | :--- |
+| **1** | *"¿Cuál es tu medio principal de transporte para ir a la universidad y cuánto tiempo toma tu trayecto habitual?"* | "What is your primary mode of transportation to get to the university, and how long does your usual commute take?" | **Baseline & Context:** To get to know the interviewee's daily routine, understand their baseline logistical constraints, and identify inherent time-related pain points (e.g., buffering time for walking to campus buildings). |
+| **2** | *"¿Has utilizado alguna vez el carpooling o transporte compartido, ya sea informalmente en chats o mediante apps, para ir a la universidad?"* | "Have you ever used carpooling or shared transportation, either informally through chats or via apps, to go to the university?" | **Experience & Problem Mapping:** To determine the user's familiarity with the core problem space and uncover the specific edge cases (like late-night study sessions) that prompt them to seek alternative transportation. |
+| **3** | *"Si fueras a tomar uno de estos ride-sharings como Uber o DiDi... ¿crees que saber quién te está transportando de una manera precisa (como que fuera un estudiante) te daría más seguridad?"* | "If you were to take a ride-sharing service like Uber or DiDi... do you think knowing exactly who is transporting you (e.g., if they were a student) would give you more security?" | **Trust Evaluation:** To better understand how the interviewee currently evaluates safety and whether existing proxies for trust (like app ratings) are sufficient compared to verified peer identity. |
+| **4** | *"¿Qué es lo que más te preocupa cuando viajas en una de estas aplicaciones?"* | "What worries you the most when you travel using one of these applications?" | **Friction Identification:** To clarify specific aspects of their experience regarding physical safety, vulnerability during late hours, and what makes them feel secure once inside a vehicle. |
+| **5** | *"Si una aplicación de carpooling universitario existiera y te pidiera autenticación con un correo institucional... ¿crees que te daría una sensación de mayor seguridad y la usarías más que una normal?"* | "If a university carpooling application existed and required authentication with an institutional email... do you think it would give you a greater sense of security and you would use it more than a standard app?" | **Solution Validation & Trade-offs:** To evaluate the proposed solution's core value proposition (institutional identity validation) and reveal any hidden objections (such as logistical delays or routing inefficiencies). |
+
 </details>
 
 <details>
