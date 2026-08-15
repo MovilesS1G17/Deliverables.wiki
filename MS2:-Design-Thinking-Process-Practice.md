@@ -219,7 +219,7 @@ Interview Data
 
 
 ## 7. Brainstorming Process
-**link
+**link  https://miro.com/welcomeonboard/YkhtRDFPQUpmRm8ycENmMTg1Tk54Q2wvcUpOREh0dmFnK0NkTS80NVBtUTYzOUp1RmF0RUZFYjAwMU0zdHBUbWZLNWZObUc5QU5hakF1RHZnVDlBVnhSaGt0RUhYTEJ1Y3ppNVZsRlM0WmMrU21Ua0F4NFE5L3dJaW9GckgvMVpBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=849161158004
 
 ## 8. Prototype & Prototype Video
 
