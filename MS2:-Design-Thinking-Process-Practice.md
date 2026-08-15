@@ -148,6 +148,10 @@ Interview Data
 | **Unified Podcast** | [Click to listen](https://github.com/MovilesS1G17/Deliverables/raw/refs/heads/main/Sprint%201/MS2/Podcast%20Interviews.mp3) |
 | :--- | :--- |
 
+<audio controls>
+  <source src="https://github.com/MovilesS1G17/Deliverables/raw/refs/heads/main/Sprint%201/MS2/Podcast%20Interviews.mp3" type="audio/mpeg">
+</audio>
+
 | Member | Role | Link Complete Interview |
 | :--- | :--- | :--- |
 | **Enrique Gomez** | Student | [Link to Interview ](https://drive.google.com/drive/folders/1AAytljEUNYAk3FFo9I34O2Z-z_tUPJZW?usp=drive_link) |
