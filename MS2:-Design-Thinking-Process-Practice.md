@@ -145,7 +145,7 @@ Interview Data
 
 ## 3. Unified Podcast & Individual Interview Audio Files 
 
-| **Unified Podcast** | [Click to listen](https://github.com/MovilesS1G17/Deliverables/raw/blob/main/Sprint%201/MS2/Podcast%20Interviews.mp3) |
+| **Unified Podcast** | [Click to listen](https://github.com/MovilesS1G17/Deliverables/raw/refs/heads/main/Sprint%201/MS2/Podcast%20Interviews.mp3) |
 | :--- | :--- |
 
 | Member | Role | Link Complete Interview |
