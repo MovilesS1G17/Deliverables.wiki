@@ -149,12 +149,13 @@ Interview Data
 ## 4. Methodology: What, How, Why, Who
 
 ### Enrique Gomez (Carpooling)
+*Interviewee: Juan*
 | Situation | What | Why | How | Who |
 |------------|------|------|------|------|
-| Insight 1 | | | | |
-| Insight 2 | | | | |
-| Insight 3 | | | | |
-| Insight 4 | | | | |
+| Insight 1 |Juan relies on the TransMilenio system (J24 route) and has to leave his house at least 50 minutes early to ensure he gets to his specific university buildings on time. |Because his route on the Caracas trunk has many traffic lights and stops, and he needs a time buffer to walk from the station through crowded campus areas (like the ML building or the park) to his classroom. |He strictly manages his daily schedule and builds in a 10-15 minute time buffer to avoid arriving late due to the inherent delays of public transit. | A punctual university student who navigates a congested public transit route and prioritizes arriving on time for classes.|
+| Insight 2 |Juan has never used formal carpooling apps or informal ride-sharing groups, and his only shared ride was a spontaneous lift from a classmate.|Because his commute is already established via public transit, and he only needed a ride when studying for an exam until 8:00 PM made it convenient and necessary to accept a ride from a trusted peer. |A classmate who lived further north offered to drop him off a few blocks from his house, functioning as a personal favor rather than a planned arrangement. |A commuter who defaults to public transit but is open to riding with peers when it solves a specific edge-case problem, such as late-night safety or convenience. |
+| Insight 3 |When using commercial ride-hailing apps (Uber/DiDi), Juan relies entirely on high driver ratings (4.5 to 5 stars) to feel secure, though he rarely feels unsafe once inside the vehicle. |Because he uses the platform's rating system as a proxy for trust and reliability, replacing the need to know the driver personally. |He verifies the driver's score before accepting the ride; once physically inside the enclosed space of the car at night, his perception of security naturally increases. |A user who outsources his safety checks to algorithmic rating systems and feels a baseline level of comfort once safely inside a vehicle. |
+| Insight 4 |Juan would be open to using a .edu authenticated university carpool app, but his primary concern shifts from identity security to logistical efficiency and coordination. |Because while the institutional email solves the safety aspect, the shared nature of carpooling introduces new variables (matching schedules, picking up multiple people) that could delay his arrival. |He evaluates the proposed platform based on how well it would optimize time and manage route logistics to prevent delays, rather than just its security features. |A practical student who values his time just as much as his safety, viewing logistical friction as the main potential barrier to adopting a new transportation method. |
 
 ### Alejandro Abril (SMS Scams / Smishing)
 *Interviewee: Julián*
