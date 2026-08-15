@@ -220,14 +220,9 @@ Interview Data
 
 ## 7. Brainstorming Process
 
-<iframe
-    width="100%"
-    height="600"
-    src="https://miro.com/app/live-embed/uXjVHxjioTU=/?embedMode=view_only_without_ui&autoplay=true"
-    frameborder="0"
-    scrolling="no"
-    allowfullscreen>
-</iframe>
+The brainstorming process was conducted using Miro.
+
+👉 [Open the Brainstorming Board in Miro](https://miro.com/welcomeonboard/YkhtRDFPQUpmRm8ycENmMTg1Tk54Q2wvcUpOREh0dmFnK0NkTS80NVBtUTYzOUp1RmF0RUZFYjAwMU0zdHBUbWZLNWZObUc5QU5hakF1RHZnVDlBVnhSaGt0RUhYTEJ1Y3ppNVZsRlM0WmVRdjI5NnhMR2pwcnZoRi9NVXNyWWhQdGo1ZEV3bUdPQWRZUHQzSGl6V2NBPT0hdjE=?share_link_id=335260686882)
 
 ## 8. Prototype & Prototype Video
 
