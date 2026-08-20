@@ -25,7 +25,7 @@
 
   ### Empathy Map - Natalia Quiroga
 
-  <img width="600" alt="EmpathyMap_g candela" src="https://github.com/user-attachments/assets/4f62f2ba-ca60-423b-86bc-f66d40440dcc" />
+  <img width="800" alt="EmpathyMap_g candela" src="https://github.com/user-attachments/assets/4f62f2ba-ca60-423b-86bc-f66d40440dcc" />
 
 </details>
 
