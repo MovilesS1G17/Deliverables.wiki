@@ -22,9 +22,10 @@
 
 <details>
   <summary><b>Gustavo Candela (Natalia Quiroga)</b></summary>
+
   ### Empathy Map - Natalia Quiroga
 
-![Empathy Map Natalia Quiroga]
+
 <img width="1896" height="1325" alt="EmpathyMap_g candela" src="https://github.com/user-attachments/assets/4f62f2ba-ca60-423b-86bc-f66d40440dcc" />
 
 </details>
@@ -54,9 +55,10 @@
 
 <details>
   <summary><b>Persona 1: Natalia Quiroga</b></summary>
+
 ### Persona - Natalia Quiroga
 
-![Persona Natalia Quiroga]
+
 <img width="1527" height="1636" alt="PersonaMapg candela" src="https://github.com/user-attachments/assets/db143177-6d4a-47c4-826a-ad9c57b9d5c6" />
 
 
