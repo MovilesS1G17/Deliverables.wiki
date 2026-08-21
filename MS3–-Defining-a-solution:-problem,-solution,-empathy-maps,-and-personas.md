@@ -30,9 +30,12 @@
 </details>
 
 <details>
-  <summary><b>[Team Member 2]</b></summary>
-
+  <summary><b>David Caro (Sakura Oquendo)</b></summary>
   
+  ### Empathy Map - Sakura Oquendo
+
+  <
+
 </details>
 
 <details>
