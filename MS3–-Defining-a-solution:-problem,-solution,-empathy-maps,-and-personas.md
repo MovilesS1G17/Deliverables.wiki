@@ -41,11 +41,10 @@
 
 <details>
   <summary><b>Alejandro Abril (Alejandra Rodriguez)</b></summary>
-</details>
-   ### Empathy Map - Alejandra Rodriguez
+  ### Empathy Map - Alejandra Rodríguez
 
 <img width="847" height="529" alt="Empathy Map Alejandro Abril" src="https://github.com/user-attachments/assets/56080451-7960-4101-8b83-6f4aaa943d95" />
-
+</details>
 
 <details>
   <summary><b>[Team Member 4]</b></summary>
