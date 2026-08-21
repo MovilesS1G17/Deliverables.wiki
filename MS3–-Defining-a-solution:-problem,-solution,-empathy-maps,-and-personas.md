@@ -33,14 +33,19 @@
   <summary><b>David Caro (Sakura Oquendo)</b></summary>
   
   ### Empathy Map - Sakura Oquendo
+<img width="847" height="529" alt="Empathy Map Alejandro Abril" src="https://github.com/user-attachments/assets/c51fb917-de7a-48a2-a435-c1b271897006" />
 
   <img width="900" alt="Sakura Empathy Map" src="https://github.com/user-attachments/assets/a46db8b8-8f64-40b8-9982-4fb16efb9b99" />
 
 </details>
 
 <details>
-  <summary><b>[Team Member 3]</b></summary>
+  <summary><b>Alejandro Abril (Alejandra Rodriguez)</b></summary>
 </details>
+### Empathy Map - Alejandra Rodriguez
+
+<img width="847" height="529" alt="Empathy Map Alejandro Abril" src="https://github.com/user-attachments/assets/56080451-7960-4101-8b83-6f4aaa943d95" />
+
 
 <details>
   <summary><b>[Team Member 4]</b></summary>
