@@ -25,6 +25,8 @@
 
   ### Empathy Map - Natalia Quiroga
 
+  [**Full resolution image**](https://github.com/user-attachments/assets/4f62f2ba-ca60-423b-86bc-f66d40440dcc)
+
   <img width="800" alt="EmpathyMap_g candela" src="https://github.com/user-attachments/assets/4f62f2ba-ca60-423b-86bc-f66d40440dcc" />
 
 </details>
@@ -44,6 +46,8 @@
   <summary><b>Alejandro Abril (Alejandra Rodríguez)</b></summary>
 
   <h3>Empathy Map - Alejandra Rodríguez</h3>
+
+  [**Full resolution image**](ttps://github.com/user-attachments/assets/56080451-7960-4101-8b83-6f4aaa943d95)
 
   <img width="847" height="529" alt="Empathy Map - Alejandra Rodríguez" src="https://github.com/user-attachments/assets/56080451-7960-4101-8b83-6f4aaa943d95" />
 
