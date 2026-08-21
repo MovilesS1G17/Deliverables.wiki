@@ -34,6 +34,7 @@
   
   ### Empathy Map - Sakura Oquendo
 
+  (Full resolution image)[https://github.com/user-attachments/assets/a46db8b8-8f64-40b8-9982-4fb16efb9b99]
 
   <img width="900" alt="Sakura Empathy Map" src="https://github.com/user-attachments/assets/a46db8b8-8f64-40b8-9982-4fb16efb9b99" />
 
