@@ -33,7 +33,7 @@
   <summary><b>David Caro (Sakura Oquendo)</b></summary>
   
   ### Empathy Map - Sakura Oquendo
-<img width="847" height="529" alt="Empathy Map Alejandro Abril" src="https://github.com/user-attachments/assets/c51fb917-de7a-48a2-a435-c1b271897006" />
+
 
   <img width="900" alt="Sakura Empathy Map" src="https://github.com/user-attachments/assets/a46db8b8-8f64-40b8-9982-4fb16efb9b99" />
 
