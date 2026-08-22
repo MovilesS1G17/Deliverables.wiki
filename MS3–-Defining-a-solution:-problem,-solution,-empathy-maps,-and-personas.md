@@ -23,8 +23,7 @@ Many suggestions were made to enhance the purchasing, selling, and trading exper
 
 Then, we organized everything we could into manageable categories.
 
-<img width="685" height="884" alt="image" src="https://github.com/user-attachments/assets/dc9eac0f-17cd-45fa-be03-54aa9c974e51" />
-
+<img width="765" height="840" alt="image" src="https://github.com/user-attachments/assets/2dc41f42-041f-49e6-b620-7b47a29efdf7" />
 
 
 ---
