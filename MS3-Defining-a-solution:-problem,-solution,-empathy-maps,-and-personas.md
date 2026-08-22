@@ -25,13 +25,13 @@ Then, we organized everything we could into manageable categories.
 
 **Key Organization Insights**
 
-Ideas were grouped into four categories based on feasibility and impact:
-The rational choice: Ideas that are practical and achievable.
-* The most likely to delight: Ideas that would engage users the most.
-* The darling: The team’s favorite ideas.
-* The long shot: High-risk, high-reward ideas.
-* Post-it Voting was conducted, allowing each member to vote only 3 times.
-* The most voted ideas were selected for further development.
+Four categories were created from the ideas based on their impact and viability: Practical and attainable ideas are the sensible choice.
+
+C**oncepts that would most likely captivate users are the most likely to delight.**
+* The team's favorite concepts are the adorable.
+* High-risk, high-reward concepts are the long shot.
+* Each member was only able to vote three times via post-it voting.
+* The concepts that received the most votes were chosen for additional development.
 
 <img width="765" height="840" alt="image" src="https://github.com/user-attachments/assets/2dc41f42-041f-49e6-b620-7b47a29efdf7" />
 
