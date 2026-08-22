@@ -86,6 +86,11 @@
 </details>
 
 <details>
-  <summary><b>Persona 2: [Name of the persona 2]</b></summary>
+  <summary><b>Persona 2: Sakura Oquendo</b></summary>
+
+### Persona - Sakura Oquendo
+
+<img width="1522" height="1636" alt="Sakura Persona drawio" src="https://github.com/user-attachments/assets/143205c7-4c17-4100-b05c-aa7a5c1e260a" />
+
 
 </details>
