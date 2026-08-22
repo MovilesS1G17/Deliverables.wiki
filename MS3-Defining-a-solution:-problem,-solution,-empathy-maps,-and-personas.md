@@ -122,7 +122,10 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 </details>
 
 <details>
-  <summary><b>[Team Member 5]</b></summary>
+  <summary><b>Alejandro Charry (Naylin Añez)</b></summary>
+ <h3>Empathy Map - Naylin AñezA</h3>
+<img width="918" height="955" alt="image" src="https://github.com/user-attachments/assets/cdf6ab63-f5ab-4813-bf0d-472ac4c41020" />
+
 </details>
 
 
