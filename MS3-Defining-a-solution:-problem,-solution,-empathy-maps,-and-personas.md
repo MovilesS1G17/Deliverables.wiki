@@ -37,7 +37,7 @@ Four categories were created from the ideas based on their impact and viability:
 
 ### 3. Smart Features
 
-We started another brainstorming session focusing on smart features. These features were designed as direct solutions to some of the broader ideas.
+We began a new brainstorming session with an emphasis on smart features. These features were intended to directly address some of the more general concepts.
 
 
 ---
