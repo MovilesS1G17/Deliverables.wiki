@@ -2,7 +2,12 @@
 
 ## 1. Brainstorming Process
 
-*[Description of the brainstorming process, smart features considered, and all solutions generated]*
+To determine the best problem to work on for this sprint, our team used a systematic divergence and convergence method. To encourage creativity and avoid limiting ideas, we used the "Yes, and..." method.
+
+### 1. Diveregence: Unfiltered Ideation
+
+Many suggestions were made to enhance the purchasing, selling, and trading experiences for students. We also discussed solutions for Bogotá's other clothing issue. However, we ultimately decided to concentrate on the academic marketplace.
+
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5f0d05ea-0b75-4d1a-b853-586be7cadd96" />
 
