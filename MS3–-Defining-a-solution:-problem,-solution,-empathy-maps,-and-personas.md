@@ -18,6 +18,13 @@ Many suggestions were made to enhance the purchasing, selling, and trading exper
 * Ideas were free-flowing and unrestricted in the initial phase.
 * We focused on capturing a broad range of potential solutions.
 
+
+### 2. Convergence: Organizing and voting
+
+Then, we organized everything we could into manageable categories.
+
+
+
 ---
 
 ## 2. Problem Descriptions and the Decision
