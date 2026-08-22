@@ -54,7 +54,12 @@
 </details>
 
 <details>
-  <summary><b>[Team Member 4]</b></summary>
+
+  <summary><b>Enrique Gómez ( Juan )</b></summary>
+
+  <h3>Empathy Map - Juan</h3>
+
+
 </details>
 
 <details>
