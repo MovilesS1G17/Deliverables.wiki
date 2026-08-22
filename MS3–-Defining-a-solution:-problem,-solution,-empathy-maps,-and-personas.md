@@ -59,6 +59,7 @@
 
   <h3>Empathy Map - Juan Manuel Ramírez</h3>
 
+<img width="891" height="847" alt="image" src="https://github.com/user-attachments/assets/ff36a500-8668-41df-ad85-d4a033bd9a24" />
 
 
 </details>
