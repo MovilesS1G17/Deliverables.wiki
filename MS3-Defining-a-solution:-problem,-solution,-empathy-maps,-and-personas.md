@@ -8,6 +8,7 @@ To determine the best problem to work on for this sprint, our team used a system
 
 Many suggestions were made to enhance the purchasing, selling, and trading experiences for students. We also discussed solutions for Bogota's other clothing issue. However, we ultimately decided to concentrate on the academic marketplace.
 
+[**Full resolution image**](https://github.com/user-attachments/assets/c72a2640-98a8-46a8-b562-14ae62f44449)
 
 <img width="900" alt="image" src="https://github.com/user-attachments/assets/c72a2640-98a8-46a8-b562-14ae62f44449" />
 
