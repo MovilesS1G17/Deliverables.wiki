@@ -43,10 +43,11 @@ We began a new brainstorming session with an emphasis on smart features. These f
 <img width="954" height="839" alt="image" src="https://github.com/user-attachments/assets/8e7fd5cb-637a-4a0e-99aa-5f77b6a4a1c9" />
 
 **Important Smart Features**
- AI-powered search that reads the content inside files.
- automatic event-based grouping and tagging.
- detection of duplicates and recommendations for storage cleaning.
- Any app's share menu allows one-tap saving.
+
+* AI-powered search that reads the content inside files.
+* automatic event-based grouping and tagging.
+* detection of duplicates and recommendations for storage cleaning.
+* Any app's share menu allows one-tap saving.
 
 ---
 
