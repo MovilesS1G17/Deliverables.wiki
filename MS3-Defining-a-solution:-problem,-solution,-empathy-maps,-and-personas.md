@@ -34,7 +34,7 @@ Four categories were created from the ideas based on their impact and viability:
 * Each member was only able to vote three times via post-it voting.
 * The concepts that received the most votes were chosen for additional development.
 
-<img width="765" height="840" alt="image" src="https://github.com/user-attachments/assets/2dc41f42-041f-49e6-b620-7b47a29efdf7" />
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/2dc41f42-041f-49e6-b620-7b47a29efdf7" />
 
 ### 3. Smart Features
 
