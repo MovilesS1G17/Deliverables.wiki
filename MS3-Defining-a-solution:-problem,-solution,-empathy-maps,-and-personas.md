@@ -27,13 +27,17 @@ Then, we organized everything we could into manageable categories.
 
 Four categories were created from the ideas based on their impact and viability: Practical and attainable ideas are the sensible choice.
 
-C**oncepts that would most likely captivate users are the most likely to delight.**
-* The team's favorite concepts are the adorable.
+**Concepts that would most likely captivate users are the most likely to delight.**
+* The team's favorite concepts are the darling.
 * High-risk, high-reward concepts are the long shot.
 * Each member was only able to vote three times via post-it voting.
 * The concepts that received the most votes were chosen for additional development.
 
 <img width="765" height="840" alt="image" src="https://github.com/user-attachments/assets/2dc41f42-041f-49e6-b620-7b47a29efdf7" />
+
+### 3. Smart Features
+
+We started another brainstorming session focusing on smart features. These features were designed as direct solutions to some of the broader ideas.
 
 
 ---
