@@ -4,9 +4,9 @@
 
 To determine the best problem to work on for this sprint, our team used a systematic divergence and convergence method. To encourage creativity and avoid limiting ideas, we used the "Yes, and..." method.
 
-### 1. Diveregence: Unfiltered Ideation
+### 1. Divergence: Unfiltered Ideation
 
-Many suggestions were made to enhance the purchasing, selling, and trading experiences for students. We also discussed solutions for Bogotá's other clothing issue. However, we ultimately decided to concentrate on the academic marketplace.
+Many suggestions were made to enhance the purchasing, selling, and trading experiences for students. We also discussed solutions for Bogota's other clothing issue. However, we ultimately decided to concentrate on the academic marketplace.
 
 
 <img width="1851" height="749" alt="image" src="https://github.com/user-attachments/assets/c72a2640-98a8-46a8-b562-14ae62f44449" />
@@ -36,7 +36,20 @@ Then, we organized everything we could into manageable categories.
 
 ## 3. Solution Description
 
-*[General description of how the problem will be solved]*
+Our solution is a **mobile content centralization app** that lets users save, organize, and retrieve content from different social media platforms: TikTok, Instagram, and YouTube Shorts, in a single, unified library, instead of scattering it across multiple apps, screenshots, and chat conversations.
+ 
+**How it works:**
+ 
+When a user finds something they want to keep, they save it into the app using their phone's native **Share Sheet**, directly from TikTok, Instagram, or YouTube, no copy-pasting links, no manual re-uploading, and no reliance on scraping content from third-party platforms. The app automatically detects the source platform and pulls in a thumbnail and basic metadata.
+ 
+At the moment of saving, the user is given an **optional organization step**: they can drop the content into a folder (e.g., "Recipes," "University," "Fitness") and add quick tags, or they can simply hit "Save" and organize it later. This directly addresses the core tension we found in our interviews, users want their saved content structured, but they won't tolerate friction that slows down their scrolling habit in the moment.
+ 
+Once saved, all content lives in one **searchable library**, filterable by platform, folder, or tag, replacing the fragmented experience of checking TikTok favorites, Instagram saved posts, and YouTube playlists separately. A **cross-platform search bar** lets users find something using natural keywords, regardless of which app it originally came from, solving the "I know I saved this somewhere, but I can't find it" problem that came up repeatedly in our research.
+ 
+To support the course's connectivity and context-awareness requirements, the app also:
+- **Caches recently saved and frequently accessed content locally**, so users can browse their library and open saved items even without an internet connection (eventual connectivity).
+- **Optionally attaches location data** to saved content tied to physical places (e.g., a restaurant or travel recommendation), enabling users to browse saved content by location later on.
+Ultimately, the app turns an impulsive, disorganized "save now, sort never" habit into a structured personal library, without asking users to change how or how often they save content in the first place.
 
 ---
 
