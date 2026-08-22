@@ -55,9 +55,10 @@
 
 <details>
 
-  <summary><b>Enrique Gómez ( Juan )</b></summary>
+  <summary><b>Enrique Gómez ( Juan Manuel Ramírez )</b></summary>
 
-  <h3>Empathy Map - Juan</h3>
+  <h3>Empathy Map - Juan Manuel Ramírez</h3>
+
 
 
 </details>
