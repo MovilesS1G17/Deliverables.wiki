@@ -4,6 +4,9 @@
 
 *[Description of the brainstorming process, smart features considered, and all solutions generated]*
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5f0d05ea-0b75-4d1a-b853-586be7cadd96" />
+
+
 ---
 
 ## 2. Problem Descriptions and the Decision
