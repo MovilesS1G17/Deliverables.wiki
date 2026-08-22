@@ -12,6 +12,11 @@ Many suggestions were made to enhance the purchasing, selling, and trading exper
 <img width="1851" height="749" alt="image" src="https://github.com/user-attachments/assets/c72a2640-98a8-46a8-b562-14ae62f44449" />
 
 
+**Key Insights**
+
+* We explored multiple problem areas, including fraud detection and file centralization repositories.
+* Ideas were free-flowing and unrestricted in the initial phase.
+* We focused on capturing a broad range of potential solutions.
 
 ---
 
