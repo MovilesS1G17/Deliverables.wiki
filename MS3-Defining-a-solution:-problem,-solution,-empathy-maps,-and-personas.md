@@ -23,7 +23,7 @@ Many suggestions were made to enhance the purchasing, selling, and trading exper
 
 Then, we organized everything we could into manageable categories.
 
-Key Organization Insights
+**Key Organization Insights**
 
 Ideas were grouped into four categories based on feasibility and impact:
 The rational choice: Ideas that are practical and achievable.
