@@ -77,11 +77,9 @@
 
 ### Persona - Natalia Quiroga
 
+**Full resolution / Editable version:** [Link to Google Drive](https://drive.google.com/file/d/1TcuUqSkdEZxgdGedw5p07NgMG3I_x85e/view?usp=sharing)
 
 <img width="1527" height="1636" alt="PersonaMapg candela" src="https://github.com/user-attachments/assets/db143177-6d4a-47c4-826a-ad9c57b9d5c6" />
-
-
-**Full resolution / Editable version:** [Link to Google Drive](https://drive.google.com/file/d/1TcuUqSkdEZxgdGedw5p07NgMG3I_x85e/view?usp=sharing)
   
 </details>
 
@@ -89,6 +87,8 @@
   <summary><b>Persona 2: Sakura Oquendo</b></summary>
 
 ### Persona - Sakura Oquendo
+
+[**Full resolution image**](https://github.com/user-attachments/assets/143205c7-4c17-4100-b05c-aa7a5c1e260a)
 
 <img width="800" alt="Sakura Persona drawio" src="https://github.com/user-attachments/assets/143205c7-4c17-4100-b05c-aa7a5c1e260a" />
 
