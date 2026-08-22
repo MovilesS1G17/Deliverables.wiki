@@ -90,7 +90,6 @@
 
 ### Persona - Sakura Oquendo
 
-<img width="1522" height="1636" alt="Sakura Persona drawio" src="https://github.com/user-attachments/assets/143205c7-4c17-4100-b05c-aa7a5c1e260a" />
-
+<img width="800" alt="Sakura Persona drawio" src="https://github.com/user-attachments/assets/143205c7-4c17-4100-b05c-aa7a5c1e260a" />
 
 </details>
