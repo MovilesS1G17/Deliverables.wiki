@@ -15,35 +15,7 @@ Content Centralization is a mobile app that lets users save content from any pla
 <details>
   <summary><b>Analytics Persona: Camila Reyes - Product Analyst</b></summary>
 
-  ### Basic Info
-  
-
-  ### Demographics
-  
-
-  ### Persona Goals
-  
-
-  ### Needs & Expectations
-  
-
-  ### Desires & Motivations
-  
-
-  ### Why?
-  
-
-  ### Persona Pain Points
-  
-
-  ### Persona Environment
-
-  **Technical Ability:**
-  
-
-  **Devices:**
-  
-
+ 
 </details>
 
 ---
@@ -70,57 +42,7 @@ Content Centralization is a mobile app that lets users save content from any pla
 <details>
   <summary><b>Context Canvas: Content Centralization</b></summary>
 
-  **Problem:**
-  
-
-  **Solution Statement:**
-  
-
-  ---
-
-  **Personas + Features**
-
-  *Feature 1 - Persona 1:*
-  
-
-  *Feature 2 - Persona 2:*
-  
-
-  **Environmental Conditions:**
-  
-
-  **Constraints:**
-  
-
-  ---
-
-  **App**
-
-  *What other apps does the app talk to?*
-  
-
-  *What makes this app different?*
-  
-
-  *What information stays on the phone?*
-  
-
-  *What information needs to be queried from the phone?*
-  
-
-  **Constraints:**
-  
-
-  ---
-
-  **Backend Services**
-
-  *Name of the Service:*
-  - Purpose:
-  - Type of interface:
-
-  **Constraints:**
-  
+ 
 
 </details>
 
@@ -148,21 +70,5 @@ Content Centralization is a mobile app that lets users save content from any pla
 <details>
   <summary><b>VD Map - Data Sources per Business Question</b></summary>
 
-  | Business Question | Data Source | Obtainable via |
-  |---|---|---|
-  | 1. | | |
-  | 2. | | |
-  | 3. | | |
-  | 4. | | |
-  | 5. | | |
-  | 6. | | |
-  | 7. | | |
-  | 8. | | |
-  | 9. | | |
-  | 10. | | |
-
-  *(If you have a visual diagram, drag it here as an image)*
-
-  <img width="600" alt="VD Map" src="PASTE_IMAGE_URL_HERE" />
-
+ 
 </details>
