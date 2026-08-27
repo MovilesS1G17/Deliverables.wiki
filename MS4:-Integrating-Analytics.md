@@ -48,8 +48,9 @@ Content Centralization is a mobile app that lets users save content from any pla
 <details>
   <summary><b>Context Canvas: Content Centralization</b></summary>
 
+<img width="834" height="453" alt="image" src="https://github.com/user-attachments/assets/0dfae5b7-2c84-45e6-89b8-89a9aad48cb6" />
  
-
+> **Want to view the Context Canvas in better resolution?** [Click here to view the full-resolution image.](https://canva.link/eu54kxczga8z5ia)
 </details>
 
 ---
