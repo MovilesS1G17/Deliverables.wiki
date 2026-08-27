@@ -17,7 +17,7 @@ Content Centralization is a mobile app that lets users save content from any pla
 
 ### Analytics Persona - Gustavo Candela
 
-<img width="1522" height="1636" alt="Persona2 drawio" src="https://github.com/user-attachments/assets/55d801e8-10ea-4492-8c70-ad98a7677bee" />
+<img width="1522" height="1500" alt="Persona2 drawio" src="https://github.com/user-attachments/assets/55d801e8-10ea-4492-8c70-ad98a7677bee" />
 
   **Full resolution / Editable version:** [Link to Google Drive](https://drive.google.com/file/d/1_c6RAIGt6tctu2w53w_TxxmdZgMVLCCH/view?usp=sharing)
 
