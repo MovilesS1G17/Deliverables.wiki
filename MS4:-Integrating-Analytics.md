@@ -24,8 +24,10 @@ Content Centralization is a mobile app that lets users save content from any pla
 
 | # | Problem | Alternatives | Solution |
 |---|---------|---------------|----------|
-| 1 | | | |
-| 2 | | | |
+| # | Problem | Alternatives | Solution |
+|---|---------|--------------|----------|
+| 1 | Users accumulate saved content across social media platforms without organizing it, making useful content difficult to retrieve later. | 1. Organize content manually inside each social media app. 2. Send important posts through WhatsApp. 3. Save links in Notes or bookmarks. 4. Search for the content again when needed. | A centralized mobile library that lets users save content through the native Share Sheet and organize it using folders and tags. |
+| 2 | Users cannot efficiently find previously saved content because it is fragmented across different platforms and there is no unified search mechanism. | 1. Search separately in TikTok, Instagram, and YouTube. 2. Search WhatsApp conversations using keywords. 3. Maintain manual lists of saved links. 4. Search again for similar content when the original cannot be found. | A cross-platform search system that allows users to retrieve centralized saved content using keywords, tags, folders, and source-platform filters. |
 | 3 | | | |
 | 4 | | | |
 | 5 | | | |
@@ -52,8 +54,10 @@ Content Centralization is a mobile app that lets users save content from any pla
 
 | # | Question | Type |
 |---|----------|------|
-| 1 | | Type 1 |
-| 2 | | Type 2 |
+| # | Question | Type |
+|---|----------|------|
+| 1 | Which content categories are most frequently saved by users across TikTok, Instagram, and YouTube? | Type 2 |
+| 2 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
 | 3 | | Type 2 |
 | 4 | | Type 2 |
 | 5 | | Type 2 |
