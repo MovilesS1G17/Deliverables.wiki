@@ -59,12 +59,12 @@ Content Centralization is a mobile app that lets users save content from any pla
 
 | # | Question | Type |
 |---|----------|------|
-| 1 | Which content categories are most frequently saved by users across TikTok, Instagram, and YouTube? | Type 2 |
-| 2 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
+| 1 |  | Type 1 |
+| 2 | Which content categories are most frequently saved by users across TikTok, Instagram, and YouTube? | Type 2 |
 | 3 | What percentage of saved items are reopened by users within 7 days of saving them? | Type 2 |
 | 4 | How does search response time affect whether users find and reopen previously saved content? | Type 2 |
-| 5 | | Type 2 |
-| 6 | | Type 3 |
+| 5 |  | Type 2 |
+| 6 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
 | 7 | | Type 3 |
 | 8 | | Type 3 |
 | 9 | | Type 4 |
