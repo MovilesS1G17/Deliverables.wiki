@@ -36,7 +36,7 @@ Content Centralization is a mobile app that lets users save content from any pla
 | 4 | Users abandon organizing their saved content because creating folders or categories feels tedious in the moment. | 1. Organize everything in bulk once a month. 2. Use a single "miscellaneous" folder for everything. 3. Skip organizing entirely. | Suggest a folder automatically based on the type of content detected, so organizing takes one tap instead of manual setup. |
 | 5 | Users save content they never intend to revisit, cluttering their library and making genuinely useful saves harder to find. | 1. Periodically delete old saves manually. 2. Let saved content pile up indefinitely. 3. Use platform-native "archive" features. 4. Unsave items impulsively without reviewing them. | Surface a periodic "review your saves" prompt that highlights items untouched for a set period, letting users archive, delete, or re-tag them in bulk. |
 | 6 | Users hesitate to save content mid-scroll because switching apps or manually re-organizing later feels disruptive to their browsing flow. | 1. Save content anyway and organize it later (often never). 2. Skip saving and try to remember the content instead. 3. Rely on the platform's native "like" or "save" as a placeholder. 4. Take a screenshot to save quickly without leaving the app. | Enable one-tap saving via the native Share Sheet, so users can save without leaving the platform they're browsing, with organization happening automatically in the background. |
-| 7 | | | |
+| 7 | Users save content with the goal of revisiting it, but most of this content is not reopened because it does not bring itself back to users’ attention once it leaves their screens. | | |
 | 8 | | | |
 | 9 | | | |
 | 10 | | | |
