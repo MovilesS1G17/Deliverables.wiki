@@ -78,6 +78,6 @@ Content Centralization is a mobile app that lets users save content from any pla
   <summary><b>VD Map - Data Sources per Business Question</b></summary>
 
 ![VD-MAP](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD-MAP.jpg)
-_Review the full quality image at: https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD-MAP.jpg_
+_Review the full quality image at: https://drive.google.com/file/d/1-gE31ECJN1uLUJqlVebvqFL5XxQFcFH1/view?usp=sharing_
  
 </details>
