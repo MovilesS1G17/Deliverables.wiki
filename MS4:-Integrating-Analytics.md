@@ -66,8 +66,8 @@ Content Centralization is a mobile app that lets users save content from any pla
 | 5 | How many items does the average user save each week, and how many of those are never put in any folder or tagged? | Type 2 |
 | 6 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
 | 7 | Are users manually creating folders and moving saved content into them frequently enough to justify building an AI-powered auto-organization feature? | Type 3 |
-| 8 | | Type 3 |
-| 9 | | Type 4 |
+| 8 | Is there a relationship between the source platform of saved content (TikTok, Instagram, YouTube) and the likelihood that a user reopens it? | Type 3 |
+| 9 | Based on a user's saving and organizing behavior during their first two weeks, can we predict which users will abandon the app due to unorganized content accumulation? | Type 4 |
 | 10 | How does search response time affect whether users find and reopen previously saved content? | Type* |
 
 ---
