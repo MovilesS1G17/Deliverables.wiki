@@ -268,7 +268,7 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 
 ---
 
-## 8. Functional Scenarios
+# 8. Functional Scenarios
 
 | # | User Action | System Response | Execution Context |
 |---|---|---|---|
