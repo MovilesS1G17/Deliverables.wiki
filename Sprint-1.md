@@ -268,67 +268,20 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 
 ---
 
-# 8. Functional Scenarios
+## 8. Functional Scenarios
 
-## 8.1 Functional Scenario 1
-
-
-
----
-
-## 8.2 Functional Scenario 2
-
-
-
----
-
-## 8.3 Functional Scenario 3
-
-
-
----
-
-## 8.4 Functional Scenario 4
-
-
-
----
-
-## 8.5 Functional Scenario 5
-
-
-
----
-
-## 8.6 Functional Scenario 6
-
-
-
----
-
-## 8.7 Functional Scenario 7
-
-
-
----
-
-## 8.8 Functional Scenario 8
-
-
-
----
-
-## 8.9 Functional Scenario 9
-
-
-
----
-
-## 8.10 Functional Scenario 10
-
-
-
----
+| # | User Action | System Response | Execution Context |
+|---|---|---|---|
+| 1 | Natalia pastes a Pinterest link into the Save Content screen | The app pulls in the title, thumbnail, and source platform on its own | User has an internet connection and is logged in |
+| 2 | Natalia picks "Recipes" as the folder before saving | The item gets tagged with that folder and a "Saved to your library" screen confirms it | User already has at least one folder created |
+| 3 | Sakura saves a TikTok video without picking a folder | The item lands under "Unorganized" by default | User taps "Save without organizing" |
+| 4 | Sakura opens the Search tab and types "recipe" | Results come back from TikTok, Instagram, and YouTube saves, all in one list | User has saved content from at least two different platforms |
+| 5 | Juan Diego opens a saved YouTube tutorial from his library | An "Open Original" button appears, linking back to the source video | The source app or browser is installed on the device |
+| 6 | Juan Diego tries to save a link he already saved before | The app catches the match and warns: "This looks similar to something you already saved" | Duplicate detection is turned on |
+| 7 | Natalia adds tags like "pasta" and "dinner" while saving | Those tags get stored and become searchable later | User is on the Save Content screen |
+| 8 | A user swipes left on a saved item in their library | Quick actions show up: Edit, Move Folder, Delete | User is browsing their saved content library |
+| 9 | Gustavo, the analytics persona, opens the admin dashboard | Usage metrics show up: percent of content organized, most-used folders, search frequency | User has admin-level access |
+| 10 | Sakura hasn't opened a saved item in 30 days | The app resurfaces it with a notification: "You saved this a month ago, still relevant?" | The reminder feature is on and the item has sat untouched for 30+ days |
 
 # 9. Quality Scenarios
 
