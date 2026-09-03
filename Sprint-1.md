@@ -283,6 +283,8 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 | 9 | Gustavo, the analytics persona, opens the admin dashboard | Usage metrics show up: percent of content organized, most-used folders, search frequency | User has admin-level access |
 | 10 | Sakura hasn't opened a saved item in 30 days | The app resurfaces it with a notification: "You saved this a month ago, still relevant?" | The reminder feature is on and the item has sat untouched for 30+ days |
 
+---
+
 # 9. Quality Scenarios
 
 ## 9.1 Quality Scenario 1
