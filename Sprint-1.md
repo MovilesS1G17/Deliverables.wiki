@@ -276,8 +276,8 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 | 2 | Natalia picks "Recipes" as the folder before saving | The item gets tagged with that folder and a "Saved to your library" screen confirms it | User already has at least one folder created |
 | 3 | Sakura saves a TikTok video without picking a folder | The item lands under "Unorganized" by default | User taps "Save without organizing" |
 | 4 | Sakura opens the Search tab and types "recipe" | Results come back from TikTok, Instagram, and YouTube saves, all in one list | User has saved content from at least two different platforms |
-| 5 | Juan Diego opens a saved YouTube tutorial from his library | An "Open Original" button appears, linking back to the source video | The source app or browser is installed on the device |
-| 6 | Juan Diego tries to save a link he already saved before | The app catches the match and warns: "This looks similar to something you already saved" | Duplicate detection is turned on |
+| 5 | Natalia opens a saved YouTube tutorial from his library | An "Open Original" button appears, linking back to the source video | The source app or browser is installed on the device |
+| 6 | Sakura tries to save a link he already saved before | The app catches the match and warns: "This looks similar to something you already saved" | Duplicate detection is turned on |
 | 7 | Natalia adds tags like "pasta" and "dinner" while saving | Those tags get stored and become searchable later | User is on the Save Content screen |
 | 8 | A user swipes left on a saved item in their library | Quick actions show up: Edit, Move Folder, Delete | User is browsing their saved content library |
 | 9 | Gustavo, the analytics persona, opens the admin dashboard | Usage metrics show up: percent of content organized, most-used folders, search frequency | User has admin-level access |
