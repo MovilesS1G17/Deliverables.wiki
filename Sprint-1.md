@@ -727,7 +727,7 @@ The team used GitHub to coordinate, document, and track the work completed durin
 
 ## 14.1 Issues
 
-The Deliverables repository contains 21 completed issues related to the Sprint 1 artifacts, including research, PAS, Context Canvas, personas, empathy maps, VD Map, prototype, interviews, and Wiki documentation.
+The Deliverables repository contains 29 completed issues related to the Sprint 1 artifacts, including research, PAS, Context Canvas, personas, empathy maps, VD Map, prototype, interviews, and Wiki documentation.
 
 Each issue identifies a specific task and its responsible contributor. Issues were closed after the corresponding artifact was published or completed.
 
@@ -737,7 +737,7 @@ Each issue identifies a specific task and its responsible contributor. Issues we
 
 Sprint 1 focused on documentation and visual artifacts published in the GitHub Wiki. Therefore, the team did not use pull requests for the completed Wiki changes.
 
-For future changes in the Backend and Kotlin repositories, the team will create pull requests linked to their corresponding issues. Each pull request will be reviewed by at least one team member before being merged.
+For future changes in the Backend, Swift and Kotlin repositories, the team will create pull requests linked to their corresponding issues. Each pull request will be reviewed by at least one team member before being merged.
 
 ## 14.3 Project / Kanban Board
 
