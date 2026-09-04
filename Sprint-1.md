@@ -342,62 +342,113 @@ Ultimately, the application reduces the **"save → forget → search → fail �
 
 # 9. Quality Scenarios
 
-## 9.1 Quality Scenario 1
+## 9.1 Quality Scenario 1: Fast Search Results
 
-
-
----
-
-## 9.2 Quality Scenario 2
-
-
-
----
-
-## 9.3 Quality Scenario 3
-
-
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Performance |
+| **App Status and Context** | The user is logged in and has a library containing up to 5,000 saved items. |
+| **Changes in the Context** | The user searches for a keyword such as “recipe.” |
+| **System Reaction** | The application displays the first relevant search results in no more than 2 seconds under a stable internet connection. |
 
 ---
 
-## 9.4 Quality Scenario 4
+## 9.2 Quality Scenario 2: Offline Library Access
 
-
-
----
-
-## 9.5 Quality Scenario 5
-
-
-
----
-
-## 9.6 Quality Scenario 6
-
-
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Availability |
+| **App Status and Context** | The user has recently saved and opened content that is stored in the local cache. |
+| **Changes in the Context** | The device loses its internet connection. |
+| **System Reaction** | The application allows the user to browse cached items, folders, tags, thumbnails, and saved metadata without crashing, while clearly indicating that unavailable items require a connection. |
 
 ---
 
-## 9.7 Quality Scenario 7
+## 9.3 Quality Scenario 3: Reliable Content Saving
 
-
-
----
-
-## 9.8 Quality Scenario 8
-
-
-
----
-
-## 9.9 Quality Scenario 9
-
-
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Reliability |
+| **App Status and Context** | The user is logged in and opens the native Share Sheet from TikTok, Instagram, or YouTube. |
+| **Changes in the Context** | The user selects the application and confirms that they want to save shared content. |
+| **System Reaction** | The application saves the link, source platform, thumbnail, and available metadata exactly once, then confirms the operation within 3 seconds. |
 
 ---
 
-## 9.10 Quality Scenario 10
+## 9.4 Quality Scenario 4: Clear Saving Feedback
 
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Usability |
+| **App Status and Context** | The user is saving content through the Share Sheet. |
+| **Changes in the Context** | The saving process succeeds or fails. |
+| **System Reaction** | The application provides an understandable confirmation or error message, indicating whether the content was saved, the selected folder, and the next action the user can take. |
+
+---
+
+## 9.5 Quality Scenario 5: Duplicate Prevention
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Data Integrity |
+| **App Status and Context** | The user’s library already contains a saved item with the same link or highly similar metadata. |
+| **Changes in the Context** | The user attempts to save the same content again. |
+| **System Reaction** | The application detects the possible duplicate before creating a new entry and presents the existing item or asks the user whether they want to keep another copy. |
+
+---
+
+## 9.6 Quality Scenario 6: Privacy of Saved Content
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Privacy |
+| **App Status and Context** | The user has content stored in their personal library, including folders, tags, search history, and optional location data. |
+| **Changes in the Context** | Another user attempts to access the library without authentication. |
+| **System Reaction** | The application blocks access to private library information and requires the authenticated account owner to log in before displaying saved content. |
+
+---
+
+## 9.7 Quality Scenario 7: Secure Location Permission
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Security and Privacy |
+| **App Status and Context** | The user chooses to attach a location to a saved item. |
+| **Changes in the Context** | The application requests access to the device location. |
+| **System Reaction** | The application explains why location access is needed, requests permission through the operating system, and continues saving the item normally if permission is denied. |
+
+---
+
+## 9.8 Quality Scenario 8: Graceful Recovery from Connection Failure
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Fault Tolerance |
+| **App Status and Context** | The user is saving a link while connected to an unstable mobile network. |
+| **Changes in the Context** | The network connection fails before metadata can be retrieved from the source platform. |
+| **System Reaction** | The application preserves the shared link locally, informs the user that metadata will be completed later, and retries synchronization automatically when connectivity returns. |
+
+---
+
+## 9.9 Quality Scenario 9: Accessible Navigation
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Accessibility |
+| **App Status and Context** | A user navigates the application using screen-reader tools, larger text settings, or high-contrast mode. |
+| **Changes in the Context** | The user opens the library, searches for content, or uses folders and tags. |
+| **System Reaction** | The application exposes meaningful labels for interactive elements, supports scalable text without hiding content, and maintains sufficient visual contrast for primary actions and information. |
+
+---
+
+## 9.10 Quality Scenario 10: Scalable Library Organization
+
+| Field | Description |
+|---|---|
+| **Quality Attribute** | Scalability |
+| **App Status and Context** | The user has accumulated thousands of saved items distributed across folders, tags, and source platforms. |
+| **Changes in the Context** | The user filters the library by platform, folder, or tag. |
+| **System Reaction** | The application applies the selected filters and displays the corresponding content without freezing or causing noticeable delays longer than 2 seconds. |
 
 
 ---
