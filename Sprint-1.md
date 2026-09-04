@@ -723,42 +723,62 @@ A new brainstorming session was conducted with an emphasis on smart features.
 
 # 14. Repository Collaboration
 
-The team used GitHub to coordinate the work completed throughout the Sprint.
+The team used GitHub to coordinate, document, and track the work completed during Sprint 1. Since this sprint focused on documentation and visual artifacts, collaboration was mainly managed through GitHub Issues, the Deliverables Wiki, GitHub Projects, and the Sprint 1 milestone.
 
 ## 14.1 Issues
 
-The repository contains **21 completed issues**.
+The Deliverables repository contains 21 completed issues related to the Sprint 1 artifacts, including research, PAS, Context Canvas, personas, empathy maps, VD Map, prototype, interviews, and Wiki documentation.
 
-[**View GitHub Issues**](https://github.com/MovilesS1G17/Deliverables/issues)
+Each issue identifies a specific task and its responsible contributor. Issues were closed after the corresponding artifact was published or completed.
 
----
+[View GitHub Issues](https://github.com/MovilesS1G17/Deliverables/issues)
 
 ## 14.2 Pull Requests
 
+Sprint 1 focused on documentation and visual artifacts published in the GitHub Wiki. Therefore, the team did not use pull requests for the completed Wiki changes.
 
-
----
+For future changes in the Backend and Kotlin repositories, the team will create pull requests linked to their corresponding issues. Each pull request will be reviewed by at least one team member before being merged.
 
 ## 14.3 Project / Kanban Board
 
+The team uses the organization-level GitHub Project **Content Centralization Project** to centralize tasks from the Deliverables, Backend, Swift and Kotlin repositories.
 
+The Kanban board organizes work using the following workflow:
 
----
+- **Backlog:** Tasks that have not been prioritized.
+- **Ready:** Tasks available to be assigned.
+- **In progress:** Tasks currently being completed.
+- **In review:** Completed work awaiting review.
+- **Done:** Reviewed and completed tasks.
+
+Completed Sprint 1 issues are registered in the board under the **Done** status. Pending work is assigned to team members and tracked through the remaining workflow stages.
+
+[View Content Centralization Project](https://github.com/orgs/MovilesS1G17/projects/1)
 
 ## 14.4 Milestones
 
+The team uses the **Sprint 1** milestone in the Deliverables repository to group the issues and artifacts associated with this deliverable.
 
+The milestone includes completed work and remaining tasks, such as final documentation updates, scenario validation, the ethics video, and final consistency checks.
 
----
+[View Sprint 1 Milestone](https://github.com/MovilesS1G17/Deliverables/milestone/1)
 
 ## 14.5 Reviews and Approvals
 
+Before closing an issue, the team verifies that the related artifact is complete, readable, consistent with the selected problem and proposed solution, and correctly published in the Wiki.
 
+When review feedback is needed, it is recorded in the corresponding GitHub Issue. The responsible team member addresses the feedback before the issue is closed.
 
----
+## 14.6 Evidence of Contributions
 
-## 14.6 Squash and Merge Evidence
+The team maintains evidence of collaboration through:
 
+- Assigned GitHub Issues and their activity history.
+- Closed issues that document completed Sprint 1 tasks.
+- The Deliverables Wiki revision history.
+- The organization-level Kanban board.
+- The Sprint 1 milestone.
+- Comments and review feedback recorded in GitHub Issues.
 
 
 ---
