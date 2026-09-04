@@ -57,14 +57,69 @@ Ultimately, the app turns an impulsive, disorganized "save now, sort never" habi
 
 ---
 
-## 1.3 Revenue Model
+### 1.3 Revenue Model
 
+The application will use a **freemium subscription model**, allowing users to access the core content-centralization features for free while offering advanced organization and smart features through a paid premium plan.
 
+The goal of this model is to allow users to experience the main value of the application before deciding whether the additional productivity and automation features are worth paying for.
+
+#### Free Plan
+
+The free version will provide the essential functionality required to solve the main user problem:
+
+- Save content from supported platforms through the native Share Sheet.
+- Store content from TikTok, Instagram, and YouTube in a centralized library.
+- Create a limited number of folders.
+- Add tags to saved content.
+- Search saved content using basic keywords.
+- Filter content by platform, folder, or tag.
+- Access recently cached content when offline.
+
+This plan allows users to experience the main value proposition without requiring an initial payment.
+
+#### Premium Plan
+
+A monthly or annual subscription will unlock advanced features focused on automation, organization, and retrieval, including:
+
+- Unlimited folders and advanced organization options.
+- Smart search based on content metadata and descriptions.
+- Automatic folder and tag suggestions.
+- Duplicate and similar-content detection.
+- Advanced reminders for saved content that has not been revisited.
+- Extended offline storage and caching.
+- Advanced filters and organization tools.
+- Future AI-powered organization and search capabilities.
+
+#### Revenue Generation
+
+The primary source of revenue will be **recurring Premium subscriptions**. Instead of relying on advertising, the application will monetize users who obtain enough value from their personal content library to pay for more powerful organization and retrieval tools.
+
+This model aligns revenue generation with user value: as users save more content and their libraries become larger, advanced search, organization, and automation features become increasingly useful, creating an incentive to upgrade to Premium.
 
 ---
 
-## 1.4 Value Proposition
+### 1.4 Value Proposition
 
+**Content Centralization helps people turn scattered social media saves into an organized and searchable personal library.**
+
+Users frequently discover useful content on TikTok, Instagram, YouTube, and other platforms, but saving that content inside each individual application creates fragmented collections that become increasingly difficult to search and organize.
+
+Our application provides a single place where users can save content directly through their phone's native Share Sheet without interrupting their normal browsing experience.
+
+Instead of asking users to remember where something was saved, the application centralizes saved content and allows it to be retrieved using folders, tags, filters, source platforms, and search.
+
+The main value provided to users is:
+
+- **Centralization:** saved content from multiple platforms is available in one personal library.
+- **Easy retrieval:** users can search across their saved content instead of searching each social media platform individually.
+- **Low-friction saving:** content can be saved directly through the native Share Sheet without manually copying links or switching workflows.
+- **Flexible organization:** users can organize content using folders and tags immediately or save it first and organize it later.
+- **Automatic context:** the application keeps information such as the original platform, link, thumbnail, and relevant metadata.
+- **Reduced content loss:** locally stored metadata can preserve useful information even when the original post becomes unavailable.
+- **Smarter organization:** features such as folder suggestions and duplicate detection reduce the effort required to maintain a useful library.
+- **Content rediscovery:** reminders and categories such as "Not yet viewed" help users revisit useful content instead of forgetting about it after saving.
+
+Ultimately, the application reduces the **"save → forget → search → fail → search again"** cycle by transforming saved social media content into a structured personal knowledge library that is easier to organize, retrieve, and reuse.
 
 
 ---
