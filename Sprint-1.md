@@ -594,13 +594,7 @@ The concepts receiving the most votes were selected for further development.
 
 ---
 
-## 10.7 Final Decision
-
-
-
----
-
-## 10.8 Smart Features Brainstorming
+## 10.7 Smart Features Brainstorming
 
 A new brainstorming session was conducted with an emphasis on smart features.
 
@@ -784,7 +778,7 @@ The team maintains evidence of collaboration through:
 
 # 15. Ethics Video
 
-
+[Click to watch our final reflexion for SPRINT 1](https://youtu.be/gj893p8xuzc)
 
 ---
 
@@ -797,32 +791,3 @@ The team maintains evidence of collaboration through:
 | **MS4** | Integrating Analytics | [[MS4: Integrating Analytics]] |
 
 ---
-
-# Sprint 1 Final Checklist
-
-| Requirement | Status |
-|---|---|
-| Selected Problem | ✅ |
-| Proposed Solution | ✅ |
-| Revenue Model |  |
-| Value Proposition |  |
-| 10 PAS | ✅ |
-| Context Canvas | ✅ |
-| 2 Prospective Personas | ✅ |
-| Analytics Persona | ✅ |
-| At least 4 Empathy Maps | ✅ |
-| 14 Business Questions |  |
-| VD Map | ⚠️ Existing version |
-| 10 Functional Scenarios |  |
-| 10 Quality Scenarios |  |
-| Journey Map Evidence | ✅ |
-| Prototype | ✅ |
-| Prototype Video | ✅ |
-| Interview Evidence | ✅ |
-| GitHub Issues | ✅ |
-| MS3 consistency |  |
-| Ethics Video |  |
-| Project / Kanban |  |
-| Milestone |  |
-| Pull Request / Review Evidence |  |
-| Squash and Merge Evidence |  |
