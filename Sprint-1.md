@@ -314,9 +314,9 @@ Ultimately, the application reduces the **"save → forget → search → fail �
 
 <br>
 
-[**View VD Map in full resolution**](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD-MAP.jpg)
+[**View VD Map in full resolution**](https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD%20MAP%20(2).jpg)
 
-<img width="900" alt="VD Map - Data Sources per Business Question" src="https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD-MAP.jpg" />
+<img width="900" alt="VD Map - Data Sources per Business Question" src="https://github.com/MovilesS1G17/Deliverables/blob/main/Sprint%201/MS2/VD%20MAP%20(2).jpg" />
 
 </details>
 
