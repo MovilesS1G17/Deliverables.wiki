@@ -292,20 +292,19 @@ Ultimately, the application reduces the **"save → forget → search → fail �
 | # | Business Question | Type |
 |---|---|---|
 | **1** | Is the average content search response time below our target of 500ms across all supported devices? | Type 1 |
-| **2** | Which content categories are most frequently saved by users across TikTok, Instagram, and YouTube? | Type 2 |
-| **3** | What percentage of saved items are reopened by users within 7 days of saving them? | Type 2 |
-| **4** | How many of the saved items are filed into the automatically suggested folder vs. a user created or manually selected folder? | Type 2 |
-| **5** | How many items does the average user save each week, and how many of those are never put in any folder or tagged? | Type 2 |
-| **6** | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
-| **7** | Are users manually creating folders and moving saved content into them frequently enough to justify building an AI-powered auto-organization feature? | Type 3 |
-| **8** | Is there a relationship between the source platform of saved content (TikTok, Instagram, YouTube) and the likelihood that a user reopens it? | Type 3 |
-| **9** | Based on a user's saving and organizing behavior during their first two weeks, can we predict which users will abandon the app due to unorganized content accumulation? | Type 4 |
-| **10** | How does search response time affect whether users find and reopen previously saved content? | Type* |
-| **11** |  |  |
-| **12** |  |  |
-| **13** |  |  |
-| **14** |  |  |
-
+| **2** | What is the average time required to load the unified content library, and how does it vary across supported devices? | Type 1 |
+| **3** | Which content categories are most frequently saved by users across TikTok, Instagram, and YouTube? | Type 2 |
+| **4** | What percentage of saved items are reopened by users within 7 days of saving them? | Type 2 |
+| **5** | How many of the saved items are filed into the automatically suggested folder vs. a user created or manually selected folder? | Type 2 |
+| **6** | How many items does the average user save each week, and how many of those are never put in any folder or tagged? | Type 2 |
+| **7** | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Type 3 |
+| **8** | Are users manually creating folders and moving saved content into them frequently enough to justify building an AI-powered auto-organization feature? | Type 3 |
+| **9** | Is there a relationship between the source platform of saved content (TikTok, Instagram, YouTube) and the likelihood that a user reopens it? | Type 3 |
+| **10** | How frequently do users use folders and tags when saving content, and how does their usage affect subsequent content retrieval? | Type 3 |
+| **11** | Based on a user's saving and organizing behavior during their first two weeks, can we predict which users will abandon the app due to unorganized content accumulation? | Type 4 |
+| **12** | Which aggregated content categories and source-platform trends could be valuable to external content providers based on users' saving and retrieval behavior? | Type 4 |
+| **13** | How does users' organization behavior influence content retrieval, and which organization features should be prioritized to improve both user engagement and long-term retention? | Type5 |
+| **14** | How does search response time across different devices affect users' ability to retrieve and reopen previously saved content? | Type 5 |
 ---
 
 # 7. VD Map
