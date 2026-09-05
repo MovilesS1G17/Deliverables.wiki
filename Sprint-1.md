@@ -778,7 +778,7 @@ The team maintains evidence of collaboration through:
 
 # 15. Ethics Video
 
-[Click to watch our final reflexion for SPRINT 1](https://youtu.be/gj893p8xuzc)
+[Click to watch our final reflexion for SPRINT 1](https://youtu.be/gj893p8xuzc?si=RuiArs6C3uF1fRiA)
 
 ---
 
