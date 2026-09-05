@@ -266,7 +266,7 @@ Ultimately, the application reduces the **"save → forget → search → fail �
 
 [**Full resolution image**](<img width="2744" height="3224" alt="empathy_map_template_style_saved_short_videos" src="https://github.com/user-attachments/assets/6a433b06-fe88-4f35-b96e-14ea919a9bd5" />)
 
-<<img width="2744" height="3224" alt="empathy_map_template_style_saved_short_videos" src="https://github.com/user-attachments/assets/55e31225-af2e-4781-af52-b39f6a54db8d" />
+<<img width="528" height="621" alt="image" src="https://github.com/user-attachments/assets/11e9b3c6-0b8a-4266-aa4b-20e76a3933d0" />
 
 </details>
 
