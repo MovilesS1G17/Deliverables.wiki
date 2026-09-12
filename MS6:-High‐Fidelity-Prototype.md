@@ -16,7 +16,7 @@ Centralia is intentionally focused on short-form video. It is not a generic book
 
 <img width="1000" alt="Centralia-Design-Foundations" src="https://github.com/user-attachments/assets/06833f4a-27da-469d-aebf-22d1f5fbcdd0" />
 
-\n
+
 
 The visual system is designed to keep Centralia calm, focused, and easy to scan while the saved videos remain the main point of attention.
 
