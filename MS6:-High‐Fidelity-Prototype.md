@@ -12,3 +12,9 @@ Centralia is intentionally focused on short-form video. It is not a generic book
 
 ### Color Palette, fonts, icons and images
 
+[**Full resolution image**](https://github.com/user-attachments/assets/06833f4a-27da-469d-aebf-22d1f5fbcdd0)
+
+<img width="900" alt="Centralia-Design-Foundations" src="https://github.com/user-attachments/assets/06833f4a-27da-469d-aebf-22d1f5fbcdd0" />
+
+
+
