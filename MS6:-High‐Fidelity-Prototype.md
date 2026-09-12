@@ -32,5 +32,5 @@ The high-fidelity prototype applies these foundations across authentication, Lib
 
 Centralia uses a persistent five-item tab bar for Library, Search, Save, Folders, and Profile. Save is presented as a focused modal action, while detail screens use contextual back navigation to preserve the user’s previous search, filter, and scroll state. This structure gives users a predictable way to browse, save, organize, and rediscover videos without losing their place.
 
-## UI Prototype and navigational patterns
+## **3. UI Prototype and navigational patterns**
 
