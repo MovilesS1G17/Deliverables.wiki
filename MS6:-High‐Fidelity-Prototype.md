@@ -73,3 +73,37 @@ The Sign Up screen is the entry point for unauthenticated users. Its purpose is 
 ### Screen 2: Log in
 
 <img width="377" alt="Screen-2-Log-In" src="https://github.com/user-attachments/assets/8fadf258-7a17-4093-955b-a131715ee8c6" />
+
+### Purpose
+
+The Log In screen allows returning users to securely access their existing Centralia library. It provides both email/password authentication and fast sign-in options through Apple and Google.
+
+### User Flow
+
+1. Users reach this screen by selecting **Log In** from the Sign Up screen.
+2. The user enters their email address and password.
+3. The user can use the show/hide password control to confirm the password before submitting.
+4. Selecting **Log In** validates the entered information:
+   - Valid credentials authenticate the user and open the Library screen.
+   - Invalid or incomplete credentials show an inline error next to the relevant field.
+   - A loading state prevents duplicate submissions while authentication is in progress.
+5. Users can alternatively select **Continue with Apple** or **Continue with Google** to authenticate through the corresponding native provider.
+6. Selecting **Forgot password?** opens a password-reset flow. After submitting a valid email address, the user receives confirmation and returns to the Log In screen.
+7. Selecting **Create account** returns the user to Screen 1: Sign Up.
+8. If the user was redirected from a shared supported video link, successful authentication continues to the Save Short Video flow instead of the Library screen.
+
+### Design Decisions
+
+- **Focused authentication task:** The tab bar is hidden because users should complete authentication before accessing private saved content. This reduces distraction and makes the next action clear.
+- **Familiar form structure:** Email is placed before password, following common mobile authentication patterns. Clear field labels reduce ambiguity and support accessibility.
+- **Password visibility control:** The show/hide password icon gives users control and helps prevent typing errors without requiring them to re-enter their password.
+- **Strong visual hierarchy:** The black **Log In** button is the primary action because email/password is the main form flow. Secondary provider buttons are visually quieter but remain easy to find.
+- **Recovery path is always visible:** **Forgot password?** is positioned close to the password field, where users naturally look after encountering an authentication issue.
+- **Account creation remains available:** The “New to Centralia? Create account” prompt prevents users from reaching a dead end if they arrived at Log In without an existing account.
+- **Consistent visual language:** The warm `#FCFBF4` background, high-contrast black actions, rounded input fields, and Inter functional text match the Sign Up screen and create continuity across the onboarding experience.
+- **Privacy-oriented design:** Authentication is required before showing the user’s saved video library, ensuring that saved TikTok videos, Instagram Reels, and YouTube Shorts remain personal to each account.
+
+### Screen 3: Home Library
+
+<img width="377" alt="Screen-3-Home-Library" src="https://github.com/user-attachments/assets/d0e3ec3e-ad1c-474b-8104-4e5ad043ef45" />
+
