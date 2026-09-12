@@ -1,4 +1,4 @@
-# MS6 – Content Centralization
+# MS6 – Centralia
 
 ## **1. Value Proposition**
 
