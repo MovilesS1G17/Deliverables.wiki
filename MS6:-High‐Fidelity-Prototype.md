@@ -350,7 +350,7 @@ The Folder Detail screen allows users to browse, search, filter, and manage the 
 
 ### Screen 10: Smart Organization
 
-<img width="377" alt="Screen-10-Smart-Organization" src="https://github.com/user-attachments/assets/43399e69-9545-463f-991cde908db170e5" />
+<img width="377" alt="Screen-10-Smart-Organization" src="https://github.com/user-attachments/assets/0272540e-d951-4b2b-8b63-fd2c42e20735" />
 
 ### Purpose
 
