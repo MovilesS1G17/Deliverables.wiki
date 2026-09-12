@@ -1,1 +1,3 @@
-# MS6
+# MS6 - Content Centralization
+
+## **1. Value Proposition**
