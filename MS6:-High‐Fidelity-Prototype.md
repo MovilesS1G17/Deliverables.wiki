@@ -16,6 +16,7 @@ Centralia is intentionally focused on short-form video. It is not a generic book
 
 <img width="1000" alt="Centralia-Design-Foundations" src="https://github.com/user-attachments/assets/06833f4a-27da-469d-aebf-22d1f5fbcdd0" />
 
+
 The visual system is designed to keep Centralia calm, focused, and easy to scan while the saved videos remain the main point of attention.
 
 **Colour palette.** `#FCFBF4` is used as the main warm canvas to avoid the visual heaviness of a pure-white interface. Black is reserved for primary actions, active selections, and high-priority information, creating a clear visual hierarchy. Red is a semantic colour used only for irreversible actions, such as confirming account or content deletion, so it retains its warning meaning.
