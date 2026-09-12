@@ -38,4 +38,7 @@ Centralia uses a persistent five-item tab bar for Library, Search, Save, Folders
 
 <img width="1000" alt="Centralia-Short-Form-Prototype-V2" src="https://github.com/user-attachments/assets/82a391a7-04f5-40d2-b5b7-f0457a51103d" />
 
-### Page 1: Sign Up
+### Screen 1: Sign Up
+
+<img width="377" alt="Screen-1-Sign-Up" src="https://github.com/user-attachments/assets/adeaede8-0a7c-4702-9789-03c908b47683" />
+
