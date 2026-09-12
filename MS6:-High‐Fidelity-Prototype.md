@@ -40,6 +40,206 @@ Centralia uses a persistent five-item tab bar for Library, Search, Save, Folders
 
 <img width="1000" alt="Centralia-Short-Form-Prototype-V2" src="https://github.com/user-attachments/assets/82a391a7-04f5-40d2-b5b7-f0457a51103d" />
 
+### Supporting Sheets and Confirmations
+
+Supporting sheets and confirmations are used for focused tasks that support the main navigation flows without requiring users to leave their current screen. They keep the primary interface simple while providing enough space for editing, selecting, filtering, or confirming an action.
+
+### Supporting Sheets
+
+#### Folder Picker
+
+The Folder Picker appears when users select a folder while saving a video, moving a video, or changing a Smart Organization suggestion.
+
+**Flow:**
+
+1. The user opens the folder picker from the current screen.
+2. The user selects an existing folder, which applies the selection and returns to the previous screen.
+3. The user can select **New Folder** to create a new folder without losing their current save or organization draft.
+4. Selecting Cancel closes the sheet without changing the selected folder.
+
+**Design decisions:**
+
+- The sheet avoids forcing users to navigate away from an in-progress task.
+- The selected folder is clearly marked to reduce accidental assignment.
+- Creating a folder inside the picker supports uninterrupted organization.
+
+#### Create and Rename Folder
+
+The Create Folder sheet allows users to create a new collection, while the Rename Folder sheet updates an existing folder name.
+
+**Flow:**
+
+1. The user enters a folder name.
+2. The interface validates that the name is not empty and does not duplicate an existing folder.
+3. Selecting Save creates or updates the folder.
+4. Selecting Cancel dismisses the sheet without changes.
+
+**Design decisions:**
+
+- The task is intentionally small and focused on one field.
+- Inline validation prevents unclear or duplicate folder names.
+- The sheet keeps the user within the existing organization context.
+
+#### Tag Editor
+
+The Tag Editor allows users to add or remove tags from a saved short-form video.
+
+**Flow:**
+
+1. The user opens the editor from Save Short Video or Video Detail.
+2. Existing tags are displayed as removable chips.
+3. The user can enter a new tag or select a suggested tag.
+4. Selecting Save applies the changes; Cancel keeps the previous tag state.
+
+**Design decisions:**
+
+- Tags are optional metadata, so they are placed in a supporting sheet rather than the primary browsing experience.
+- Removable chips make the current selection visible and easy to edit.
+- Suggestions reduce typing effort and encourage consistent tag naming.
+
+#### Personal Note Editor
+
+The Personal Note Editor lets users add private context to a saved video.
+
+**Flow:**
+
+1. The user opens the editor from Save Confirmation or Video Detail.
+2. The user writes or updates a note.
+3. Selecting Save applies the note and returns to the original screen.
+4. Selecting Cancel returns without changes.
+
+**Design decisions:**
+
+- Notes are private to the user and separate from the original platform metadata.
+- The full-width text area supports longer thoughts without overcrowding Video Detail.
+- Saving and cancelling are explicit so users retain control over personal content.
+
+#### Search Filters and Sort
+
+Filter and Sort sheets help users refine Search and Folder Detail results.
+
+**Flow:**
+
+1. The user selects a filter or sort control.
+2. The sheet presents available options, such as platform, creator, folder, tags, date, or sorting order.
+3. Selecting Apply refreshes the results.
+4. Selecting Cancel preserves the previous result state.
+5. Active filters can be removed individually from the parent screen.
+
+**Design decisions:**
+
+- Filters are kept in sheets to avoid cluttering the main search and folder layouts.
+- Users can make multiple choices before committing them with Apply.
+- The parent screen preserves the selected query, filters, results, and scroll position.
+
+#### Edit Profile, Change Password, and Notification Preferences
+
+These sheets support account management from the Profile screen.
+
+**Flow:**
+
+1. The user selects the relevant settings row from Profile.
+2. The user updates their information, password, or preferences.
+3. Save applies form-based changes, while notification toggles save immediately.
+4. Back or Cancel returns to Profile.
+
+**Design decisions:**
+
+- Account settings are separated into focused tasks to avoid a crowded Profile screen.
+- Familiar form fields and native toggle patterns make each task predictable.
+- Password updates require clear validation and confirmation feedback.
+
+#### Forgot Password
+
+The Forgot Password sheet helps users recover access from the Log In screen.
+
+**Flow:**
+
+1. The user selects **Forgot password?**
+2. The user enters their email address.
+3. Selecting Submit sends a password-reset request.
+4. A confirmation message explains that reset instructions have been sent.
+5. The user returns to Log In.
+
+**Design decisions:**
+
+- Password recovery remains accessible without leaving the authentication context.
+- The sheet uses clear, reassuring copy because the user may already be experiencing friction.
+- The email field is validated before submission to prevent avoidable errors.
+
+### Confirmations
+
+Confirmations are reserved for actions that are destructive, disruptive, or could result in lost work. They use concise language, clearly identify the consequence, and always provide a neutral cancellation option.
+
+#### Discard Save Draft Confirmation
+
+This confirmation appears when a user tries to close Save Short Video after changing the URL, folder, tags, or note.
+
+**Flow:**
+
+1. The user selects Close or Cancel with unsaved changes.
+2. Centralia asks whether the draft should be discarded.
+3. Selecting **Discard** removes the draft and returns to the previous screen.
+4. Selecting **Keep Editing** closes the confirmation and preserves the draft.
+
+**Design decisions:**
+
+- The confirmation prevents accidental loss of a partially completed save action.
+- The safe option, **Keep Editing**, is visually neutral and easy to choose.
+- Destructive language is direct so users understand what will be lost.
+
+#### Delete Video Confirmation
+
+This confirmation appears when users select Delete from Video Detail.
+
+**Flow:**
+
+1. The user selects **Delete**.
+2. Centralia explains that the saved video will be removed from the library.
+3. Selecting the red **Delete Video** action removes the item.
+4. The user returns to the originating list and receives an Undo message.
+5. Selecting Cancel keeps the video unchanged.
+
+**Design decisions:**
+
+- Red is used only for the final irreversible confirmation, preserving its warning meaning.
+- The original Delete entry point does not need to be red because it is not the final commitment.
+- Undo provides a recovery path for accidental deletion.
+
+#### Delete Folder Confirmation
+
+This confirmation appears when users select Delete Folder from Folder Detail.
+
+**Flow:**
+
+1. The user selects **Delete Folder** from the overflow menu.
+2. Centralia explains that the folder will be removed, but its videos will move to Unorganized.
+3. Selecting the red confirmation action deletes the folder.
+4. Selecting Cancel keeps the folder unchanged.
+
+**Design decisions:**
+
+- The message clearly distinguishes deleting a folder from deleting its contents.
+- Moving videos to Unorganized protects the user’s saved library.
+- The confirmation prevents accidental loss of the folder structure.
+
+#### Sign Out Confirmation
+
+This confirmation appears after users select the black Sign Out button on Profile.
+
+**Flow:**
+
+1. The user selects **Sign Out**.
+2. Centralia asks the user to confirm the action.
+3. Selecting the red confirmation action signs the user out and returns them to Log In.
+4. Selecting Cancel keeps the user signed in.
+
+**Design decisions:**
+
+- The Profile Sign Out button is black because signing out is an intentional account action, not a destructive deletion.
+- The final confirmation button is red because it disrupts the active session and clears the authenticated navigation stack.
+- The confirmation reduces accidental sign-outs while keeping the action understandable.
+
 ### Screen 1: Sign Up
 
 <img width="377" alt="Screen-1-Sign-Up" src="https://github.com/user-attachments/assets/adeaede8-0a7c-4702-9789-03c908b47683" />
