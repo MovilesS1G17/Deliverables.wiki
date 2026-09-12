@@ -10,6 +10,8 @@ Centralia is intentionally focused on short-form video. It is not a generic book
 
 ## **2. UI/UX Desing**
 
+[**You can check out the figma file as well!**](https://www.figma.com/design/2LeBXCBsJbHcx04gZU96do/Centralia-High-Fidelity-Prototype?node-id=0-1&t=jyZ48xDcQnKoptQJ-1)
+
 ### Color Palette, fonts, icons and images
 
 [**Full resolution image**](https://github.com/user-attachments/assets/06833f4a-27da-469d-aebf-22d1f5fbcdd0)
