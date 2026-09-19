@@ -1,25 +1,35 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Value Proposition (Complemented)</h1>
+<blockquote>
+<p>Complements the basic value proposition defined in Sprint 1 by answering two questions:
+<strong>How do the Smart Features help generate value?</strong> and <strong>How do the CAS (Context-Aware System) features help generate value?</strong></p>
+</blockquote>
+<hr>
+<h2>1. Base Value Proposition</h2>
 <p><strong>Content Centralization turns scattered social media saves into one personal library that is organized, searchable and always reachable.</strong></p>
-<p>It breaks the cycle: <em>save → forget → search → fail → search again.</em></p>
-<hr>
-<h2>How the Smart Features generate value</h2>
-<p>They do the work the user would otherwise do by hand: classifying, recognizing and remembering. Saving was never the problem — organizing and retrieving was.</p>
+<p>The product exists to break the cycle our research exposed:</p>
+<blockquote>
+<p><strong>save → forget → search → fail → search again (or save a duplicate)</strong></p>
+</blockquote>
+<p>The real competition is not another app. It is the workarounds documented in the <strong>Alternatives</strong> column of our PAS: native bookmarks inside each platform, screenshots, and sending links to yourself on WhatsApp.</p>
+<h3>1.1 Core value pillars</h3>
 
-Smart Feature | Value generated
+Pillar | What the user gets
 -- | --
-Automatic metadata and platform detection | The item arrives already titled, illustrated and labeled. No manual data entry.
-Automatic folder suggestion | Organizing becomes one tap, so the library stays usable without discipline.
-Duplicate detection | A clean library the user can trust.
-Smart search by topic or description | Retrieval works the way memory works, not by exact title.
-"Not yet viewed" resurfacing | Saved content actually gets reopened instead of dying in the library.
+Centralization | One library instead of three separate "saved" tabs (TikTok, Instagram, YouTube)
+Retrieval | Cross-platform keyword search over everything saved
+Low-friction capture | Saving through the native Share Sheet, without breaking the scroll
+Flexible organization | Folders and tags, applied now or later ("save now, sort never" is respected)
+Automatic context | Thumbnail, title, caption and source platform captured for the user
+Loss prevention | A local snapshot survives if the original post is deleted
+Rediscovery | Saved content resurfaces instead of dying in the library
 
 
-<p><strong>In one line:</strong> Smart Features reduce effort; CAS features remove conditions. Together they stop the user from falling back to the screenshot and the WhatsApp message to themselves.</p>
+<p>Advertising was discarded on purpose: the product's core promise is <strong>less noise and less friction</strong>, and ads would work against the very problem we set out to solve.</p>
 <hr>
-<h2>Complemented statement</h2>
-<p>Value is created not when content is saved, but when it is <strong>successfully retrieved</strong>.
-<strong>Smart Features increase how often retrieval succeeds. CAS features increase the range of situations where it is possible at all.</strong></p></body></html><!--EndFragment-->
+<h2>6. Traceability</h2>
+<p>Interview evidence → Empathy Map and Journey Map → problems documented in the <strong>PAS</strong> → Smart and CAS features that answer them → <strong>Functional and Quality Scenarios</strong> that verify them → <strong>Business Questions and VD Map</strong> that measure them in production.</p>
+<p>Every value claim in this page can be traced back to a documented problem and forward to a measurable scenario. Nothing here is a feature that exists because it sounded good.</p></body></html><!--EndFragment-->
 </body>
 </html>
