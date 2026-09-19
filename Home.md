@@ -14,6 +14,6 @@ Welcome to the Deliverables wiki!
 | **MS3** | _Defining a Solution: Problem, Solution, Empathy Maps, and Personas_ | 🟩 **[[MS3 Defining a solution: problem, solution, empathy maps, and personas]]** |
 | **MS4** | _Integrating Analytics_ | 🟠 **[[MS4: Integrating Analytics]]** |
 | **MS6** | _High-Fidelity Prototype_ | 🟪 **[[MS6: High‐Fidelity Prototype]]** |
-| **MS7** | _Native Prototype_(IOS/KOTLIN) | 🟪 **[[MS7: Native Prototype]]** |
+| **MS7** | _Native Prototype_ (iOS/Kotlin) | 🟪 **[[MS7: Native Prototype]]** |
 
 
