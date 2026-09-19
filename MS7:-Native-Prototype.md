@@ -102,14 +102,15 @@ Interview evidence → Empathy Map and Journey Map → problems documented in th
  
 Every value claim in this page can be traced back to a documented problem and forward to a measurable scenario. Nothing here is a feature that exists because it sounded good.
 
+---
  
-## 7. Native Prototypes
+# Native Prototypes
 
 We used our high-fidelity prototype in Figma as the main reference for the native implementations. The Kotlin and iOS versions follow the same design and structure while being adapted to each platform.
 
 Here are the native prototypes:
 
-Kotlin (Android): [Prototype link](https://github.com/MovilesS1G17/Kotlin)
+Kotlin (Android): [Release link](https://github.com/MovilesS1G17/Kotlin)
 
-iOS (Swift): [Prototype link](https://github.com/MovilesS1G17/Centralia-iOS)
+iOS (Swift): [Release link](https://github.com/MovilesS1G17/Centralia-iOS/releases/tag/V1.0)
 
