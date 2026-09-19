@@ -31,9 +31,9 @@ The real competition is not another app. It is the workarounds documented in the
  
 ## 2. How the Smart Features Generate Value
  
-**Definition for the defense:** the Smart Features are the capabilities where the app performs work the user would otherwise have to do with their own memory, attention and manual effort — classifying, recognizing, connecting and recalling. Without them the product is a *storage box*. With them the product behaves like a *librarian*.
+**Definition for the defense:** the Smart Features are the capabilities where the app performs work the user would otherwise have to do with their own memory, attention and manual effort, classifying, recognizing, connecting and recalling. Without them the product is a *storage box*. With them the product behaves like a *librarian*.
  
-**The value logic:** our interviews showed that the bottleneck is not saving content — saving is already easy in every platform. The bottleneck is **organizing and retrieving it**. Any feature that removes manual organization effort converts saved content from dead weight into a usable asset, and that is where the perceived value is created.
+**The value logic:** our interviews showed that the bottleneck is not saving content, saving is already easy in every platform. The bottleneck is **organizing and retrieving it**. Any feature that removes manual organization effort converts saved content from dead weight into a usable asset, and that is where the perceived value is created.
  
 | Smart Feature | Pain it attacks (PAS) | Value generated | How we know it works |
 |---|---|---|---|
@@ -52,14 +52,14 @@ The real competition is not another app. It is the workarounds documented in the
  
 ## 3. How the CAS (Context-Aware System) Features Generate Value
  
-**Definition for the defense:** a Context-Aware System senses the situation the user is in — connectivity, location, time, the app they came from, the state of the device — and **adapts its behavior without being asked**. This is the dimension that makes the product genuinely *mobile* rather than a website in a phone-shaped frame.
+**Definition for the defense:** a Context-Aware System senses the situation the user is in connectivity, location, time, the app they came from, the state of the device and **adapts its behavior without being asked**. This is the dimension that makes the product genuinely *mobile* rather than a website in a phone-shaped frame.
  
-**The value logic:** our Journey Map shows that both saving and retrieval happen in movement — on the bus, in a store, in a kitchen, in the middle of a scroll session. If the app only works under perfect conditions (good signal, user with time, user with intention), it fails exactly at the moments the user needs it. CAS features protect the value proposition when the context is hostile.
+**The value logic:** our Journey Map shows that both saving and retrieval happen in movement, on the bus, in a store, in a kitchen, in the middle of a scroll session. If the app only works under perfect conditions (good signal, user with time, user with intention), it fails exactly at the moments the user needs it. CAS features protect the value proposition when the context is hostile.
  
 | Context dimension | Feature | Value generated | Evidence in the wiki |
 |---|---|---|---|
 | **Source application** | Native Share Sheet integration | Capture happens where the content lives, in two taps, without leaving the platform; the app knows the origin automatically | Functional Scenario: save from TikTok/IG/YouTube |
-| **Connectivity** | Local cache of the recent and most used library | The library remains browsable with no signal — value is delivered offline | Quality Scenario 2 (Availability) |
+| **Connectivity** | Local cache of the recent and most used library | The library remains browsable with no signal, value is delivered offline | Quality Scenario 2 (Availability) |
 | **Connectivity loss** | Link preserved and retried when connection returns | The user never loses a save because of a bad network; metadata completes itself later | Quality Scenario 8 (Fault Tolerance) |
 | **Content persistence** | Local snapshot of thumbnail, title and caption | The saved item outlives the original post being deleted or made private | PAS #8 |
 | **Physical location** (optional) | Location attached to place-related content | A saved restaurant or store stops being a link and becomes something actionable when the user is near it | Quality Scenario 7 (permission explained and optional) |
