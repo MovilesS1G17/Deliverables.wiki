@@ -101,3 +101,15 @@ Advertising was discarded on purpose: the product's core promise is **less noise
 Interview evidence → Empathy Map and Journey Map → problems documented in the **PAS** → Smart and CAS features that answer them → **Functional and Quality Scenarios** that verify them → **Business Questions and VD Map** that measure them in production.
  
 Every value claim in this page can be traced back to a documented problem and forward to a measurable scenario. Nothing here is a feature that exists because it sounded good.
+
+ 
+7. Native Prototypes
+
+We used our high-fidelity prototype in Figma as the main reference for the native implementations. The Kotlin and iOS versions follow the same design and structure while being adapted to each platform.
+
+Here are the native prototypes:
+
+Kotlin (Android): [Prototype link](https://github.com/MovilesS1G17/Kotlin)
+
+iOS (Swift): [Prototype link](https://github.com/MovilesS1G17/Centralia-iOS)
+
