@@ -5,6 +5,7 @@ Welcome to the Deliverables wiki!
 | Sprint | Focus | Link |
 | --- | --- | --- |
 | **Sprint 1** | _Solution Context and Design_ | 🟥 **[[Sprint 1]]** |
+| **Sprint 2** | _App Implementation_ | 🟥 **[[Sprint 2]]** |
 
 ## Micro Sprints
 
