@@ -65,7 +65,7 @@
 ### Alejandro Abril: layered architecture and Observer
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Presentation[Presentation layer]
     UI[SwiftUI SearchView / Compose SearchScreen]
     VM[iOS @Observable / Android StateFlow SearchViewModel]
