@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- |
 | BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David | [TODO] |
 | BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | [TODO] |
-| BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | [TODO] |
+| BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares `video_saved` with `video_opened` or `playback_requested` for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android. |
 | BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO] |
 | BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | [TODO] |
 
@@ -58,9 +58,38 @@
 | --- | --- | --- | --- | --- | --- |
 | MVVM | Repository | David | [TODO] | [TODO: diagram path/link] | [TODO] |
 | Client-server REST | Facade | Enrique | [TODO] | [TODO: diagram path/link] | [TODO] |
-| Layered architecture | Observer | Alejandro Abril | [TODO] | [TODO: diagram path/link] | [TODO] |
+| Layered architecture | Observer | Alejandro Abril | Presentation (`SearchView` / `SearchScreen`) → state holder (`SearchViewModel`) → domain repository interfaces → data implementations (`APISearchHistoryRepository` on iOS; local `MockSearchHistoryRepository` on Android) → FastAPI routes and PostgreSQL where the API is used. SwiftUI observes iOS `@Observable` state; Android Compose collects `StateFlow` with `collectAsStateWithLifecycle`. Android `LibraryRevisions` also publishes library changes via `StateFlow`. | [Layered architecture and Observer diagram](#alejandro-abril-layered-architecture-and-observer) | Separating presentation, domain contracts and data access keeps screens independent of API/storage details. Observable state updates the UI after loading, searching or library changes without screens polling repositories; Android's local search history is shown as local until its API implementation exists. |
 | Pipe-and-filter | Factory | Gustavo | [TODO] | [TODO: diagram path/link] | [TODO] |
 | Event-driven architecture | Strategy | Alejandro Charry | [TODO] | [TODO: diagram path/link] | [TODO] |
+
+### Alejandro Abril: layered architecture and Observer
+
+```mermaid
+flowchart LR
+  subgraph Presentation[Presentation layer]
+    UI[SwiftUI SearchView / Compose SearchScreen]
+    VM[iOS @Observable / Android StateFlow SearchViewModel]
+    UI -->|user actions| VM
+    VM -.->|observed state; UI refresh| UI
+  end
+  subgraph Domain[Domain layer]
+    Contract[SearchHistoryRepository interface]
+  end
+  subgraph Data[Data layer]
+    IOSRepo[iOS APISearchHistoryRepository]
+    AndroidRepo[Android local MockSearchHistoryRepository]
+    APIClient[iOS APIClient]
+  end
+  subgraph Backend[Backend layer]
+    Route[FastAPI /v1/search-history]
+    DB[(PostgreSQL search_query)]
+  end
+  VM --> Contract
+  Contract -->|iOS live| IOSRepo --> APIClient --> Route --> DB
+  Contract -->|Android live today| AndroidRepo
+```
+
+**Rationale.** The arrows from the view model back to the screens represent state observation: SwiftUI tracks `@Observable` properties and Compose collects `StateFlow`. The repository interface isolates screen logic from the data source. The iOS live implementation reaches FastAPI and PostgreSQL; Android search history currently uses its local store, so the diagram does not claim an Android API call that is absent from the code.
 
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
@@ -83,7 +112,7 @@
 | Profile and sessions | Read/update profile, change password, device sessions, notification preferences, statistics and export | `/v1/me*` | David | David |
 | Video library | Create, list, read, update, soft-delete and restore a saved short | `/v1/videos*` | [TODO] | [TODO] |
 | Folders | Create, list, update and delete folders; move affected videos to Unorganized when needed | `/v1/folders*` | Gustavo | Gustavo |
-| Search history | Read, create and clear the user's recent searches | `/v1/search-history*` | Alejandro Abril | Alejandro Abril |
+| Search history | Read, record and clear recent searches; iOS uses the backend API, while Android currently persists recent searches locally | `/v1/search-history*` (iOS/backend); local JSON store (Android) | Alejandro Abril | Alejandro Abril |
 | Import pipeline | Detect supported URL, retrieve metadata, suggest tags and suggest a folder before saving | `/v1/imports/detect`, `/metadata`, `/tags`, `/folder-suggestion` | Alejandro Charry | Alejandro Charry |
 | External platform integration | Metadata and playable/embed source for TikTok, Instagram Reels and YouTube Shorts | Import routes and `GET /v1/videos/{id}/playback` | Enrique | Enrique |
 | Playback | Signed native stream when available, with platform embed fallback | `GET /v1/videos/{id}/playback`, `/v1/streams/{id}` | Enrique | Enrique |
@@ -95,7 +124,7 @@
 | --- | --- | --- |
 | Authentication | Verified email/password account and authenticated API access | David |
 | External service | Short metadata and playback integration for supported platforms | Enrique |
-| Sensor | Shake to undo deletion | Alejandro Abril |
+| Sensor | **Pending:** shake-to-undo is not implemented in either native app. Both apps currently provide a manual Undo action after deletion. | Alejandro Abril |
 | Context-aware | Time-of-day greeting | Gustavo |
 | Smart feature | Folder and tag suggestions during the import flow | Alejandro Charry |
 | Type 2 business questions | BQ2, BQ3, BQ4 and BQ5 through the analytics pipeline | Enrique, Alejandro Abril, Alejandro Charry and Gustavo |
