@@ -16,10 +16,6 @@
 
 ![Analytics pipeline](assets/sprint-2/analytics-pipeline.png)
 
-*[TODO: Add the final pipeline diagram. Show event capture, storage, processing and the report/dashboard layer.]*
-
-**Rationale.** [TODO: Explain the pipeline design, how both native apps feed the same analytics system and how analytics does not block the user flow.]
-
 ---
 
 ## 3. Architectural design
@@ -37,10 +33,6 @@ Analytics shares the same database but has its own path. Raw events, both server
 ### 3.2 Component interaction
 
 ![Component interaction](assets/sprint-2/component-interaction.png)
-
-*[TODO: Show the client layers, repository interfaces, API client and backend layers/communication.]*
-
-**Rationale.** [TODO]
 
 ### 3.3 Patterns and tactics
 
@@ -313,6 +305,9 @@ The following tactics connect each quality attribute with concrete implementatio
 | Context-aware | Time-of-day greeting | Gustavo |
 | Smart feature | Folder and tag suggestions during the import flow | Alejandro Charry |
 | Type 2 business questions | BQ2, BQ3, BQ4 and BQ5 through the analytics pipeline | Enrique, Alejandro Abril, Alejandro Charry and Gustavo |
+
+##5. Ethicss video
+[Click for the Ethic video of Sprint 2](https://youtu.be/xyyGG2gZsgY)
 
 ## Mobile app releases
 
