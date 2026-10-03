@@ -16,7 +16,7 @@
 | BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | [TODO] |
 | BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares `video_saved` with `video_opened` or `playback_requested` for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android. |
 | BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO] |
-| BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or just let it pile up, which was the main problem we found in Sprint 1. Every save from the iOS app goes through `POST /v1/videos`. If the user picks a folder or accepts the suggested one, the video is organised; if not, it lands in Unorganized. The backend logs each save as `video_saved`. Moving a video into a folder later from Library or Folders (`PATCH /v1/videos/{id}`) lowers the unorganised count. A high weekly count with most of it still unorganised means users are saving faster than they sort. |
+| BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or let it pile up, which was the main problem we found in Sprint 1. The backend computes it in `bq_weekly_saves` from analytics events. Every save from the app (`POST /v1/videos`) is logged as `video_saved`, together with whether it went into a folder and how many tags it has. A save counts as never organised when it had no folder and no tags and no later `video_updated` event added either one. The result gives the average and median saves per user per week and how many of those saves were never organised. A high weekly count where most saves stay unorganised means users are saving faster than they sort. |
 
 ---
 
@@ -98,16 +98,17 @@ flowchart TB
   subgraph Presentation[Presentation layer: iOS]
     View[SaveVideoView]
     VM[SaveVideoViewModel]
-    Screens[Library, Search, VideoDetail<br/>and Folders ViewModels]
+    Screens[Library, Search, Folders<br/>and FolderDetail ViewModels]
+    Detail[VideoDetailViewModel]
     View -->|shared URL| VM
   end
   subgraph Pipeline[Pipe-and-filter: import stages]
-    F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder] --> Sink[Create video]
+    F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder] --> Ready[Ready to save]
     F3 -.->|fails: empty tags| F4
-    F4 -.->|fails: no suggestion| Sink
+    F4 -.->|fails: no suggestion| Ready
   end
   subgraph Factory[Factory: client analytics events]
-    Make[ClientAnalyticsEvent factory methods<br/>screen_viewed, error_shown,<br/>play_started, play_failed]
+    Make[ClientAnalyticsEvent factory methods<br/>screenViewed, errorShown,<br/>playStarted, playFailed]
     Tracker[BatchingAnalyticsTracker<br/>batches of up to 100, retry with backoff]
     Make --> Tracker
   end
@@ -119,18 +120,18 @@ flowchart TB
   end
   VM -->|starts pipeline| F1
   Pipeline -.->|each stage calls| Imports
-  Sink --> Videos --> DB
-  Sink -.->|saved video| View
+  Ready -->|user confirms| Videos --> DB
   F1 -.->|invalid_url, unsupported_*| VM
-  Sink -.->|duplicate_video| VM
-  VM -->|error_shown| Make
-  Screens -->|screen_viewed, play_started, play_failed| Make
+  Videos -.->|duplicate_video| VM
+  VM -->|screen_viewed, error_shown| Make
+  Screens -->|screen_viewed, error_shown| Make
+  Detail -->|screen_viewed, play_started, play_failed| Make
   Tracker -->|async batch| Events --> DB
 ```
 
-**Rationale.** The pipeline subgraph is the save flow. `SaveVideoViewModel` starts it with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags, then a folder suggestion, and finally the video is created with `POST /v1/videos`. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect, metadata and create are required, so an error there goes back to the view model and the screen shows the backend message. Permanent errors such as `invalid_url` or `duplicate_video` don't offer a retry, since trying again would fail the same way. Tags and folder suggestion are optional: if one fails, the flow continues with an empty result and the video is still saved.
+**Rationale.** The pipeline subgraph is the save flow. `SaveVideoViewModel` starts it with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags and a folder suggestion. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect and metadata are required, so an error there goes back to the view model and the screen shows the backend message. Tags and folder suggestion are optional: if one fails, the flow continues with an empty result. When the user confirms, the video is created with `POST /v1/videos`. Permanent errors such as `invalid_url` or `duplicate_video` don't offer a retry, since trying again would fail the same way.
 
-The factory subgraph covers analytics. Screens never write event names or properties by hand. They call a factory method that returns a `ClientAnalyticsEvent` with a snake_case name and simple values, which is the format `POST /v1/analytics/events` accepts, and it keeps the client from sending events the server already records. `BatchingAnalyticsTracker` groups the events, sends them in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics branch shows the intended path.
+The factory subgraph covers analytics. Screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `POST /v1/analytics/events` accepts. All six screens send `screen_viewed` and `error_shown`, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics branch shows the intended path.
 
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
