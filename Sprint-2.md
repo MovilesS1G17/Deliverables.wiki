@@ -313,3 +313,10 @@ The following tactics connect each quality attribute with concrete implementatio
 | Context-aware | Time-of-day greeting | Gustavo |
 | Smart feature | Folder and tag suggestions during the import flow | Alejandro Charry |
 | Type 2 business questions | BQ2, BQ3, BQ4 and BQ5 through the analytics pipeline | Enrique, Alejandro Abril, Alejandro Charry and Gustavo |
+
+## Mobile app releases
+
+| Platform | Release |
+| --- | --- |
+| iOS | [Release](https://github.com/MovilesS1G17/Centralia-iOS/releases/tag/V2.0) |
+| Android (Kotlin) | [Release]() |
