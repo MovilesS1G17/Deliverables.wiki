@@ -126,7 +126,7 @@ The bottom row is analytics. Screens don't write event names or properties by ha
 | --- | --- | --- | --- | --- |
 | Authentication | Registration, email verification, resend code, login, password reset, device logout and logout everywhere | `/v1/auth/*` | David | David |
 | Profile and sessions | Read/update profile, change password, device sessions, notification preferences, statistics and export | `/v1/me*` | David | David |
-| Video library | Create, list, read, update, soft-delete and restore a saved short | `/v1/videos*` | Gustavo | [TODO] |
+| Video library | Create, list, read, update, soft-delete and restore a saved short | `/v1/videos*` | Gustavo | Gustavo |
 | Folders | Create, list, update and delete folders; move affected videos to Unorganized when needed | `/v1/folders*` | Gustavo | Gustavo |
 | Search history | Read, record and clear recent searches; iOS uses the backend API, while Android currently persists recent searches locally | `/v1/search-history*` (iOS/backend); local JSON store (Android) | Alejandro Abril | Alejandro Abril |
 | Import pipeline | Detect supported URL, retrieve metadata, suggest tags and suggest a folder before saving | `/v1/imports/detect`, `/metadata`, `/tags`, `/folder-suggestion` | Alejandro Charry | Alejandro Charry |
