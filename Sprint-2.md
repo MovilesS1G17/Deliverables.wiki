@@ -93,33 +93,50 @@ flowchart TB
 
 ### Gustavo: pipe-and-filter and Factory
 
-**Pipe-and-filter: saving a video**
-
 ```mermaid
-flowchart LR
-  View[SaveVideoView] -->|shared URL| VM[SaveVideoViewModel]
-  subgraph Pipeline[Import pipeline]
+flowchart TB
+  subgraph Presentation[Presentation layer]
+    View[SwiftUI SaveVideoView]
+    VM[SaveVideoViewModel]
+    View -->|shared URL| VM
+    VM -.->|observed state; UI refresh| View
+  end
+  subgraph Pipeline[Pipe-and-filter: import stages]
     F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder]
   end
-  VM --> F1
-  F4 -->|user confirms| Save[POST /v1/videos]
-  Pipeline -.->|each stage calls| Imports[POST /v1/imports/*]
+  subgraph Factory[Factory: analytics events]
+    Make[ClientAnalyticsEvent factory methods<br/>screenViewed, errorShown,<br/>playStarted, playFailed]
+    Tracker[BatchingAnalyticsTracker]
+    Make --> Tracker
+  end
+  subgraph Data[Data layer]
+    ImportRepo[iOS APIVideoImportPipeline]
+    LibRepo[iOS APILibraryRepositories]
+    AnaRepo[iOS APIAnalyticsRepository]
+    APIClient[iOS APIClient]
+  end
+  subgraph Backend[Backend layer]
+    Imports[FastAPI /v1/imports/*]
+    Videos[FastAPI /v1/videos]
+    Events[FastAPI /v1/analytics/events]
+    DB[(PostgreSQL)]
+  end
+  VM -->|starts pipeline| F1
+  VM -->|screen_viewed, error_shown| Make
+  Pipeline -->|each stage| ImportRepo
+  F4 -->|user confirms save| LibRepo
+  Tracker -->|batches of up to 100| AnaRepo
+  ImportRepo --> APIClient
+  LibRepo --> APIClient
+  AnaRepo --> APIClient
+  APIClient --> Imports & Videos & Events
+  Videos --> DB
+  Events --> DB
 ```
 
-**Factory: client analytics events**
+**Rationale.** The diagram follows the layers of the iOS app from top to bottom. In the pipe-and-filter block, `SaveVideoViewModel` starts the import with the shared URL and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags and a folder suggestion. Each stage goes through the import repository to its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect and metadata are required: errors like `invalid_url` or `unsupported_source` stop the flow and the screen shows the backend message. Tags and folder suggestion are optional, so if one fails the flow continues with an empty result. When the user confirms, the video is saved through the library repository with `POST /v1/videos` and stored in PostgreSQL. Permanent errors such as `duplicate_video` don't offer a retry, since trying again would fail the same way.
 
-```mermaid
-flowchart LR
-  Make[ClientAnalyticsEvent<br/>factory methods]
-  SaveVM[SaveVideoViewModel] -->|screen_viewed, error_shown| Make
-  Lists[Library, Search, Folders<br/>and FolderDetail ViewModels] -->|screen_viewed, error_shown| Make
-  Detail[VideoDetailViewModel] -->|screen_viewed, play_started, play_failed| Make
-  Make --> Tracker[BatchingAnalyticsTracker] -->|batches of up to 100| Events[POST /v1/analytics/events]
-```
-
-**Rationale.** The first diagram is the save flow. `SaveVideoViewModel` starts the pipeline with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags and a folder suggestion. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect and metadata are required: if they fail with errors like `invalid_url` or `unsupported_source`, the flow stops and the screen shows the backend message. Tags and folder suggestion are optional, so if one fails the flow continues with an empty result. When the user confirms, the video is created with `POST /v1/videos`. Permanent errors such as `duplicate_video` don't offer a retry, since trying again would fail the same way.
-
-The second diagram covers analytics. Screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `POST /v1/analytics/events` accepts. All six screens send `screen_viewed` and `error_shown`, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and this diagram shows the intended path.
+In the Factory block, screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `/v1/analytics/events` accepts. The diagram shows the save screen, but Library, Search, Folders and FolderDetail send `screen_viewed` and `error_shown` the same way, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics path shows the intended design.
 
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
