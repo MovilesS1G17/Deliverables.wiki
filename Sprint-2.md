@@ -5,7 +5,7 @@
 
 | BQ | Question | Type | Owner | Brief rationale |
 | --- | --- | --- | --- | --- |
-| BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David | [TODO] |
+| BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David |Search is Centralia’s core rediscovery flow, so results must feel immediate on both supported mobile platforms. Measuring the client-observed search response time by device and comparing its average against the 500 ms threshold reveals performance regressions and guides API or query optimisation before release.|
 | BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | [TODO] |
 | BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares `video_saved` with `video_opened` or `playback_requested` for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android. |
 | BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO] |
