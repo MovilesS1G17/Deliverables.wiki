@@ -64,7 +64,7 @@ flowchart TB
     subgraph presentationLayer["Presentation layer"]
         direction TB
         view["SwiftUI LibraryView"]
-        viewModel["LibraryViewModel<br/>@Observable"]
+        viewModel["LibraryViewModel @Observable"]
 
         view -->|"user actions"| viewModel
         viewModel -.->|"observed state and UI refresh"| view
@@ -72,13 +72,13 @@ flowchart TB
 
     subgraph domainLayer["Domain layer"]
         direction TB
-        repository["Repository interfaces<br/>VideoItemRepository and FolderRepository"]
+        repository["Repository interfaces: VideoItemRepository and FolderRepository"]
     end
 
     subgraph dataLayer["Data layer"]
         direction TB
-        apiRepository["APIVideoItemRepository<br/>APIFolderRepository"]
-        mockRepository["MockLibraryRepository<br/>previews and tests"]
+        apiRepository["API repositories"]
+        mockRepository["MockLibraryRepository"]
         apiClient["APILibraryClient"]
     end
 
@@ -87,7 +87,7 @@ flowchart TB
     container -.->|"injects dependencies"| viewModel
     viewModel -->|"uses abstractions"| repository
     repository -.->|"production implementation"| apiRepository
-    repository -.->|"mock implementation"| mockRepository
+    repository -.->|"preview and test implementation"| mockRepository
     apiRepository --> apiClient
     apiClient -->|"HTTPS JSON"| backend
     backend -->|"DTO responses"| apiClient
