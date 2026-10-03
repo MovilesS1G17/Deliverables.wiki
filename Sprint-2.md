@@ -1,6 +1,5 @@
 # Centralia - Sprint 2
 
-> **Draft structure.** Complete every `[TODO]` with team-authored text and remove this note before publishing.
 
 ## 1. Business questions
 
