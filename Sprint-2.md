@@ -57,6 +57,7 @@ Analytics shares the same database but has its own path. Raw events, both server
 
 ### David Caro: MVVM Repository diagram
 
+```mermaid
 flowchart TB
     container["DependencyContainer"]
 
@@ -101,6 +102,7 @@ flowchart TB
     class repository domain
     class apiRepository,mockRepository,apiClient data
     class backend external
+```
 
 ### Alejandro Abril: layered architecture and Observer
 
