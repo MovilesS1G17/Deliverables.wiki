@@ -93,45 +93,33 @@ flowchart TB
 
 ### Gustavo: pipe-and-filter and Factory
 
+**Pipe-and-filter: saving a video**
+
 ```mermaid
-flowchart TB
-  subgraph Presentation[Presentation layer: iOS]
-    View[SaveVideoView]
-    VM[SaveVideoViewModel]
-    Screens[Library, Search, Folders<br/>and FolderDetail ViewModels]
-    Detail[VideoDetailViewModel]
-    View -->|shared URL| VM
+flowchart LR
+  View[SaveVideoView] -->|shared URL| VM[SaveVideoViewModel]
+  subgraph Pipeline[Import pipeline]
+    F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder]
   end
-  subgraph Pipeline[Pipe-and-filter: import stages]
-    F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder] --> Ready[Ready to save]
-    F3 -.->|fails: empty tags| F4
-    F4 -.->|fails: no suggestion| Ready
-  end
-  subgraph Factory[Factory: client analytics events]
-    Make[ClientAnalyticsEvent factory methods<br/>screenViewed, errorShown,<br/>playStarted, playFailed]
-    Tracker[BatchingAnalyticsTracker<br/>batches of up to 100, retry with backoff]
-    Make --> Tracker
-  end
-  subgraph Backend[Backend layer: FastAPI V3]
-    Imports[POST /v1/imports/detect, metadata,<br/>tags, folder-suggestion]
-    Videos[POST /v1/videos]
-    Events[POST /v1/analytics/events]
-    DB[(PostgreSQL)]
-  end
-  VM -->|starts pipeline| F1
-  Pipeline -.->|each stage calls| Imports
-  Ready -->|user confirms| Videos --> DB
-  F1 -.->|invalid_url, unsupported_*| VM
-  Videos -.->|duplicate_video| VM
-  VM -->|screen_viewed, error_shown| Make
-  Screens -->|screen_viewed, error_shown| Make
-  Detail -->|screen_viewed, play_started, play_failed| Make
-  Tracker -->|async batch| Events --> DB
+  VM --> F1
+  F4 -->|user confirms| Save[POST /v1/videos]
+  Pipeline -.->|each stage calls| Imports[POST /v1/imports/*]
 ```
 
-**Rationale.** The pipeline subgraph is the save flow. `SaveVideoViewModel` starts it with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags and a folder suggestion. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect and metadata are required, so an error there goes back to the view model and the screen shows the backend message. Tags and folder suggestion are optional: if one fails, the flow continues with an empty result. When the user confirms, the video is created with `POST /v1/videos`. Permanent errors such as `invalid_url` or `duplicate_video` don't offer a retry, since trying again would fail the same way.
+**Factory: client analytics events**
 
-The factory subgraph covers analytics. Screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `POST /v1/analytics/events` accepts. All six screens send `screen_viewed` and `error_shown`, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics branch shows the intended path.
+```mermaid
+flowchart LR
+  Make[ClientAnalyticsEvent<br/>factory methods]
+  SaveVM[SaveVideoViewModel] -->|screen_viewed, error_shown| Make
+  Lists[Library, Search, Folders<br/>and FolderDetail ViewModels] -->|screen_viewed, error_shown| Make
+  Detail[VideoDetailViewModel] -->|screen_viewed, play_started, play_failed| Make
+  Make --> Tracker[BatchingAnalyticsTracker] -->|batches of up to 100| Events[POST /v1/analytics/events]
+```
+
+**Rationale.** The first diagram is the save flow. `SaveVideoViewModel` starts the pipeline with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags and a folder suggestion. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect and metadata are required: if they fail with errors like `invalid_url` or `unsupported_source`, the flow stops and the screen shows the backend message. Tags and folder suggestion are optional, so if one fails the flow continues with an empty result. When the user confirms, the video is created with `POST /v1/videos`. Permanent errors such as `duplicate_video` don't offer a retry, since trying again would fail the same way.
+
+The second diagram covers analytics. Screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `POST /v1/analytics/events` accepts. All six screens send `screen_viewed` and `error_shown`, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and this diagram shows the intended path.
 
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
