@@ -1,4 +1,30 @@
-# Centralia - Sprint 2
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Centralia - Sprint 2</h1>
+<h2>1. Business questions</h2>
+
+BQ | Question | Type | Owner | Brief rationale
+-- | -- | -- | -- | --
+BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David | Search is Centralia’s core rediscovery flow, so results must feel immediate on both supported mobile platforms. Measuring the client-observed search response time by device and comparing its average against the 500 ms threshold reveals performance regressions and guides API or query optimisation before release.
+BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | Tells us what kind of content people actually keep from each platform, so we know which categories deserve better organisation and which folder suggestions matter most. When a link is imported, the backend reads its title, caption and hashtags through the platforms' oEmbed data and logs a folder_suggested event with the category it inferred; the save itself is logged as video_saved with the source platform. bq_categories in app/analytics/business.py joins both events through the keyed URL fingerprint, so no raw link is stored. A save counts in the inferred category, or in the folder the user picked when there was no suggestion, or as Uncategorized. The result ranks categories with their share of all saves and gives the top category for TikTok, Instagram and YouTube separately.
+BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares video_saved with video_opened or playback_requested for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android.
+BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | This is how we find out if the smart folder suggestion is actually useful. If most organised saves end up in the suggested folder, the suggestion saves people work; if they keep picking another one, the classification needs to improve. When the import runs, POST /v1/imports/folder-suggestion logs a folder_suggested event with the folder it proposed, and the save logs video_saved with the folder the user really chose. bq_suggested_folder in app/analytics/business.py matches both events for the same user and link (through the URL fingerprint) and splits saves into three groups: into the suggested folder, into a folder the user created or picked, and with no folder. It reports each group as a count and as a share of organised saves and of all saves.
+BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or let it pile up, which was the main problem we found in Sprint 1. The backend computes it in bq_weekly_saves from analytics events. Every save from the app (POST /v1/videos) is logged as video_saved, together with whether it went into a folder and how many tags it has. A save counts as never organised when it had no folder and no tags and no later video_updated event added either one. The result gives the average and median saves per user per week and how many of those saves were never organised. A high weekly count where most saves stay unorganised means users are saving faster than they sort.
+
+
+<hr>
+<h2>Final check before publishing</h2>
+<ul>
+<li>[ ] All five BQs are from Sprint 1 and implemented in the analytics system.</li>
+<li>[ ] The analytics pipeline diagram is included.</li>
+<li>[ ] Both architecture diagrams have a rationale immediately below them.</li>
+<li>[ ] Each member has an architectural-pattern and design-pattern contribution recorded.</li>
+<li>[ ] The feature table reflects the final state of the iOS, Android and backend repositories.</li>
+<li>[ ] No <code>[TODO]</code> or draft note remains.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html># Centralia - Sprint 2
+
 
 ## 1. Business questions
 
@@ -7,7 +33,7 @@
 | BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David |Search is Centralia’s core rediscovery flow, so results must feel immediate on both supported mobile platforms. Measuring the client-observed search response time by device and comparing its average against the 500 ms threshold reveals performance regressions and guides API or query optimisation before release.|
 | BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | Tells us what kind of content people actually keep from each platform, so we know which categories deserve better organisation and which folder suggestions matter most. When a link is imported, the backend reads its title, caption and hashtags through the platforms' oEmbed data and logs a `folder_suggested` event with the category it inferred; the save itself is logged as `video_saved` with the source platform. `bq_categories` in `app/analytics/business.py` joins both events through the keyed URL fingerprint, so no raw link is stored. A save counts in the inferred category, or in the folder the user picked when there was no suggestion, or as Uncategorized. The result ranks categories with their share of all saves and gives the top category for TikTok, Instagram and YouTube separately. |
 | BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares `video_saved` with `video_opened` or `playback_requested` for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android. |
-| BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO] |
+| BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | This is how we find out if the smart folder suggestion is actually useful. If most organised saves end up in the suggested folder, the suggestion saves people work; if they keep picking another one, the classification needs to improve. When the import runs, `POST /v1/imports/folder-suggestion` logs a `folder_suggested` event with the folder it proposed, and the save logs `video_saved` with the folder the user really chose. `bq_suggested_folder` in `app/analytics/business.py` matches both events for the same user and link (through the URL fingerprint) and splits saves into three groups: into the suggested folder, into a folder the user created or picked, and with no folder. It reports each group as a count and as a share of organised saves and of all saves. |
 | BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or let it pile up, which was the main problem we found in Sprint 1. The backend computes it in `bq_weekly_saves` from analytics events. Every save from the app (`POST /v1/videos`) is logged as `video_saved`, together with whether it went into a folder and how many tags it has. A save counts as never organised when it had no folder and no tags and no later `video_updated` event added either one. The result gives the average and median saves per user per week and how many of those saves were never organised. A high weekly count where most saves stay unorganised means users are saving faster than they sort. |
 
 ---
@@ -52,7 +78,7 @@ Analytics shares the same database but has its own path. Raw events, both server
 | Client-server REST | Facade | Enrique | Client side: `Centralia-iOS/Centralia/Data/Network/APIClient.swift` and `centraliaV3/centralia-android/app/src/main/java/com/centralia/app/data/remote/ApiClient.kt` are the facades every remote repository calls through `send` and `execute`. Server side: the FastAPI routers in `Centralia-Backend/app/routers/` (`videos.py`, `imports.py`) and the services behind them (`app/services/media.py` for oEmbed metadata, `app/services/streams.py` for signed MP4 streams). | [[Client-server and Facade diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#enrique-client-server-rest-and-facade)](#enrique-client-server-rest-and-facade) | Both apps talk to one backend over a single REST contract, so business rules, external platform calls and analytics live in one place and iOS and Android behave the same. The API client hides everything a repository should not care about: base URL, JSON coding, the Bearer token, the `X-Client-Platform` header, timeouts and turning HTTP errors into typed errors. Repositories just ask for a path and a model, and changing how requests are made touches one class per app. |
 | Layered architecture | Observer | Alejandro Abril | Presentation (`SearchView` / `SearchScreen`) → state holder (`SearchViewModel`) → domain repository interfaces → data implementations (`APISearchHistoryRepository` on iOS; local `MockSearchHistoryRepository` on Android) → FastAPI routes and PostgreSQL where the API is used. SwiftUI observes iOS `@Observable` state; Android Compose collects `StateFlow` with `collectAsStateWithLifecycle`. Android `LibraryRevisions` also publishes library changes via `StateFlow`. | [[Layered architecture and Observer diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#alejandro-abril-layered-architecture-and-observer)](#alejandro-abril-layered-architecture-and-observer) | Separating presentation, domain contracts and data access keeps screens independent of API/storage details. Observable state updates the UI after loading, searching or library changes without screens polling repositories; Android's local search history is shown as local until its API implementation exists. |
 | Pipe-and-filter | Factory | Gustavo | iOS save flow. `SaveVideoViewModel` calls the import stages in order (detect, metadata, tags, folder suggestion) and then `POST /v1/videos`. Analytics events are created with factory methods on `ClientAnalyticsEvent` (`Features/Shared/AnalyticsTracking.swift`) and sent by `BatchingAnalyticsTracker`. | [[Pipe-and-filter and Factory diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#gustavo-pipe-and-filter-and-factory)](#gustavo-pipe-and-filter-and-factory) | Each stage has one job and passes its result to the next, so a stage can be tested or replaced on its own. If tags or the folder suggestion fail, the video is still saved. The factory methods build every event the same way, so a screen can't send a name or property the backend would reject. |
-| Event-driven architecture | Strategy | Alejandro Charry | [TODO] | [TODO: diagram path/link] | [TODO] |
+| Event-driven architecture | Strategy | Alejandro Charry | Events: routers call `track()` (`Centralia-Backend/app/analytics/capture.py`) when something happens, for example `folder_suggested` in `app/routers/imports.py` and `video_saved` in `app/routers/videos.py`; `AnalyticsMiddleware` writes them after the response, and the worker (`app/analytics/pipeline.py`) and `app/analytics/business.py` consume them later. Strategy: `ImportPipeline` in `app/services/import_pipeline.py` with `LiveImportPipeline` and `FixtureImportPipeline`, chosen by `get_pipeline()`; on iOS the `VideoImportPipeline` protocol with `APIVideoImportPipeline` and `MockVideoImportPipeline`, injected by `DependencyContainer`. | [[Event-driven and Strategy diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#alejandro-charry-event-driven-architecture-and-strategy)](#alejandro-charry-event-driven-architecture-and-strategy) | The import and save flows only announce what happened; they don't know who will use the event. That keeps the user's request fast and lets us add a new metric or business question without touching the routers. Strategy lets the same save flow run against the real platforms or against fixed test data just by switching the implementation, so tests never depend on YouTube, TikTok or Instagram being online. |
 
 ### David Caro: MVVM Repository diagram
 
@@ -227,6 +253,55 @@ flowchart TB
 
 In the Factory block, screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `/v1/analytics/events` accepts. The diagram shows the save screen, but Library, Search, Folders and FolderDetail send `screen_viewed` and `error_shown` the same way, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics path shows the intended design.
 
+### Alejandro Charry: event-driven architecture and Strategy
+
+```mermaid
+flowchart TB
+  subgraph Strategy[Strategy: import pipeline]
+    direction TB
+    Contract["ImportPipeline interface<br/>detect, metadata, tags, folder"]
+    Live["LiveImportPipeline<br/>real oEmbed lookups"]
+    Fixture["FixtureImportPipeline<br/>fixed data for tests"]
+    Choose["get_pipeline()<br/>MEDIA_LOOKUP_ENABLED"]
+    Choose --> Contract
+    Contract -.->|"production"| Live
+    Contract -.->|"tests"| Fixture
+  end
+
+  subgraph Producers[Event producers]
+    direction TB
+    Imports["/v1/imports/folder-suggestion<br/>emits folder_suggested"]
+    Videos["POST /v1/videos<br/>emits video_saved"]
+  end
+
+  subgraph Bus[Event capture]
+    direction TB
+    Track["track() queues the event<br/>on the request"]
+    MW["AnalyticsMiddleware<br/>writes after the response"]
+    Store[("analytics_events")]
+    Track --> MW --> Store
+  end
+
+  subgraph Consumers[Event consumers]
+    direction TB
+    Worker["Analytics worker<br/>daily metrics every 15 min"]
+    BQ["business.py<br/>bq_suggested_folder (BQ4)"]
+    Out["Dashboard and<br/>/v1/analytics/business-questions"]
+    Worker --> Out
+    BQ --> Out
+  end
+
+  Imports -->|"uses"| Contract
+  Imports --> Track
+  Videos --> Track
+  Store --> Worker
+  Store --> BQ
+```
+
+**Rationale.** The left part is the event-driven side. When the import suggests a folder, the router emits `folder_suggested`, and when the user saves, `POST /v1/videos` emits `video_saved` with the folder that was really chosen. The routers only call `track()`, which queues the event on the request; `AnalyticsMiddleware` writes it to `analytics_events` after the response has been sent, in its own transaction. So the user never waits for analytics, and if that write fails the save still works. The consumers read the events later and on their own schedule: the worker turns them into daily metrics, and `bq_suggested_folder` compares the suggested folder with the chosen one to answer BQ4. Adding another question only means adding another consumer, not changing the save flow.
+
+The right part is the Strategy pattern behind the smart folder suggestion. Every router talks to the `ImportPipeline` interface (detect, metadata, tags and folder suggestion), and `get_pipeline()` decides which implementation to use: `LiveImportPipeline` calls the real platforms, and `FixtureImportPipeline` answers with fixed data, which is what the tests use so they don't depend on the network. The apps follow the same idea: on iOS the save screen uses the `VideoImportPipeline` protocol, and `DependencyContainer` gives it `APIVideoImportPipeline` in the app or `MockVideoImportPipeline` in previews and tests. The screen and the routers never change when the implementation does.
+
 ### 3.4 Quality attributes and architectural tactics
 
 The following tactics connect each quality attribute with concrete implementations in the iOS client, Android client, and shared backend. They describe the current Sprint 2 solution; availability refers to dependency readiness and graceful recovery rather than multi-region production deployment.
@@ -243,6 +318,8 @@ The following tactics connect each quality attribute with concrete implementatio
 ---
 
 ## 4. Implemented features
+
+> The Sprint 2 brief requires a list of the implemented features and the responsible person for each app. The capabilities below come from the current Centralia V3 backend contract; complete the iOS/Android ownership and adjust any row that is not implemented by the deadline.
 
 | Area | Implemented backend capability | Main API routes | iOS owner | Android owner |
 | --- | --- | --- | --- | --- |
@@ -266,3 +343,14 @@ The following tactics connect each quality attribute with concrete implementatio
 | Context-aware | Time-of-day greeting | Gustavo |
 | Smart feature | Folder and tag suggestions during the import flow | Alejandro Charry |
 | Type 2 business questions | BQ2, BQ3, BQ4 and BQ5 through the analytics pipeline | Enrique, Alejandro Abril, Alejandro Charry and Gustavo |
+
+---
+
+## Final check before publishing
+
+- [ ] All five BQs are from Sprint 1 and implemented in the analytics system.
+- [ ] The analytics pipeline diagram is included.
+- [ ] Both architecture diagrams have a rationale immediately below them.
+- [ ] Each member has an architectural-pattern and design-pattern contribution recorded.
+- [ ] The feature table reflects the final state of the iOS, Android and backend repositories.
+- [ ] No `[TODO]` or draft note remains.
