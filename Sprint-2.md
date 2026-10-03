@@ -49,11 +49,47 @@ Analytics shares the same database but has its own path. Raw events, both server
 
 | Architectural pattern | Design pattern | Responsible member | Where it is implemented | Diagram | Rationale |
 | --- | --- | --- | --- | --- | --- |
-| MVVM | Repository | David | [TODO] | [TODO: diagram path/link] | [TODO] |
+| MVVM | Repository | David | `Centralia-iOS/Centralia/Features/Library/LibraryView.swift` and `LibraryViewModel.swift` implement the View and ViewModel layers. Repository contracts are defined in `Centralia-iOS/Centralia/Domain/Library/VideoItemRepository.swift` and `FolderRepository.swift`; their API implementations are in `Centralia-iOS/Centralia/Data/Network/APILibraryRepositories.swift`. `DependencyContainer.swift` injects either live API repositories or mock repositories. | [MVVM Repository diagram](#david-caro-mvvm-repository-diagram) | MVVM separates SwiftUI presentation from screen state and asynchronous business actions. The Repository pattern isolates data access behind domain contracts, allowing the same ViewModels to work with FastAPI-backed repositories in production and deterministic mock repositories in previews and tests. This improves testability, maintainability, and protects UI code from HTTP and persistence details. |
 | Client-server REST | Facade | Enrique | [TODO] | [TODO: diagram path/link] | [TODO] |
 | Layered architecture | Observer | Alejandro Abril | Presentation (`SearchView` / `SearchScreen`) → state holder (`SearchViewModel`) → domain repository interfaces → data implementations (`APISearchHistoryRepository` on iOS; local `MockSearchHistoryRepository` on Android) → FastAPI routes and PostgreSQL where the API is used. SwiftUI observes iOS `@Observable` state; Android Compose collects `StateFlow` with `collectAsStateWithLifecycle`. Android `LibraryRevisions` also publishes library changes via `StateFlow`. | [Layered architecture and Observer diagram](#alejandro-abril-layered-architecture-and-observer) | Separating presentation, domain contracts and data access keeps screens independent of API/storage details. Observable state updates the UI after loading, searching or library changes without screens polling repositories; Android's local search history is shown as local until its API implementation exists. |
 | Pipe-and-filter | Factory | Gustavo | iOS save flow. `SaveVideoViewModel` calls the import stages in order (detect, metadata, tags, folder suggestion) and then `POST /v1/videos`. Analytics events are created with factory methods on `ClientAnalyticsEvent` (`Features/Shared/AnalyticsTracking.swift`) and sent by `BatchingAnalyticsTracker`. | [Pipe-and-filter and Factory diagram](#gustavo-pipe-and-filter-and-factory) | Each stage has one job and passes its result to the next, so a stage can be tested or replaced on its own. If tags or the folder suggestion fail, the video is still saved. The factory methods build every event the same way, so a screen can't send a name or property the backend would reject. |
 | Event-driven architecture | Strategy | Alejandro Charry | [TODO] | [TODO: diagram path/link] | [TODO] |
+
+### David Caro: MVVM Repository diagram
+
+```mermaid
+flowchart LR
+    view["SwiftUI View"]
+    viewModel["LibraryViewModel"]
+    container["DependencyContainer"]
+    videoContract["VideoItemRepository"]
+    folderContract["FolderRepository"]
+    apiVideo["APIVideoItemRepository"]
+    apiFolder["APIFolderRepository"]
+    mockRepository["MockLibraryRepository"]
+    apiClient["APILibraryClient"]
+    backend["Centralia FastAPI API"]
+
+    view -->|"user actions and observed state"| viewModel
+    container -->|"injects dependencies"| viewModel
+
+    viewModel -->|"loads and updates videos"| videoContract
+    viewModel -->|"loads folders"| folderContract
+
+    videoContract -.->|"production implementation"| apiVideo
+    folderContract -.->|"production implementation"| apiFolder
+
+    videoContract -.->|"preview and test implementation"| mockRepository
+    folderContract -.->|"preview and test implementation"| mockRepository
+
+    apiVideo --> apiClient
+    apiFolder --> apiClient
+    apiClient -->|"HTTPS JSON requests"| backend
+
+    backend -->|"DTO responses"| apiClient
+    apiClient -->|"domain models"| viewModel
+    viewModel -->|"rendered state"| view
+```
 
 ### Alejandro Abril: layered architecture and Observer
 
