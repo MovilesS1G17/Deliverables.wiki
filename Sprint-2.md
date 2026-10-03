@@ -94,18 +94,43 @@ flowchart TB
 ### Gustavo: pipe-and-filter and Factory
 
 ```mermaid
-flowchart LR
-  subgraph Save[Pipe-and-filter: saving a video]
-    A[Shared URL] --> B[Detect] --> C[Metadata] --> D[Tags] --> E[Folder suggestion] --> F[POST /v1/videos]
+flowchart TB
+  subgraph Presentation[Presentation layer: iOS]
+    View[SaveVideoView]
+    VM[SaveVideoViewModel]
+    Screens[Library, Search, VideoDetail<br/>and Folders ViewModels]
+    View -->|shared URL| VM
   end
-  subgraph Events[Factory: analytics events]
-    G[Screens] -->|factory method| H[ClientAnalyticsEvent] --> I[BatchingAnalyticsTracker] --> J[POST /v1/analytics/events]
+  subgraph Pipeline[Pipe-and-filter: import stages]
+    F1[Detect platform] --> F2[Fetch metadata] --> F3[Suggest tags] --> F4[Suggest folder] --> Sink[Create video]
+    F3 -.->|fails: empty tags| F4
+    F4 -.->|fails: no suggestion| Sink
   end
+  subgraph Factory[Factory: client analytics events]
+    Make[ClientAnalyticsEvent factory methods<br/>screen_viewed, error_shown,<br/>play_started, play_failed]
+    Tracker[BatchingAnalyticsTracker<br/>batches of up to 100, retry with backoff]
+    Make --> Tracker
+  end
+  subgraph Backend[Backend layer: FastAPI V3]
+    Imports[POST /v1/imports/detect, metadata,<br/>tags, folder-suggestion]
+    Videos[POST /v1/videos]
+    Events[POST /v1/analytics/events]
+    DB[(PostgreSQL)]
+  end
+  VM -->|starts pipeline| F1
+  Pipeline -.->|each stage calls| Imports
+  Sink --> Videos --> DB
+  Sink -.->|saved video| View
+  F1 -.->|invalid_url, unsupported_*| VM
+  Sink -.->|duplicate_video| VM
+  VM -->|error_shown| Make
+  Screens -->|screen_viewed, play_started, play_failed| Make
+  Tracker -->|async batch| Events --> DB
 ```
 
-**Rationale.** The top row is the save flow. Each step takes the result of the one before it: the URL gives the platform, the platform gives the metadata, and so on until the video is created. Detect, metadata and save are required, so an error there stops the flow and shows the backend message. Errors like `duplicate_video` don't offer a retry, since trying again would fail the same way. Tags and folder suggestion are optional: if they fail, the video is saved without them.
+**Rationale.** The pipeline subgraph is the save flow. `SaveVideoViewModel` starts it with the shared URL, and each stage passes its result to the next one: the URL gives the platform, the platform gives the metadata, then tags, then a folder suggestion, and finally the video is created with `POST /v1/videos`. Each stage calls its own `/v1/imports/*` route, so it can be tested or replaced without touching the others. Detect, metadata and create are required, so an error there goes back to the view model and the screen shows the backend message. Permanent errors such as `invalid_url` or `duplicate_video` don't offer a retry, since trying again would fail the same way. Tags and folder suggestion are optional: if one fails, the flow continues with an empty result and the video is still saved.
 
-The bottom row is analytics. Screens don't write event names or properties by hand. They call a factory method that returns a `ClientAnalyticsEvent` with a snake_case name and simple values, which is the format the backend accepts. `BatchingAnalyticsTracker` groups the events and retries in the background, so a slow network never holds up the screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker until that's connected.
+The factory subgraph covers analytics. Screens never write event names or properties by hand. They call a factory method that returns a `ClientAnalyticsEvent` with a snake_case name and simple values, which is the format `POST /v1/analytics/events` accepts, and it keeps the client from sending events the server already records. `BatchingAnalyticsTracker` groups the events, sends them in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics branch shows the intended path.
 
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
