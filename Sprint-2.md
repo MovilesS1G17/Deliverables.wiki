@@ -306,7 +306,7 @@ The following tactics connect each quality attribute with concrete implementatio
 | Smart feature | Folder and tag suggestions during the import flow | Alejandro Charry |
 | Type 2 business questions | BQ2, BQ3, BQ4 and BQ5 through the analytics pipeline | Enrique, Alejandro Abril, Alejandro Charry and Gustavo |
 
-##5. Ethicss video
+## 5. Ethics video
 [Click for the Ethic video of Sprint 2](https://youtu.be/xyyGG2gZsgY)
 
 ## Mobile app releases
