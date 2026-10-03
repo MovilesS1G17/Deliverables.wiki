@@ -184,14 +184,18 @@ flowchart TB
 
 In the Factory block, screens never write event names or properties by hand. They call static factory methods such as `screenViewed` or `playFailed`, which return a `ClientAnalyticsEvent` with a snake_case name and simple values, the format `/v1/analytics/events` accepts. The diagram shows the save screen, but Library, Search, Folders and FolderDetail send `screen_viewed` and `error_shown` the same way, and only the video detail sends `play_started` and `play_failed`. `BatchingAnalyticsTracker` sends events in batches of up to 100 in the background and retries failed batches, so a slow network never holds up a screen. The app container doesn't inject the tracker yet, so for now screens use a no-op tracker and the analytics path shows the intended design.
 
+### 3.4 Quality attributes and architectural tactics
+
+The following tactics connect each quality attribute with a concrete implementation in the iOS - Kotlin client and the shared backend. They describe the current Sprint 2 solution; availability refers to graceful recovery and dependency readiness, not multi-region or multi-instance production deployment.
+
 | Quality attribute | Architectural tactic | Where it is implemented | Responsible member(s) |
 | --- | --- | --- | --- |
-| Security | [TODO] | [TODO] | [TODO] |
-| Availability | [TODO] | [TODO] | [TODO] |
-| Performance | [TODO] | [TODO] | [TODO] |
-| Usability | [TODO] | [TODO] | [TODO] |
-| Modifiability | [TODO] | [TODO] | [TODO] |
-| Privacy | [TODO] | [TODO] | [TODO] |
+| Security | Defence in depth: signed JWT bearer tokens, validation of the per-device session and token version, scrypt password hashing, login lockout, and secure token storage on iOS. | Backend: `app/security.py`, `app/deps.py`, `app/routers/auth.py`, and `app/routers/profile.py`. iOS: `Data/Network/APIClient.swift` and `Data/Network/KeychainAuthenticationTokenStore.swift`. | David |
+| Availability | Dependency readiness and graceful degradation: Docker waits for PostgreSQL to become healthy; UI screens expose loading, error, and retry states; analytics are buffered and retried so telemetry failures do not interrupt the primary user flow. | Backend: `docker-compose.yml` and `app/main.py`. iOS: `Features/Shared/BatchingAnalyticsTracker.swift`, `Features/Library/LibraryViewModel.swift`, and `Features/Search/SearchViewModel.swift`. | Enrique, Gustavo |
+| Performance | Local filtering after the library has loaded avoids a network request for every search interaction. Backend indexes support user-scoped video retrieval, while analytics events are sent in bounded batches rather than one request per event. | iOS: `Features/Search/SearchViewModel.swift`, `Domain/Search/VideoSearch.swift`, and `Features/Shared/BatchingAnalyticsTracker.swift`. Backend: `app/models.py` and `app/analytics/capture.py`. | David, Gustavo |
+| Usability | Explicit loading, empty, validation, error, retry, and undo states make recovery understandable. Contextual greeting, shake-to-undo, and folder/tag suggestions reduce effort during the main flows. | iOS: `Features/Shared/FeatureError.swift`, `Features/Library/LibraryView.swift`, `Features/Save/SaveVideoViewModel.swift`, and the Smart Organization feature. | Alejandro Abril, Alejandro Charry, Gustavo |
+| Modifiability | Separation of concerns through MVVM, repository interfaces, dependency injection, DTO mapping, and interchangeable API or mock implementations. This allows backend, test, and preview implementations to evolve without changing SwiftUI views. | iOS: `App/DependencyContainer.swift`, `Features/*/*ViewModel.swift`, `Domain/*/*Repository.swift`, `Data/Network/`, and `Data/Mock/`. | David, Enrique |
+| Privacy | Data minimisation in analytics: events exclude emails, captions, raw URLs, and search terms. Links are represented with a keyed fingerprint, search queries are reduced to aggregate properties, and raw analytics events have a configurable retention period. | Backend: `app/analytics/capture.py`, `app/analytics/pipeline.py`, `app/models.py`, and `app/config.py`. | Gustavo |
 
 ---
 
