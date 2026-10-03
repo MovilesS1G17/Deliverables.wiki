@@ -104,6 +104,10 @@ flowchart TB
     class backend external
 ```
 
+**Rationale.** This diagram shows how Centralia applies MVVM and the Repository pattern across clearly separated layers. `LibraryView` is responsible only for presentation and user interaction, while `LibraryViewModel` owns screen state and coordinates asynchronous actions. The ViewModel depends on repository interfaces instead of concrete networking classes, so it does not contain HTTP or persistence logic.
+
+`DependencyContainer` injects the appropriate implementation at app startup: API repositories for the production app and `MockLibraryRepository` for previews and automated tests. The API repositories use `APILibraryClient` to communicate with the shared FastAPI backend through authenticated JSON requests. This separation improves maintainability and testability, allows implementations to be exchanged without changing the UI, and keeps infrastructure concerns outside the presentation layer.
+
 ### Alejandro Abril: layered architecture and Observer
 
 ```mermaid
