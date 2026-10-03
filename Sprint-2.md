@@ -57,39 +57,50 @@ Analytics shares the same database but has its own path. Raw events, both server
 
 ### David Caro: MVVM Repository diagram
 
-```mermaid
-flowchart LR
-    view["SwiftUI View"]
-    viewModel["LibraryViewModel"]
+flowchart TB
     container["DependencyContainer"]
-    videoContract["VideoItemRepository"]
-    folderContract["FolderRepository"]
-    apiVideo["APIVideoItemRepository"]
-    apiFolder["APIFolderRepository"]
-    mockRepository["MockLibraryRepository"]
-    apiClient["APILibraryClient"]
+
+    subgraph presentationLayer["Presentation layer"]
+        direction TB
+        view["SwiftUI LibraryView"]
+        viewModel["LibraryViewModel<br/>@Observable"]
+
+        view -->|"user actions"| viewModel
+        viewModel -.->|"observed state and UI refresh"| view
+    end
+
+    subgraph domainLayer["Domain layer"]
+        direction TB
+        repository["Repository interfaces<br/>VideoItemRepository and FolderRepository"]
+    end
+
+    subgraph dataLayer["Data layer"]
+        direction TB
+        apiRepository["APIVideoItemRepository<br/>APIFolderRepository"]
+        mockRepository["MockLibraryRepository<br/>previews and tests"]
+        apiClient["APILibraryClient"]
+    end
+
     backend["Centralia FastAPI API"]
 
-    view -->|"user actions and observed state"| viewModel
-    container -->|"injects dependencies"| viewModel
-
-    viewModel -->|"loads and updates videos"| videoContract
-    viewModel -->|"loads folders"| folderContract
-
-    videoContract -.->|"production implementation"| apiVideo
-    folderContract -.->|"production implementation"| apiFolder
-
-    videoContract -.->|"preview and test implementation"| mockRepository
-    folderContract -.->|"preview and test implementation"| mockRepository
-
-    apiVideo --> apiClient
-    apiFolder --> apiClient
-    apiClient -->|"HTTPS JSON requests"| backend
-
+    container -.->|"injects dependencies"| viewModel
+    viewModel -->|"uses abstractions"| repository
+    repository -.->|"production implementation"| apiRepository
+    repository -.->|"mock implementation"| mockRepository
+    apiRepository --> apiClient
+    apiClient -->|"HTTPS JSON"| backend
     backend -->|"DTO responses"| apiClient
     apiClient -->|"domain models"| viewModel
-    viewModel -->|"rendered state"| view
-```
+
+    classDef presentation fill:#4B5563,stroke:#E5E7EB,color:#FFFFFF
+    classDef domain fill:#374151,stroke:#E5E7EB,color:#FFFFFF
+    classDef data fill:#1F2937,stroke:#E5E7EB,color:#FFFFFF
+    classDef external fill:#111827,stroke:#F59E0B,color:#FFFFFF
+
+    class view,viewModel presentation
+    class repository domain
+    class apiRepository,mockRepository,apiClient data
+    class backend external
 
 ### Alejandro Abril: layered architecture and Observer
 
