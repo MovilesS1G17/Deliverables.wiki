@@ -37,45 +37,7 @@
 > The Sprint 2 brief requires: the system structure/components, their interactions, and the patterns and architectural tactics used. Every diagram must include a brief rationale.
 
 ### 3.1 System architecture
-
-```mermaid
-flowchart TB
-  subgraph Clients[Client layer]
-    IOS[iOS app: SwiftUI]
-    AND[Android app: Jetpack Compose]
-  end
-  subgraph Backend[Backend layer: FastAPI in Docker]
-    MW[AnalyticsMiddleware]
-    Routes[REST routers /v1<br/>auth, me, videos, folders, imports,<br/>search-history, streams, analytics]
-    Services[Services<br/>mailer, media, import pipeline, streams]
-    Dash[Analytics dashboard and reports<br/>admin token only]
-    MW --> Routes --> Services
-  end
-  subgraph Worker[Analytics worker container]
-    Job[Aggregation job<br/>runs every 15 min]
-  end
-  subgraph Data[Data layer: PostgreSQL 16]
-    Core[(App data<br/>users, sessions, folders,<br/>videos, search queries)]
-    Raw[(analytics_events<br/>raw events, kept 180 days)]
-    Agg[(Daily metrics<br/>by day and platform)]
-  end
-  subgraph External[External services]
-    OEmbed[YouTube, TikTok, Instagram<br/>oEmbed metadata]
-    SMTP[SMTP email<br/>verification codes]
-    YTDLP[yt-dlp and ffmpeg<br/>optional MP4 streams]
-  end
-  IOS -->|HTTPS JSON, Bearer token,<br/>X-Client-Platform: ios| MW
-  AND -->|HTTPS JSON, Bearer token,<br/>X-Client-Platform: android| MW
-  Routes -->|SQLAlchemy| Core
-  MW -->|server events| Raw
-  Routes -->|client event batches| Raw
-  Job -->|reads| Raw
-  Job -->|writes| Agg
-  Dash -->|reads| Agg
-  Services -->|metadata lookup| OEmbed
-  Services -->|email codes| SMTP
-  Services -.->|opt-in| YTDLP
-```
+<img width="1421" height="759" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/11511963-79cd-4471-b016-0e1c1aeb1bf2" />
 
 **Rationale.** Centralia is a client-server system where both native apps use the same FastAPI backend and the same REST contract. Each app calls the API over HTTPS with JSON, sends a Bearer token and adds an `X-Client-Platform` header (`ios` or `android`), so analytics can split every metric by platform. On iOS the token is stored in the Keychain and the app is fully wired to the API; the Android network layer follows the same contract and is being connected this sprint. Inside the backend, every request first goes through `AnalyticsMiddleware`, which logs an `api_request` event with route, status and latency. The routers then handle the request and use services for email, media metadata, imports and streams. App data lives in PostgreSQL 16 through SQLAlchemy, with Alembic migrations applied on startup.
 
