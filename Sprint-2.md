@@ -1,4 +1,29 @@
-# Centralia - Sprint 2
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Centralia - Sprint 2</h1>
+<h2>1. Business questions</h2>
+
+BQ | Question | Type | Owner | Brief rationale
+-- | -- | -- | -- | --
+BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David | Search is Centralia’s core rediscovery flow, so results must feel immediate on both supported mobile platforms. Measuring the client-observed search response time by device and comparing its average against the 500 ms threshold reveals performance regressions and guides API or query optimisation before release.
+BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | Tells us what kind of content people actually keep from each platform, so we know which categories deserve better organisation and which folder suggestions matter most. When a link is imported, the backend reads its title, caption and hashtags through the platforms' oEmbed data and logs a folder_suggested event with the category it inferred; the save itself is logged as video_saved with the source platform. bq_categories in app/analytics/business.py joins both events through the keyed URL fingerprint, so no raw link is stored. A save counts in the inferred category, or in the folder the user picked when there was no suggestion, or as Uncategorized. The result ranks categories with their share of all saves and gives the top category for TikTok, Instagram and YouTube separately.
+BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares video_saved with video_opened or playback_requested for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android.
+BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO]
+BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or let it pile up, which was the main problem we found in Sprint 1. The backend computes it in bq_weekly_saves from analytics events. Every save from the app (POST /v1/videos) is logged as video_saved, together with whether it went into a folder and how many tags it has. A save counts as never organised when it had no folder and no tags and no later video_updated event added either one. The result gives the average and median saves per user per week and how many of those saves were never organised. A high weekly count where most saves stay unorganised means users are saving faster than they sort.
+
+
+<hr>
+<h2>Final check before publishing</h2>
+<ul>
+<li>[ ] All five BQs are from Sprint 1 and implemented in the analytics system.</li>
+<li>[ ] The analytics pipeline diagram is included.</li>
+<li>[ ] Both architecture diagrams have a rationale immediately below them.</li>
+<li>[ ] Each member has an architectural-pattern and design-pattern contribution recorded.</li>
+<li>[ ] The feature table reflects the final state of the iOS, Android and backend repositories.</li>
+<li>[ ] No <code>[TODO]</code> or draft note remains.</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html># Centralia - Sprint 2
 
 
 ## 1. Business questions
@@ -6,7 +31,7 @@
 | BQ | Question | Type | Owner | Brief rationale |
 | --- | --- | --- | --- | --- |
 | BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David |Search is Centralia’s core rediscovery flow, so results must feel immediate on both supported mobile platforms. Measuring the client-observed search response time by device and comparing its average against the 500 ms threshold reveals performance regressions and guides API or query optimisation before release.|
-| BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | [TODO] |
+| BQ2 | Which content categories are saved most often across TikTok, Instagram and YouTube? | Type 2 | Enrique | Tells us what kind of content people actually keep from each platform, so we know which categories deserve better organisation and which folder suggestions matter most. When a link is imported, the backend reads its title, caption and hashtags through the platforms' oEmbed data and logs a `folder_suggested` event with the category it inferred; the save itself is logged as `video_saved` with the source platform. `bq_categories` in `app/analytics/business.py` joins both events through the keyed URL fingerprint, so no raw link is stored. A save counts in the inferred category, or in the folder the user picked when there was no suggestion, or as Uncategorized. The result ranks categories with their share of all saves and gives the top category for TikTok, Instagram and YouTube separately. |
 | BQ3 | What percentage of saved items are reopened within seven days? | Type 2 | Alejandro Abril | Measures whether saved content is actually rediscovered, addressing the Sprint 1 save–forget problem. The backend compares `video_saved` with `video_opened` or `playback_requested` for the same video, counting an opening from 30 minutes to seven days after saving. Only saves at least seven days old enter the denominator; the result can be broken down by iOS and Android. |
 | BQ4 | How many saved items use the suggested folder versus a manually selected or created folder? | Type 2 | Alejandro Charry | [TODO] |
 | BQ5 | How many items does an average user save each week, and how many remain unorganised? | Type 2 | Gustavo | Shows whether people organise what they save or let it pile up, which was the main problem we found in Sprint 1. The backend computes it in `bq_weekly_saves` from analytics events. Every save from the app (`POST /v1/videos`) is logged as `video_saved`, together with whether it went into a folder and how many tags it has. A save counts as never organised when it had no folder and no tags and no later `video_updated` event added either one. The result gives the average and median saves per user per week and how many of those saves were never organised. A high weekly count where most saves stay unorganised means users are saving faster than they sort. |
@@ -29,7 +54,7 @@
 
 ### 3.1 System architecture
 
-[**Full Resolution Image**](https://github.com/user-attachments/assets/11511963-79cd-4471-b016-0e1c1aeb1bf2)
+[**[Full Resolution Image](https://github.com/user-attachments/assets/11511963-79cd-4471-b016-0e1c1aeb1bf2)**](https://github.com/user-attachments/assets/11511963-79cd-4471-b016-0e1c1aeb1bf2)
 
 <img width="1100" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/11511963-79cd-4471-b016-0e1c1aeb1bf2" />
 
@@ -49,10 +74,10 @@ Analytics shares the same database but has its own path. Raw events, both server
 
 | Architectural pattern | Design pattern | Responsible member | Where it is implemented | Diagram | Rationale |
 | --- | --- | --- | --- | --- | --- |
-| MVVM | Repository | David | `Centralia-iOS/Centralia/Features/Library/LibraryView.swift` and `LibraryViewModel.swift` implement the View and ViewModel layers. Repository contracts are defined in `Centralia-iOS/Centralia/Domain/Library/VideoItemRepository.swift` and `FolderRepository.swift`; their API implementations are in `Centralia-iOS/Centralia/Data/Network/APILibraryRepositories.swift`. `DependencyContainer.swift` injects either live API repositories or mock repositories. | [MVVM Repository diagram](#david-caro-mvvm-repository-diagram) | MVVM separates SwiftUI presentation from screen state and asynchronous business actions. The Repository pattern isolates data access behind domain contracts, allowing the same ViewModels to work with FastAPI-backed repositories in production and deterministic mock repositories in previews and tests. This improves testability, maintainability, and protects UI code from HTTP and persistence details. |
-| Client-server REST | Facade | Enrique | [TODO] | [TODO: diagram path/link] | [TODO] |
-| Layered architecture | Observer | Alejandro Abril | Presentation (`SearchView` / `SearchScreen`) → state holder (`SearchViewModel`) → domain repository interfaces → data implementations (`APISearchHistoryRepository` on iOS; local `MockSearchHistoryRepository` on Android) → FastAPI routes and PostgreSQL where the API is used. SwiftUI observes iOS `@Observable` state; Android Compose collects `StateFlow` with `collectAsStateWithLifecycle`. Android `LibraryRevisions` also publishes library changes via `StateFlow`. | [Layered architecture and Observer diagram](#alejandro-abril-layered-architecture-and-observer) | Separating presentation, domain contracts and data access keeps screens independent of API/storage details. Observable state updates the UI after loading, searching or library changes without screens polling repositories; Android's local search history is shown as local until its API implementation exists. |
-| Pipe-and-filter | Factory | Gustavo | iOS save flow. `SaveVideoViewModel` calls the import stages in order (detect, metadata, tags, folder suggestion) and then `POST /v1/videos`. Analytics events are created with factory methods on `ClientAnalyticsEvent` (`Features/Shared/AnalyticsTracking.swift`) and sent by `BatchingAnalyticsTracker`. | [Pipe-and-filter and Factory diagram](#gustavo-pipe-and-filter-and-factory) | Each stage has one job and passes its result to the next, so a stage can be tested or replaced on its own. If tags or the folder suggestion fail, the video is still saved. The factory methods build every event the same way, so a screen can't send a name or property the backend would reject. |
+| MVVM | Repository | David | `Centralia-iOS/Centralia/Features/Library/LibraryView.swift` and `LibraryViewModel.swift` implement the View and ViewModel layers. Repository contracts are defined in `Centralia-iOS/Centralia/Domain/Library/VideoItemRepository.swift` and `FolderRepository.swift`; their API implementations are in `Centralia-iOS/Centralia/Data/Network/APILibraryRepositories.swift`. `DependencyContainer.swift` injects either live API repositories or mock repositories. | [[MVVM Repository diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#david-caro-mvvm-repository-diagram)](#david-caro-mvvm-repository-diagram) | MVVM separates SwiftUI presentation from screen state and asynchronous business actions. The Repository pattern isolates data access behind domain contracts, allowing the same ViewModels to work with FastAPI-backed repositories in production and deterministic mock repositories in previews and tests. This improves testability, maintainability, and protects UI code from HTTP and persistence details. |
+| Client-server REST | Facade | Enrique | Client side: `Centralia-iOS/Centralia/Data/Network/APIClient.swift` and `centraliaV3/centralia-android/app/src/main/java/com/centralia/app/data/remote/ApiClient.kt` are the facades every remote repository calls through `send` and `execute`. Server side: the FastAPI routers in `Centralia-Backend/app/routers/` (`videos.py`, `imports.py`) and the services behind them (`app/services/media.py` for oEmbed metadata, `app/services/streams.py` for signed MP4 streams). | [[Client-server and Facade diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#enrique-client-server-rest-and-facade)](#enrique-client-server-rest-and-facade) | Both apps talk to one backend over a single REST contract, so business rules, external platform calls and analytics live in one place and iOS and Android behave the same. The API client hides everything a repository should not care about: base URL, JSON coding, the Bearer token, the `X-Client-Platform` header, timeouts and turning HTTP errors into typed errors. Repositories just ask for a path and a model, and changing how requests are made touches one class per app. |
+| Layered architecture | Observer | Alejandro Abril | Presentation (`SearchView` / `SearchScreen`) → state holder (`SearchViewModel`) → domain repository interfaces → data implementations (`APISearchHistoryRepository` on iOS; local `MockSearchHistoryRepository` on Android) → FastAPI routes and PostgreSQL where the API is used. SwiftUI observes iOS `@Observable` state; Android Compose collects `StateFlow` with `collectAsStateWithLifecycle`. Android `LibraryRevisions` also publishes library changes via `StateFlow`. | [[Layered architecture and Observer diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#alejandro-abril-layered-architecture-and-observer)](#alejandro-abril-layered-architecture-and-observer) | Separating presentation, domain contracts and data access keeps screens independent of API/storage details. Observable state updates the UI after loading, searching or library changes without screens polling repositories; Android's local search history is shown as local until its API implementation exists. |
+| Pipe-and-filter | Factory | Gustavo | iOS save flow. `SaveVideoViewModel` calls the import stages in order (detect, metadata, tags, folder suggestion) and then `POST /v1/videos`. Analytics events are created with factory methods on `ClientAnalyticsEvent` (`Features/Shared/AnalyticsTracking.swift`) and sent by `BatchingAnalyticsTracker`. | [[Pipe-and-filter and Factory diagram](https://claude.ai/chat/ab92e023-b838-4781-b56b-aa72daf1a5f5?artifact=db18d41e-b3f6-435e-9b59-d623e8715c39#gustavo-pipe-and-filter-and-factory)](#gustavo-pipe-and-filter-and-factory) | Each stage has one job and passes its result to the next, so a stage can be tested or replaced on its own. If tags or the folder suggestion fail, the video is still saved. The factory methods build every event the same way, so a screen can't send a name or property the backend would reject. |
 | Event-driven architecture | Strategy | Alejandro Charry | [TODO] | [TODO: diagram path/link] | [TODO] |
 
 ### David Caro: MVVM Repository diagram
@@ -107,6 +132,50 @@ flowchart TB
 **Rationale.** This diagram shows how Centralia applies MVVM and the Repository pattern across clearly separated layers. `LibraryView` is responsible only for presentation and user interaction, while `LibraryViewModel` owns screen state and coordinates asynchronous actions. The ViewModel depends on repository interfaces instead of concrete networking classes, so it does not contain HTTP or persistence logic.
 
 `DependencyContainer` injects the appropriate implementation at app startup: API repositories for the production app and `MockLibraryRepository` for previews and automated tests. The API repositories use `APILibraryClient` to communicate with the shared FastAPI backend through authenticated JSON requests. This separation improves maintainability and testability, allows implementations to be exchanged without changing the UI, and keeps infrastructure concerns outside the presentation layer.
+
+### Enrique: client-server REST and Facade
+
+```mermaid
+flowchart TB
+  subgraph Clients[Client side]
+    direction TB
+    VM["iOS and Android ViewModels<br/>VideoDetail, SaveVideo, Library"]
+    Repos["Remote repositories<br/>library, imports, auth"]
+    subgraph Facade[Facade]
+      IOSClient["iOS APIClient"]
+      AndroidClient["Android ApiClient"]
+    end
+    VM --> Repos
+    Repos -->|"send(path, model)"| IOSClient
+    Repos -->|"send(path, model)"| AndroidClient
+  end
+
+  subgraph Server[Server: Centralia FastAPI]
+    direction TB
+    MW["AnalyticsMiddleware<br/>api_request event"]
+    Routes["Routers<br/>/v1/imports/*, /v1/videos,<br/>/v1/videos/{id}/playback"]
+    Media["media.py<br/>oEmbed metadata"]
+    Streams["streams.py<br/>signed MP4 streams"]
+    DB[(PostgreSQL)]
+    MW --> Routes
+    Routes --> Media
+    Routes --> Streams
+    Routes --> DB
+  end
+
+  subgraph External[External platforms]
+    Platforms["YouTube, TikTok, Instagram"]
+  end
+
+  IOSClient -->|"HTTPS JSON + Bearer token<br/>X-Client-Platform: ios"| MW
+  AndroidClient -->|"HTTPS JSON + Bearer token<br/>X-Client-Platform: android"| MW
+  Media -->|"oEmbed / embed page"| Platforms
+  Streams -->|"yt-dlp download"| Platforms
+```
+
+**Rationale.** The top block is the Facade. ViewModels never build HTTP requests; they call repositories, and every remote repository goes through one API client per app with a short `send` or `execute` call. That client is the only place that knows the base URL, adds the Bearer token and the `X-Client-Platform` header, encodes and decodes JSON, and turns error responses into a typed error with the backend's code and message. If the server answers 401, it clears the stored token so the app goes back to sign-in. Because of this, the save screen, the library and the video detail all handle failures the same way, and a change to how we call the API is made once per app instead of in every repository.
+
+The bottom part is the client-server split. Both apps use the same REST contract, so the server is the single source of truth for videos, folders and metadata. My external-service feature sits here: when a user pastes a link, `/v1/imports/*` asks `media.py` for the short's title, creator and cover through the platform's oEmbed endpoint or public embed page. When the user plays it, `GET /v1/videos/{id}/playback` returns a signed stream URL from `streams.py` if the MP4 is ready, or the platform's embed URL otherwise. The phones never call YouTube, TikTok or Instagram directly, which keeps platform quirks and future API changes on the server. Every request also passes through `AnalyticsMiddleware`, and the save and import events it records are what BQ2 uses to count categories by platform.
 
 ### Alejandro Abril: layered architecture and Observer
 
