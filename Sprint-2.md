@@ -3,12 +3,6 @@
 
 ## 1. Business questions
 
-> For every implemented BQ, the Sprint 2 brief requires its owner, type and a brief rationale. BQs must come from Sprint 1 and be implemented in the analytics system.
-
-### Changes after Sprint 1 feedback
-
-[TODO: Write `No changes` or briefly state what changed and why.]
-
 | BQ | Question | Type | Owner | Brief rationale |
 | --- | --- | --- | --- | --- |
 | BQ1 | Is the average content-search response time below 500 ms across supported devices? | Type 1 | David | [TODO] |
