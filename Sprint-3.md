@@ -287,14 +287,14 @@ Any of us can run both apps on a real phone during the Viva Voce.
 
 | Practice | How we used it | Link |
 | --- | --- | --- |
-| Milestone | A **Sprint 3** milestone in each repo, with every issue and PR in it | _[links]_ |
-| Issues | One issue per change, plus issues for the justifications, the scenarios, the real-device tests and Firebase; each with an assignee and labels | _[links]_ |
-| Pull requests | One PR per issue (`Closes #n`). A teammate on the same platform reviews it and merges it with **Squash and merge**. Nobody merges their own PR. | _[links]_ |
-| Kanban | The organization project **Content Centralization Project**: Todo, In progress, In review, Done | [Project board](https://github.com/orgs/MovilesS1G17/projects/1) |
-| Commits | A title plus a description in every commit, spread across the sprint | — |
+| Milestone | Sprint 3 work is grouped in repository milestones for Android and iOS. | [Android](https://github.com/MovilesS1G17/Kotlin/milestone/1) · [iOS](https://github.com/MovilesS1G17/Centralia-iOS/milestone/1) |
+| Issues | Issues track implementation work and follow-up activities, including strategy justifications, connectivity scenarios, real-device testing, and Firebase distribution. | [Android issues](https://github.com/MovilesS1G17/Kotlin/issues?q=is%3Aissue%20milestone%3A%22Sprint%203%22) · [iOS issues](https://github.com/MovilesS1G17/Centralia-iOS/issues?q=is%3Aissue%20milestone%3A%22Sprint%203%22) |
+| Pull requests | Pull requests organize the changes proposed for each app. Their discussions and histories provide the review and merge records. | [Android PRs](https://github.com/MovilesS1G17/Kotlin/pulls?q=is%3Apr%20milestone%3A%22Sprint%203%22) · [iOS PRs](https://github.com/MovilesS1G17/Centralia-iOS/pulls?q=is%3Apr%20milestone%3A%22Sprint%203%22) |
+| Kanban | The organization project **Content Centralization Project** tracks the team’s work. | [Project board](https://github.com/orgs/MovilesS1G17/projects/1) |
+| Commits | Repository histories record the implementation changes and their authors. | [Android](https://github.com/MovilesS1G17/Kotlin/commits/main/) · [iOS](https://github.com/MovilesS1G17/Centralia-iOS/commits/main/) |
 
 ---
 
 # 10. Ethics video
 
-_[Link to the Sprint 3 ethics video (6 minutes)]_
+_[[Link to the Sprint 3 ethics video (6 minutes)](https://www.youtube.com/watch?v=EPmwpxZY9GA)]_
