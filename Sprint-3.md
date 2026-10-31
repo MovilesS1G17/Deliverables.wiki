@@ -224,7 +224,7 @@ Evidence recorded on a real iPhone running the app against the backend in Docker
 | 6 | The connection drops in the middle of a sync | The sync stops and keeps the rest for next time | <img width="160" alt="IMG_4259 2" src="https://github.com/user-attachments/assets/aa4a139b-3a84-46df-9c90-167bb9daf298" /> |
 | 7 | A change made offline points to a short deleted on another phone | The server answers 404 and that change is dropped so it doesn't block the queue | — |
 | 8 | You reopen a short you watched less than 10 minutes ago | It plays without asking `/playback` again | [▶️ Watch video](https://github.com/user-attachments/assets/d456c619-87dd-4c52-a8b1-a6caecd7ac2b) |
-| 9 | You play a short that isn't cached while offline | You get the offline message instead of a player stuck loading | — |
+| 9 | You play a short that isn't cached while offline | You get the offline message instead of a player stuck loading | <img width="603" height="1311" alt="IMG_4260 2" src="https://github.com/user-attachments/assets/b1ef3ad0-889f-49a9-9ca5-83d043b1540f" />|
 | 10 | You sign out | The offline copy, the outbox and the caches are deleted | <img width="160" alt="IMG_4279" src="https://github.com/user-attachments/assets/702630af-a361-440f-b54c-6b36865cfee0" /> |
 
 ## 7.4 iOS test run
