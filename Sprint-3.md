@@ -216,16 +216,24 @@ Evidence recorded on a real iPhone running the app against the backend in Docker
 
 | # | Scenario | What the app does (Android and iOS) | Evidence |
 | --- | --- | --- | --- |
-| 1 | You open the app in airplane mode | Library, folders and search open with the saved copy, covers you've seen are there, and the banner is on | EVIDENCIA_1 |
-| 2 | You delete a short offline and shake to undo | The delete and the undo cancel out; nothing is sent | EVIDENCIA_2 |
-| 3 | You change tags and a folder offline, then reconnect | The banner says "Back online · syncing 2 changes…", the changes go out in order and the lists reload | EVIDENCIA_3 |
-| 4 | You edit the same note twice offline | Only the last version is sent | EVIDENCIA_4 |
-| 5 | You try to save a short offline | You get the connection message and nothing is saved halfway | EVIDENCIA_5 |
-| 6 | The connection drops in the middle of a sync | The sync stops and keeps the rest for next time | EVIDENCIA_6 |
+| 1 | You open the app in airplane mode | Library, folders and search open with the saved copy, covers you've seen are there, and the banner is on |
+<img width="603" height="1311" alt="IMG_4280" src="https://github.com/user-attachments/assets/6f43d0df-7894-4e4b-8d22-84727c31563c" />|
+| 2 | You delete a short offline and shake to undo | The delete and the undo cancel out; nothing is sent | 
+<img width="603" height="1311" alt="IMG_4274" src="https://github.com/user-attachments/assets/910a2580-ac6b-416f-84c2-77ba5ca6b58d" />|
+| 3 | You change tags and a folder offline, then reconnect | The banner says "Back online · syncing 2 changes…", the changes go out in order and the lists reload |
+<img width="603" height="1311" alt="IMG_4259 2" src="https://github.com/user-attachments/assets/a517ee82-e12e-4598-a5e9-65d8e9dfd396" /> |
+| 4 | You edit the same note twice offline | Only the last version is sent | https://github.com/user-attachments/assets/2db313e1-977a-4eb1-839e-5905069e02a8  |
+
+
+| 5 | You try to save a short offline | You get the connection message and nothing is saved halfway |
+<img width="603" height="1311" alt="IMG_4273" src="https://github.com/user-attachments/assets/0fdc4cf2-3a1a-4fc2-9183-f203e949dba2" /> |
+| 6 | The connection drops in the middle of a sync | The sync stops and keeps the rest for next time | <img width="603" height="1311" alt="IMG_4259 2" src="https://github.com/user-attachments/assets/aa4a139b-3a84-46df-9c90-167bb9daf298" /> |
+
 | 7 | A change made offline points to a short deleted on another phone | The server answers 404 and that change is dropped so it doesn't block the queue | EVIDENCIA_7 |
-| 8 | You reopen a short you watched less than 10 minutes ago | It plays without asking `/playback` again | EVIDENCIA_8 |
+| 8 | You reopen a short you watched less than 10 minutes ago | It plays without asking `/playback` again | https://github.com/user-attachments/assets/d456c619-87dd-4c52-a8b1-a6caecd7ac2b |
 | 9 | You play a short that isn't cached while offline | You get the offline message instead of a player stuck loading | EVIDENCIA_9 |
-| 10 | You sign out | The offline copy, the outbox and the caches are deleted | EVIDENCIA_10 |
+| 10 | You sign out | The offline copy, the outbox and the caches are deleted |  
+<img width="603" height="1311" alt="IMG_4279" src="https://github.com/user-attachments/assets/702630af-a361-440f-b54c-6b36865cfee0" /> |
 
 ## 7.4 iOS test run
 
