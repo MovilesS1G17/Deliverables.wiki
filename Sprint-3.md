@@ -57,115 +57,105 @@ Everything we shipped in Sprint 2 still works on both apps. After the Sprint 2 r
 
 ---
 
-# 3. Business questions
+# 3. Business Questions
 
-## 3.1 The five Sprint 3 BQs
+## 3.1 This sprint's questions
 
-All five come from the list we wrote in Sprint 1 and keep the type they had there. The Sprint 2 BQs (1 to 5) are still on the dashboard; these ones have their own "Sprint 3" row.
+We took all five from the list we turned in for Sprint 1. They are different from the ones we used in Sprint 2 (Sprint 1 #1, #3, #4, #5 and #6).
 
-| BQ | Owner | Sprint 1 # | Type | Question |
-| --- | --- | --- | --- | --- |
-| BQ6 | David | #2 | 1 | What is the average time required to load the unified content library, and how does it vary across supported devices? |
-| BQ7 | Enrique | #9 | 3 | Is there a relationship between the source platform of saved content (TikTok, Instagram, YouTube) and the likelihood that a user reopens it? |
-| BQ8 | Alejandro Abril | #7 | 3 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? |
-| BQ9 | Gustavo | #14 | 5 | How does search response time across different devices affect users' ability to retrieve and reopen previously saved content? |
-| BQ10 | Alex | #8 | 3 | Are users manually creating folders and moving saved content into them frequently enough to justify building an AI-powered auto-organization feature? |
+| BQ | Sprint 1 # | Who | Type | Question | Why we care |
+| --- | --- | --- | --- | --- | --- |
+| 6 | #2 | David Caro | 1 | What is the average time required to load the unified content library, and how does it vary across supported devices? | The library is the first thing people see. If it's slow they leave. This tells us if one of the apps needs work and if we meet the 2-second scenario we set in Sprint 1. |
+| 7 | #9 | Enrique Gomez | 3 | Is there a relationship between the source platform of saved content (TikTok, Instagram, YouTube) and the likelihood that a user reopens it? | It shows which platform's shorts people actually come back to, so we know where better import and playback pay off. |
+| 8 | #7 | Alejandro Abril | 3 | How does organizing saved content with folders or tags affect the likelihood that users retrieve and interact with that content later? | Our whole pitch is "organize it and you'll find it again". This checks if that's true. |
+| 9 | #14 | Gustavo Candela | 5 | How does search response time across different devices affect users' ability to retrieve and reopen previously saved content? | It connects speed with behavior: if slow search means fewer reopens, making search faster is worth it. |
+| 10 | #8 | Alejandro Charry | 3 | Are users manually creating folders and moving saved content into them frequently enough to justify building an AI-powered auto-organization feature? | It decides if we build the premium AI organizer. Our rule: at least one manual organizing action per active user per week. |
 
-## 3.2 Where they are answered
+## 3.2 How we answer them
 
-Every BQ is computed in `Centralia-Backend/app/analytics/business.py` from the events in `analytics_events`, served at `GET /v1/analytics/report` and drawn as one tile on the `/analytics` dashboard. The tests are in `Centralia-Backend/tests/test_business_questions.py`.
+Everything is computed from the raw analytics events in `Centralia-Backend/app/analytics/business.py`, and the results are served at `GET /v1/analytics/business-questions?days=30`. The apps didn't need any new code for this: the data comes from requests they already make.
 
-```mermaid
-flowchart LR
-    A[Android app] --> API[Centralia API]
-    I[iOS app] --> API
-    API -->|middleware + domain events| E[(analytics_events)]
-    E -->|worker every 15 min| M[(daily metrics)]
-    M --> B[business.py: BQ6 to BQ10]
-    B --> D[/analytics dashboard/]
-```
-
-| BQ | What we measure |
-| --- | --- |
-| BQ6 | Response time of the library request, split by platform (Android / iOS), average and p95, against a 2 s target |
-| BQ7 | Share of saved shorts that get reopened, per source platform |
-| BQ8 | Reopen rate of shorts with a folder or tags vs. shorts with neither |
-| BQ9 | Each user's average search response time; users under 500 ms are "fast", the rest "slow"; reopen rate of each group |
-| BQ10 | Manual organization actions (create folder, move, tag) per user per week, against a rule of 1 per week |
+| BQ | Data | How we count it |
+| --- | --- | --- |
+| 6 | `api_request` for `GET /v1/videos` and `GET /v1/folders`, split by app | Average and p95 time per app; the goal is a p95 under 2 s. When the library opens from the offline copy, nothing reaches the server, so those loads aren't counted. |
+| 7 | `video_saved.video_platform` plus `playback_requested` / `video_opened` | Share of saved shorts played again between 30 minutes and 7 days after saving, per platform. Only saves at least 7 days old count. |
+| 8 | `video_saved` (folder, tags), `video_updated` and the reopens | Reopen rate of organized shorts (folder or tags when saved or within 7 days) against unorganized ones. |
+| 9 | Each user's search requests (the same ones as BQ1) and their reopens | We split users by their average search time (under or over 500 ms) and compare how much each group reopens, overall and per app. |
+| 10 | `api_request` `POST /v1/folders` and `video_updated` with `folder` | Folders created plus shorts moved by hand, per active user per week, compared with the one-per-week rule. |
 
 ## 3.3 Results
 
-These numbers come from the dashboard after loading simulated data (`python -m app.analytics simulate`: 40 users over 21 days). They show that every BQ is computed end to end; we will read them again with real users.
+The dashboard (`GET /analytics`) shows one tile per BQ. Sprint 3 has its own row, and every tile says which Sprint 1 question it answers.
 
-| BQ | Result | What it tells us |
+FOTO_DASHBOARD
+
+The numbers below come from the dashboard after loading simulated data (`python -m app.analytics simulate`: 40 users over 21 days), to check that every BQ is computed end to end.
+
+| BQ | What the tile shows | Result |
 | --- | --- | --- |
-| BQ6 · David | 448 ms average (Android 436 ms, iOS 475 ms, p95 1516 ms) | Well under the 2 s target on both platforms. |
-| BQ7 · Enrique | YouTube 43.2%, TikTok 41.9%, Instagram 39.0% reopened (gap 4.2 pts) | YouTube shorts are reopened the most, but the gap between platforms is small. |
-| BQ8 · Alejandro Abril | -25.6 pts (organized 41.1% vs. not organized 66.7%, 195 saves) | Organized shorts are reopened less; organizing doesn't seem to drive reopening. |
-| BQ9 · Gustavo | -0.6 pts (fast search 41.4% vs. slow 42.0%, 20 vs 6 users) | Search speed doesn't change reopening, but the slow group is too small to be sure. |
-| BQ10 · Alex | 0.4 manual actions per user per week; 70.0% of users organize by hand | Below the 1/week rule, so AI auto-organization isn't justified yet. |
+| 6 | Average library load time (green when p95 is under 2 s on both apps) | 448 ms average (Android 436 ms, iOS 475 ms, p95 1516 ms): under the 2 s target |
+| 7 | Reopen rate of the most revisited platform and the gap to the least | YouTube 43.2% (TikTok 41.9%, Instagram 39.0%): gap of 4.2 pts |
+| 8 | Difference in reopen rate, organized vs. not organized | -25.6 pts (organized 41.1% vs. not organized 66.7%, 195 saves) |
+| 9 | Difference in reopen rate, fast vs. slow search | -0.6 pts (fast 41.4% vs. slow 42.0%, 20 vs. 6 users): search speed doesn't change reopening yet, but the slow group is too small to be sure |
+| 10 | Manual organizing actions per user per week | 0.4 per user per week (70.0% of users organize by hand): below the 1/week rule |
 
-### BQ9 · Gustavo (Sprint 1 #14, Type 5)
+## 3.4 The analytics pipeline
 
-**Question:** How does search response time across different devices affect users' ability to retrieve and reopen previously saved content?
+```mermaid
+flowchart LR
+    A[Android app] -->|REST + X-Client-Platform| M
+    I[iOS app] -->|REST + X-Client-Platform| M
+    M[AnalyticsMiddleware<br/>one api_request per call] --> E[(analytics_events<br/>PostgreSQL)]
+    R[Routers<br/>domain events] --> E
+    E --> P[Daily pipeline<br/>metrics per day]
+    E --> B[business.py<br/>BQ1–BQ10]
+    P --> D[Dashboard /analytics]
+    B --> D
+```
 
-**How we measure it:** the backend records how long every search takes (`api_request` on the search route) and whether the user opens one of the results afterwards. We split users into fast search (under 500 ms on average) and slow search, and compare how often each group reopens saved shorts.
-
-**Where:** `Centralia-Backend/app/analytics/business.py`, BQ9 tile on the `/analytics` dashboard.
-
-**Result:** -0.6 points. Users with fast search reopen 41.4% of the time and users with slow search 42.0% (20 vs 6 users). With these numbers, search speed doesn't change how often people reopen content, but the slow group is too small to be sure. We'll repeat it with real users.
-
-**What we do with it:** for now, making search faster isn't worth the effort. If real data shows the slow group reopening less, the next step is caching the results of recent searches on the phone.
+Why it's built this way: events are written after the response goes out, in their own transaction, so analytics can never slow down or break what the user is doing. The BQs read the raw events instead of the daily totals, so each answer is exact for the window you pick. We don't keep personal data: links are stored as a keyed hash and searches only as their length.
 
 ---
 
 # 4. Multithreading
 
-| | Android (Enrique) | iOS (David) |
-| --- | --- | --- |
-| Parallel loading | `coroutineScope { async {…} }` loads videos and folders at the same time in Library and Search | `async let` in Library and Search |
-| Background work | App scope with `SupervisorJob() + Dispatchers.IO`: disk writes and syncing never block the main thread (no ANR) | `actor`s for disk, outbox and syncing; `Task(priority: .utility)` for syncing |
-| Mutual exclusion | `Mutex` in `SyncManager`, `LocalLibraryStore` and `PendingActionQueue` | The `actor`s serialize access; `isSyncing` stops two syncs at once |
-| Back to the UI | `withContext(Dispatchers.Main)` when syncing ends | `DispatchQueue.main.async` from the `NWPathMonitor` queue; `@MainActor` for UI state |
-| Other | `ConnectivityManager` reports changes through a callback | Covers decoded on `DispatchQueue.global(qos: .userInitiated)` |
-
-Code: Android `data/offline/SyncManager.kt`, `CentraliaApplication.kt`, `LibraryViewModel`, `SearchViewModel`. iOS `Centralia/Data/Offline/SyncManager.swift`, `ConnectivityMonitor.swift`, `LibraryViewModel`, `SearchViewModel`.
+| App | Who | Where | What we did | Why |
+| --- | --- | --- | --- | --- |
+| Android | Enrique | `feature/library/LibraryViewModel.kt`, `feature/search/SearchViewModel.kt` | Videos, folders and recent searches load at the same time with `coroutineScope { async { … } }` | Before, each request waited for the previous one. Now the screen waits only for the slowest. |
+| Android | Enrique | `data/offline/SyncManager.kt` | Sync runs on a background scope (`SupervisorJob() + Dispatchers.IO`), a `Mutex` allows one sync at a time and the reload goes back with `withContext(Dispatchers.Main)` | Network and disk work stay off the main thread, so no ANRs and no frozen UI. One failed job doesn't cancel the rest. |
+| Android | Alex | `data/local/LocalLibraryStore.kt`, `data/local/PendingActionQueue.kt` | Every file read and write runs in `withContext(Dispatchers.IO)` behind a `Mutex` | Two coroutines writing the same file at once could corrupt it. |
+| iOS | David | `Centralia/Features/Library/LibraryViewModel.swift`, `Centralia/Features/Search/SearchViewModel.swift` | Videos and folders load together with `async let` | Same idea as on Android: wait for the slowest, not the sum. |
+| iOS | David | `Centralia/Data/Offline/SyncManager.swift`, `Centralia/Data/Offline/ConnectivityMonitor.swift` | Sync is an `actor` started from a `Task(priority: .utility)`. `NWPathMonitor` reports on its own serial `DispatchQueue` and hands each change to `DispatchQueue.main` | The actor stops two syncs from overlapping. Watching the network is constant background work, and only the result touches the UI. |
+| iOS | Alejandro | `Centralia/Data/Local/LocalLibraryStore.swift`, `Centralia/Data/Local/PendingActionQueue.swift` | The files are owned by `actor`s | Only one call touches each file at a time, without hand-written locks, and never on the main thread. |
+| iOS | Gustavo | `Centralia/Shared/Components/CoverImageLoader.swift` | Covers are decoded on `DispatchQueue.global(qos: .userInitiated)` with `preparingForDisplay()` | Decoding JPEGs on the main thread makes scrolling stutter. |
 
 ---
 
 # 5. Local storage
 
-| What | Android (Alex) | iOS (Alejandro Abril) | Why |
-| --- | --- | --- | --- |
-| Library copy (videos + folders) | `files/offline/library.json` (kotlinx.serialization, atomic write) | `Application Support/offline/library.json` (Codable, atomic and encrypted write) | It's structured data; one JSON file is simple and enough, no local database needed |
-| Pending changes (outbox) | `files/offline/outbox.json` | `Application Support/offline/outbox.json` | They must survive closing the app or restarting the phone |
-| Profile and recent searches | `SharedPreferences` | `UserDefaults` | Small key-value data |
+| App | Who | What | Where | Why this kind of storage |
+| --- | --- | --- | --- | --- |
+| Android | Alex | Last copy of the library (videos and folders) | `filesDir/offline/library.json` (`data/local/LocalLibraryStore.kt`) | It's a list we always read and write whole, so a JSON file is enough; a database would add a schema for nothing. We write a temp file and rename it, so a crash never leaves half a file. |
+| Android | Alex | Changes made offline (the outbox) | `filesDir/offline/outbox.json` (`data/local/PendingActionQueue.kt`) | They have to survive closing the app or restarting the phone until they reach the server. |
+| Android | Alex | Profile, notification settings and recent searches | `SharedPreferences` (`data/offline/OfflineUserRepository.kt`, `data/offline/OfflineSearchHistoryRepository.kt`) | Small key-value data. |
+| iOS | Alejandro | Last copy of the library | `Application Support/offline/library.json` (`Centralia/Data/Local/LocalLibraryStore.swift`) | Same reasons as Android. Written atomically and with file protection on. |
+| iOS | Alejandro | Changes made offline (the outbox) | `Application Support/offline/outbox.json` (`Centralia/Data/Local/PendingActionQueue.swift`) | Same reasons as Android. |
+| iOS | Alejandro | Profile, notification settings and recent searches | `UserDefaults` (`Centralia/Data/Offline/OfflineProfileRepositories.swift`) | Small key-value data. |
 
-Signing out deletes all of the above, and the caches.
-
-Code: Android `data/local/LocalLibraryStore.kt`, `PendingActionQueue.kt`. iOS `Centralia/Data/Local/LocalLibraryStore.swift`, `PendingActionQueue.swift`, `PendingAction.swift`, `Centralia/Data/Offline/OfflineProfileRepositories.swift`.
+The outbox follows the same two rules on both apps: if you undo a delete that never reached the server, both are dropped; and if you edit the same thing twice (folder, note or tags), only the newest edit is kept. When you sign out we delete the offline copy, the outbox and the caches.
 
 ---
 
 # 6. Caching
 
-## Android (Enrique)
-
-| What | Where | Policy |
-| --- | --- | --- |
-| Library in memory | `data/local/LibraryMemoryCache.kt` (`@Volatile`) | Avoids re-reading the file between screens offline |
-| Playback answers | `LruCache` of 32 entries, 10 minutes, key includes the network | Same rule as iOS |
-| Covers | Coil: 20% of memory + 100 MB on disk (`cacheDir/covers`) | Cache falling back to network |
-
-## iOS (Gustavo)
-
-| What | Where | Policy | Why |
-| --- | --- | --- | --- |
-| Library in memory | `Centralia/Data/Local/LibraryMemoryCache.swift` | `NSCache`, filled after every successful load | Moving between screens offline doesn't re-read `library.json` from disk each time. |
-| Playback answers | `Centralia/Data/Local/LibraryMemoryCache.swift` | `NSCache` of 32 entries, 10 minutes, key = video id + network type | The signed stream link lasts 6 hours, so 10 minutes never hands out an expired link. The network is part of the key because on mobile data the backend answers with the data-saver version. |
-| Covers | `Centralia/Shared/Components/CoverImageLoader.swift` | `NSCache` in memory + `URLCache` of 100 MB on disk (`Caches/covers`); images decoded on `DispatchQueue.global(qos: .userInitiated)` | A cover you saw once still shows in airplane mode, and decoding never blocks the main thread. |
-
-We picked `NSCache` over a plain dictionary because iOS empties it on its own when the phone runs low on memory, so the cache can't get the app killed. Covers and playback use cache falling back to network because they almost never change and asking again only costs data and time. The library does the opposite (network falling back to cache) because the user wants the newest version and the saved copy is only the backup.
+| App | Who | What | Where | Policy | Why |
+| --- | --- | --- | --- | --- | --- |
+| Android | Enrique | Library and folder lists | `data/local/LibraryMemoryCache.kt` | Kept in memory while the app is open | Switching between Library, Search and Folders offline doesn't reread the file. |
+| Android | Enrique | Playback answers | `data/local/LibraryMemoryCache.kt` | `LruCache` with the last 32 shorts, for 10 minutes; the key is the video plus the network type | Opening a short again skips the `/playback` call. The video link lasts 6 hours, so 10 minutes is safe. We key by network because on mobile data the backend answers in data-saver mode. |
+| Android | Enrique | Covers | `CentraliaApplication.kt` (Coil) | 20 % of the app's memory plus 100 MB on disk in `cacheDir/covers` | Covers you've already seen show up offline and don't download again. |
+| iOS | Gustavo | Library and folder lists | `Centralia/Data/Local/LibraryMemoryCache.swift` | Kept in memory while the app is open | Same as Android. |
+| iOS | Gustavo | Playback answers | `Centralia/Data/Local/LibraryMemoryCache.swift` | `NSCache` with 32 shorts, for 10 minutes, keyed by video and network | Same as Android, and `NSCache` gives memory back when the system needs it. |
+| iOS | Gustavo | Covers | `Centralia/Shared/Components/CoverImageLoader.swift` | `NSCache` of 200 decoded images plus a 100 MB `URLCache` in `Caches/covers` that reads the cache first | Covers you've already seen show up offline. |
 
 ---
 
@@ -173,7 +163,7 @@ We picked `NSCache` over a plain dictionary because iOS empties it on its own wh
 
 ## 7.1 One strategy per functionality
 
-Both apps follow the same rules. On Android they live in `data/offline/OfflineFirstLibraryRepository.kt` (Alex); on iOS in `Centralia/Data/Offline/OfflineFirstLibraryRepository.swift` (Gustavo). Syncing is done by `SyncManager` (Enrique on Android, David on iOS). The offline banner is `ui/components/OfflineBanner.kt` on Android and `Centralia/Shared/Components/OfflineBanner.swift` on iOS.
+Both apps follow the same rules. On Android they live in `data/offline/OfflineFirstLibraryRepository.kt` (Alex); on iOS in `Centralia/Data/Offline/OfflineFirstLibraryRepository.swift` (Gustavo). Syncing is done by `SyncManager` (Enrique on Android, David on iOS).
 
 | Functionality | Strategy | What happens offline |
 | --- | --- | --- |
@@ -186,8 +176,6 @@ Both apps follow the same rules. On Android they live in `data/offline/OfflineFi
 | Create, rename or delete a folder | Network only | "You're offline. Creating a folder needs a connection…" |
 | Save a short | Network only | "Couldn't save video. You're offline. Saving a short needs a connection." Nothing is saved halfway. |
 | Log in, sign up, email code, password reset | Network only | A connection error, and you stay on the same screen. |
-
-The screens never know where the data came from. They ask `OfflineFirstLibraryRepository`, and the repository decides: online it calls the API and refreshes the memory and disk copies; offline it answers from memory, and if memory is empty, from `library.json`.
 
 ## 7.2 How it fits together
 
@@ -224,9 +212,9 @@ sequenceDiagram
 
 ## 7.3 Scenarios we handle
 
-Evidence was recorded on a real iPhone running the app against the backend in Docker.
+Evidence recorded on a real iPhone running the app against the backend in Docker.
 
-| # | Scenario | What the app does (Android and iOS) | Evidence (iOS) |
+| # | Scenario | What the app does (Android and iOS) | Evidence |
 | --- | --- | --- | --- |
 | 1 | You open the app in airplane mode | Library, folders and search open with the saved copy, covers you've seen are there, and the banner is on | EVIDENCIA_1 |
 | 2 | You delete a short offline and shake to undo | The delete and the undo cancel out; nothing is sent | EVIDENCIA_2 |
@@ -241,65 +229,69 @@ Evidence was recorded on a real iPhone running the app against the backend in Do
 
 ## 7.4 iOS test run
 
-Tested in Xcode 27.1 and on a real iPhone, with the backend running locally in Docker.
-
 | Check | Result |
 | --- | --- |
-| Build | Builds |
-| Unit tests (`CentraliaTests`) | 146 total: 142 pass, 4 fail |
-| UI tests (`CentraliaUITests`) | 11 total: 9 fail because they need a signed-in session; not counted as Sprint 3 tests |
+| Build | Builds in Xcode 27.1 and runs on a real iPhone |
+| Unit tests (`CentraliaTests`) | 146 total: 142 pass. Every Sprint 3 test passes (outbox, local storage, playback cache, `X-Queued-At` / `X-Undo-Method`, sync failure rules). The 4 that fail come from earlier sprints (search wording, a URL policy edge case and two smart-folder tests). |
 | Backend tests | 138 passed |
 
-Every new Sprint 3 test passes: the outbox, local storage, playback cache, the `X-Queued-At` and `X-Undo-Method` headers, the sync failure rules and `BatchingAnalyticsTracker`. The 4 failing unit tests come from earlier sprints and are still open:
+---
 
-| Test | Reason |
+# 8. Justifying each other's strategies
+
+> ✍️ Each of us writes this part ourselves. The notes in brackets only say what to cover.
+
+## 8.1 Android
+
+**Enrique on Alex's local storage and eventual connectivity**
+
+_[Why a JSON file fits the library copy better than a database; why the outbox has to live on disk; why SharedPreferences for the profile and searches; why each functionality got the connectivity strategy it has.]_
+
+**Alex on Enrique's multithreading and caching**
+
+_[Why `Dispatchers.IO` and a `SupervisorJob` scope prevent ANRs; why `async`/`await` makes the screens faster; why an LRU cache with a 10-minute limit and the network in the key; why Coil's disk cache for covers.]_
+
+## 8.2 iOS
+
+**David on Alejandro's local storage and Gustavo's caching and connectivity**
+
+_[Why actors own the files; why Application Support and UserDefaults; why NSCache and URLCache for covers; why the library falls back to the cache.]_
+
+**Alejandro on David's multithreading and Gustavo's caching and connectivity**
+
+_[Why `async let`; why NWPathMonitor runs on a background queue; why SyncManager is an actor; why the playback cache depends on the network.]_
+
+**Gustavo on David's multithreading and Alejandro's local storage**
+
+Covers are decoded on `DispatchQueue.global(qos: .userInitiated)` instead of the main thread, following the same background-queue rule David uses for `NWPathMonitor`. Turning a JPEG into pixels takes time, and doing it on the main thread makes scrolling stutter; only the finished image goes back to the UI. David's sync lives in an `actor` (`SyncManager`) outside the screens: if it lived in a ViewModel it would stop every time the user changed screens, and two syncs could start at once and send the same change twice. The actor lets one task touch the outbox at a time, and `NWPathMonitor` starts the sync on its own when the network comes back.
+
+Alejandro saves the outbox to disk in Application Support, not in memory, Caches or `UserDefaults`. Memory is lost when the app closes, and iOS can wipe Caches when the phone is low on space, so either way the user's offline changes would disappear. Application Support isn't cleared by the system and is part of the phone's backup. `UserDefaults` is for small key-value data, not a list that grows. The file is written atomically, so a crash in the middle of a save never leaves it broken.
+
+---
+
+# 9. Real devices and how we worked
+
+## 9.1 Testing on real devices
+
+| Platform | How the TAs get the app |
 | --- | --- |
-| `searchDoesNotClaimTranscriptOrCaptionMatching` | Expects search to ignore transcripts and captions, but the Sprint 2 search includes them |
-| `httpToTheInternetIsRejectedEvenWhenLocalHTTPIsOn` | `PlaybackURLPolicy` treats `192.168.1.10.example.com` as a local host |
-| `smartFolderSuggestionCreatesAndSelectsAMissingFolder` | Smart folder suggestion, still to review |
-| `offersToCreateAMissingFolderWithAFittingIcon` | Smart folder suggestion, still to review |
+| Android | We send the APK through Firebase App Distribution to the 7 TAs and post in the Teams general channel. _[link]_ |
+| iOS | We message our TA on Teams to set up a test on a real iPhone. |
+
+Any of us can run both apps on a real phone during the Viva Voce.
+
+## 9.2 Repository
+
+| Practice | How we used it | Link |
+| --- | --- | --- |
+| Milestone | A **Sprint 3** milestone in each repo, with every issue and PR in it | _[links]_ |
+| Issues | One issue per change, plus issues for the justifications, the scenarios, the real-device tests and Firebase; each with an assignee and labels | _[links]_ |
+| Pull requests | One PR per issue (`Closes #n`). A teammate on the same platform reviews it and merges it with **Squash and merge**. Nobody merges their own PR. | _[links]_ |
+| Kanban | The organization project **Content Centralization Project**: Todo, In progress, In review, Done | [Project board](https://github.com/orgs/MovilesS1G17/projects/1) |
+| Commits | A title plus a description in every commit, spread across the sprint | — |
 
 ---
 
-# 8. Cross-justification
+# 10. Ethics video
 
-Each of us reviewed and justified the strategies of our teammates on the same platform.
-
-### Enrique on Alex (Android)
-
-PENDIENTE_ENRIQUE
-
-### Alex on Enrique (Android)
-
-PENDIENTE_ALEX
-
-### David on Alejandro and Gustavo (iOS)
-
-PENDIENTE_DAVID
-
-### Alejandro Abril on David and Gustavo (iOS)
-
-PENDIENTE_ALEJANDRO
-
-### Gustavo on David and Alejandro (iOS)
-
-David put syncing in an `actor` (`SyncManager`) that runs outside the screens. If syncing lived inside a ViewModel, it would stop every time the user changed screens, and two syncs could start together and send the same change twice. The `actor` lets only one task touch the outbox at a time, and `isSyncing` stops a second sync from starting. `NWPathMonitor` reports when the network comes back, so syncing starts without the user doing anything, and the UI update goes back to the main thread.
-
-Alejandro keeps the outbox (`PendingActionQueue`) and the library copy in Application Support, not in Caches or `UserDefaults`. iOS can wipe Caches when the phone is low on space, and losing the outbox means losing the user's changes. Application Support isn't cleared by the system and is included in the phone's backup. `UserDefaults` is meant for small key-value data, not a list that keeps growing. The file is also written atomically, so if the app closes halfway through a save, the file isn't left broken.
-
----
-
-# 9. Release and how we worked
-
-**Android APK:** PENDIENTE_LINK_FIREBASE (Firebase App Distribution)
-
-**iOS:** run from Xcode on a device; set `CentraliaAPIBaseURL` in `Centralia/Info.plist` to the backend address (see the iOS README).
-
-**Backend:** `docker compose up --build` in `Centralia-Backend` (see its README).
-
-**Process:**
-
-- Every change has its own issue, assigned to its owner and linked to the **Sprint 3** milestone and the Kanban board.
-- Each change went in through a pull request that closes its issue, and a teammate reviewed and merged it. Nobody merged their own PR.
-- iOS: PRs #31 to #53 in `Centralia-iOS`, in the order we agreed so every step builds.
-- Backend: PR #5 in `Centralia-Backend` (offline headers, shake-to-undo, data saver and BQ6 to BQ10).
+_[Link to the Sprint 3 ethics video (6 minutes)]_
