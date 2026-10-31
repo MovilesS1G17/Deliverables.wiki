@@ -254,11 +254,15 @@ _[Why `Dispatchers.IO` and a `SupervisorJob` scope prevent ANRs; why `async`/`aw
 
 **David on Alejandro's local storage and Gustavo's caching and connectivity**
 
-_[Why actors own the files; why Application Support and UserDefaults; why NSCache and URLCache for covers; why the library falls back to the cache.]_
+Alejandro keeps the library snapshot and pending actions inside actors because more than one async task can try to read or update them at once. Without that protection, a save, delete, and sync could overwrite each other or leave the local JSON files inconsistent. The library and outbox live in Application Support because they must survive app restarts; keeping them only in memory would lose the user’s saved content and offline changes when the app closes. Small values such as recent searches and profile preferences can use `UserDefaults`, but a growing library snapshot and an outbox need their own persisted files.
+
+Gustavo’s cache makes the offline experience feel immediate. `NSCache` keeps already decoded covers in memory, while `URLCache` avoids downloading the same image again and can reuse cached responses from disk. When the library cannot reach the backend, it falls back from the network to memory and then to the local persisted copy. This means the user can still browse previously saved shorts, folders, and covers even without a connection.
 
 **Alejandro on David's multithreading and Gustavo's caching and connectivity**
 
-_[Why `async let`; why NWPathMonitor runs on a background queue; why SyncManager is an actor; why the playback cache depends on the network.]_
+David uses `async let` when videos and folders can load independently. Starting both requests together is faster than waiting for one before beginning the other, so Library, Search, and Folder Detail can show their content sooner. The app also uses `NWPathMonitor` on a background utility queue because connectivity events should not run on the main thread. Once the network state changes, the result returns to the main thread only to update the UI and request synchronization.
+
+`SyncManager` is an actor because several events can request a sync at nearly the same time: reopening the app, reconnecting to the network, or saving a new offline change. The actor ensures that only one sync touches the outbox at a time, preserving the order of pending actions and preventing duplicate requests. Gustavo’s playback cache also depends on the current network type. A response stored while connected to Wi-Fi should not automatically be reused on cellular data, where Centralia may need data-saver behavior. Separating cache entries by network context keeps playback fast without ignoring mobile-data constraints.
 
 **Gustavo on David's multithreading and Alejandro's local storage**
 
