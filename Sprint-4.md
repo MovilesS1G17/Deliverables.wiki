@@ -177,20 +177,9 @@ release {
 }
 ```
 
-## 3.3 Before and after: profiler evidence
+## 3.3 Before and after: measured evidence
 
-Each pair of screenshots is taken on a real device: on the commit before Sprint 4 (before) and on the final commit (after). Until they are added, the JVM benchmark below is the measured evidence.
-
-| # | Before | After | Result |
-|---|---|---|---|
-| M1 | _(M1 before: screenshot pending)_ | _(M1 after: screenshot pending)_ | `search_filter`: pending · allocations: pending |
-| M3 | _(M3 before: screenshot pending)_ | _(M3 after: screenshot pending)_ | recompositions while scrolling: pending |
-| M7 | _(M7 before: screenshot pending)_ | _(M7 after: screenshot pending)_ | APK size: pending |
-| M4 | _(M4 before: screenshot pending)_ | _(M4 after: screenshot pending)_ | `VideoSearch.filter`: pending |
-| M5 | _(M5 before: screenshot pending)_ | _(M5 after: screenshot pending)_ | `ISO8601DateFormatter` instances: pending → 2 |
-| M6 | _(M6 before: screenshot pending)_ | _(M6 after: screenshot pending)_ | `LibraryView.body` time: pending |
-
-**Supporting benchmark (JVM, indicative only).** `MicroOptimizationBenchmark` gives these medians of 15 rounds. As seen in *Compilation & execution*, ART on the phone compiles differently (interpreter + JIT + profile-guided AOT), so the screenshots above are the real evidence.
+**Benchmark (JVM).** `MicroOptimizationBenchmark` (in the Android tests) compares the old and the new search, medians of 15 rounds. As seen in *Compilation & execution*, ART on the phone compiles differently (interpreter + JIT + profile-guided AOT), so on the phone we check the same change with the profiler steps below.
 
 | Case | Before | After |
 |---|---|---|
@@ -200,8 +189,6 @@ Each pair of screenshots is taken on a real device: on the commit before Sprint 
 | Building the index (once per library change) | — | 868 µs |
 
 A change we measured and dropped: making the shake detector avoid `sqrt` and boxed `Long?` (class item 3) gave no measurable difference (≈9.5 ns per reading before and after), so the original code was kept.
-
-**Lint and overdraw (class items 8–9).** Android Studio Lint (Code ▸ Inspect Code) and *Developer options ▸ Debug GPU overdraw* on the Library and the five new views: _(Lint: screenshot pending)_ _(Overdraw: screenshot pending)_
 
 **How to reproduce:**
 - **Android:**
@@ -226,10 +213,6 @@ A change we measured and dropped: making the shake detector avoid `sqrt` and box
 | Trends | David | Top categories and tags this week or month, platform split, "Updated X ago", Refresh | `feature/trends/` | `Features/Trends/` |
 | Creators | Alejandro | Creators sorted by saves, search, expand one to see its shorts | `feature/creators/` | `Features/Creators/` |
 | Insights | Gustavo | This week vs last week, 8-week chart, platforms, % in folders, top tags, streak, "since your last visit" | `feature/insights/` | `Features/Insights/` |
-
-| Android | iOS |
-|---|---|
-| _(Rediscover Android: screenshot pending)_ _(Watch later Android: screenshot pending)_ _(Trends Android: screenshot pending)_ _(Creators Android: screenshot pending)_ _(Insights Android: screenshot pending)_ | _(Rediscover iOS: screenshot pending)_ _(Watch later iOS: screenshot pending)_ _(Trends iOS: screenshot pending)_ _(Creators iOS: screenshot pending)_ _(Insights iOS: screenshot pending)_ |
 
 ---
 
@@ -278,8 +261,6 @@ Each Sprint 4 BQ narrows one question from our Sprint 1 list (#2 library load ti
 | 13 | Trends shows its data in 383 ms on average. 42.6% of loads come from the cache (memory 4 ms, disk 21 ms vs network 662 ms), saving 655 ms per load. |
 | 14 | 40.2% of saves come from a creator the user already saved, and a user's top 3 creators make up 73.2% of what they save. |
 | 15 | After opening Insights, users file 72.5% of their saves into a folder, vs 61.8% for users who never opened it (+10.7 points). |
-
-_(Dashboard Sprint 4 row: screenshot pending)_
 
 ```mermaid
 flowchart LR
