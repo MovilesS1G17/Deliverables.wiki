@@ -380,19 +380,8 @@ sequenceDiagram
 | Kanban | Board **Centralia Kotlin – Sprint 4** (Todo → In Progress → Review → Done). | [Board](https://github.com/orgs/MovilesS1G17/projects/3) |
 | Commits | Each member's commits are on their own branch and PR. | [Android](https://github.com/MovilesS1G17/Kotlin/commits/main/) · [iOS](https://github.com/MovilesS1G17/Centralia-iOS/commits/main/) · [Backend](https://github.com/MovilesS1G17/Centralia-Backend/commits/main/) |
 
----
 
-# 8. Use of generative AI
 
-This sprint used **Claude (Anthropic, model Claude Opus)** as an assistant for:
-- implementing and reviewing code in the three repositories;
-- the micro-optimization benchmark;
-- drafting this wiki page.
-
-The team is responsible for this content: we review and build the code, test it on real devices and take the profiler screenshots and dashboard data from our own runs.
-
----
-
-# 9. Ethics video
+# 8. Ethics video
 
 _[[Link to the Sprint 4 ethics video (6 minutes)](INSERT-LINK)]_
