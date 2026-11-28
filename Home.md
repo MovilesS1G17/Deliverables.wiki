@@ -7,6 +7,7 @@ Welcome to the Deliverables wiki!
 | **Sprint 1** | _Solution Context and Design_ | 🟥 **[[Sprint 1]]** |
 | **Sprint 2** | _App Implementation_ | 🟥 **[[Sprint 2]]** |
 | **Sprint 3** | _App Implementation and Definition_ | 🟥 **[[Sprint 3]]** |
+| **Sprint 4** | _App Implementation and Definition: micro-optimizations and new views_ | 🟥 **[[Sprint 4]]** |
 
 ## Micro Sprints
 
