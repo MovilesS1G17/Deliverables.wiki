@@ -24,11 +24,11 @@ Both apps talk to the same backend (FastAPI + PostgreSQL). Both apps have all fi
 
 | Member | New feature and view (point 4) | New BQ (point 8) | Type | Main strategy of the feature |
 |---|---|---|---|---|
-| Enrique | **Rediscover**: shorts saved 7+ days ago and not opened in the last 14 | BQ11 | 3 | Multithreading |
-| Alex | **Watch later**: an ordered queue of shorts, with a button on the video screen | BQ12 | 3 | Local storage (relational) |
-| David | **Trends**: categories and tags the community saves most (only what 3+ people saved) | BQ13 | 1 | Caching |
-| Alejandro | **Creators**: saved shorts grouped by creator | BQ14 | 3 | Multithreading + caching |
-| Gustavo | **Insights**: saves per week, platforms, % in folders, top tags, streak | BQ15 | 3 | Local storage (file) |
+| Enrique | **Rediscover**: shorts saved 7+ days ago and not opened in the last 14 | BQ11 (Sprint 1 #13) | 5 | Multithreading |
+| Alex | **Watch later**: an ordered queue of shorts, with a button on the video screen | BQ12 (Sprint 1 #4) | 2 | Local storage (relational) |
+| David | **Trends**: categories and tags the community saves most (only what 3+ people saved) | BQ13 (Sprint 1 #12) | 4 | Caching |
+| Alejandro | **Creators**: saved shorts grouped by creator | BQ14 (Sprint 1 #12) | 4 | Multithreading + caching |
+| Gustavo | **Insights**: saves per week, platforms, % in folders, top tags, streak | BQ15 (Sprint 1 #10) | 3 | Local storage (file) |
 
 All five views open from the **Discover** row on the Library, on both apps, and every one of them works offline (section 5.c).
 
@@ -242,25 +242,27 @@ A change we measured and dropped: making the shake detector avoid `sqrt` and box
 
 ## 5.b Business questions of this sprint
 
-| BQ | Sprint 1 question | Member | Type | Question | Rationale | Data |
-|---|---|---|---|---|---|---|
-| 11 | related to #4 | Enrique | 3 | Does Rediscover bring forgotten saved shorts back, and how old are the shorts it rescues? | Finding saved content again is the core of the value proposition | `rediscover_viewed {shown}`, `rediscover_opened {days_since_save}` |
-| 12 | related to #4 | Alex | 3 | Do users actually watch what they add to Watch later, and how long do they wait? | Shows whether the queue helps or becomes another pile | `watch_later_added`, `watch_later_opened {hours_in_queue}`; window is a dashboard parameter |
-| 13 | related to #2 | David | 1 | How long does Trends take to show its data, and how much does caching save compared with the network? | App performance, and the numeric case for the cache | `trends_loaded {source, duration_ms, stale}` |
-| 14 | related to #12 | Alejandro | 3 | Do users keep saving shorts from the same creators? | Justifies the Creators view and the premium "follow creators" feature | `video_saved.creator` (server), `creators_viewed` |
-| 15 | related to #10 | Gustavo | 3 | Do users who look at Insights file a bigger share of their saves into folders afterwards? | Tells whether showing users their habits makes them organize | `insights_viewed`, `video_saved.folder` |
+All five questions are copied from the list we submitted in Sprint 1 and keep the type they have there. Questions #10, #12 and #13 had not been used before. #4 was used in Sprint 2 for all saved items; in Sprint 4 Alex answers it for the Watch later queue. #12 is split: David answers the categories and platforms part, Alejandro the creators part.
 
-Each Sprint 4 BQ narrows one question from our Sprint 1 list (#2 library load time, #4 reopening saved items, #10 folder use and retrieval, #12 aggregated trends) to the new view that answers it. **Type 1** measures app performance. **Type 3** measures feature usage and is answered for the team on the dashboard. All five are answered on the dashboard (`/analytics`, row "Sprint 4") and by `GET /v1/analytics/business-questions`; the code is in `app/analytics/business.py`.
+| BQ | Sprint 1 # | Member | Type | Question (Sprint 1 list) | Rationale | How we answer it (data) |
+|---|---|---|---|---|---|---|
+| 11 | #13 | Enrique | 5 | How does users' organization behavior influence content retrieval, and which organization features should be prioritized to improve both user engagement and long-term retention? | Tells us which of the new retrieval features to invest in next | Rediscover rescue rate (`rediscover_viewed`, `rediscover_opened {days_since_save}`) compared with the Watch later, Creators and Insights metrics below |
+| 12 | #4 | Alex | 2 | What percentage of saved items are reopened by users within 7 days of saving them? | Shows whether the Watch later queue gets watched or becomes another pile | `watch_later_added`, `watch_later_opened {hours_in_queue}`; the 7-day window is a dashboard parameter |
+| 13 | #12 | David | 4 | Which aggregated content categories and source-platform trends could be valuable to external content providers based on users' saving and retrieval behavior? (categories and platforms) | Trends is that aggregation, shown in the app; it is the data a content partner would pay for | `GET /v1/trends`: top categories and tags per platform over 7 or 30 days, only what 3+ users saved; `trends_loaded {source, duration_ms}` for how it is served |
+| 14 | #12 | Alejandro | 4 | Which aggregated content categories and source-platform trends could be valuable to external content providers based on users' saving and retrieval behavior? (creators) | Concentration on a few creators is valuable to providers and sizes the premium "follow creators" feature | `video_saved.creator` (server), `creators_viewed` |
+| 15 | #10 | Gustavo | 3 | How frequently do users use folders and tags when saving content, and how does their usage affect subsequent content retrieval? | Checks whether showing people their habits (Insights) makes them organize more | `video_saved.folder`, `insights_viewed`; retrieval effect from the Sprint 3 BQ8 (reopen rate of organized vs unorganized shorts) |
+
+All five are computed in `Centralia-Backend/app/analytics/business.py` (dashboard `/analytics`, row "Sprint 4", ids BQ11–15) and served by `GET /v1/analytics/business-questions`.
 
 **Answers** (demo run with simulated data, 40 users over 21 days; the dashboard recomputes them from real usage):
 
-| BQ | Answer |
-|---|---|
-| 11 | 13.8% of the shorts Rediscover suggests are opened again. 12 shorts were rescued in 19 visits, saved 10.5 days earlier on average (median). |
-| 12 | 73.9% of Watch later shorts are watched within 7 days, after 46.7 hours in the queue (median). |
-| 13 | Trends shows its data in 383 ms on average. 42.6% of loads come from the cache (memory 4 ms, disk 21 ms vs network 662 ms), saving 655 ms per load. |
-| 14 | 40.2% of saves come from a creator the user already saved, and a user's top 3 creators make up 73.2% of what they save. |
-| 15 | After opening Insights, users file 72.5% of their saves into a folder, vs 61.8% for users who never opened it (+10.7 points). |
+| BQ | Sprint 1 # | Answer |
+|---|---|---|
+| 11 | #13 | Of the new features, Watch later gets the most use (73.9% of queued shorts watched within 7 days), Insights is linked to more organizing (+10.7 points of saves filed into folders), and Rediscover rescues 13.8% of what it suggests (12 shorts in 19 visits, saved 10.5 days earlier). Priority: Watch later and folder suggestions first. Long-term retention needs more than 21 days of data. |
+| 12 | #4 | 73.9% of the shorts added to Watch later are opened within 7 days, after 46.7 hours in the queue (median). |
+| 13 | #12 | Trends gives the top categories and tags per platform for the last 7 or 30 days, aggregated from 3+ users. It loads in 383 ms on average; 42.6% of loads come from the phone's cache (4 ms memory, 21 ms disk vs 662 ms network). |
+| 14 | #12 | 40.2% of saves come from a creator the user already saved, and a user's top 3 creators make up 73.2% of their saves. |
+| 15 | #10 | Users who opened Insights file 72.5% of their saves into a folder, vs 61.8% for those who never opened it (+10.7 points). |
 
 ```mermaid
 flowchart LR
