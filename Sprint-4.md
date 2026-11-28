@@ -384,4 +384,4 @@ sequenceDiagram
 
 # 8. Ethics video
 
-_[[Link to the Sprint 4 ethics video (6 minutes)](INSERT-LINK)]_
+_[Ethics Video - Sprint 4](https://youtu.be/sREwzZ_kGwA)_
