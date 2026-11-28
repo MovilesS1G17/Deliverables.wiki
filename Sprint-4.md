@@ -364,7 +364,7 @@ sequenceDiagram
 # 6. Real devices and app sharing (points 6–7)
 
 - **Android:** Firebase App Distribution invitation to each of the 7 TAs, named `isis3510-17-android-Sprint4`. The description gives the backend URL, a test user, and a note that a new account can be created (the code may land in spam). Right after, in the Teams general channel: "As group 17, we have sent an apk named of centralia-sprint4.apk. We work in kotlin for Android".
-  - APK / release link: [Firebase App Distribution](INSERT-LINK)
+  - APK / release link: [Firebase App Distribution](https://appdistribution.firebase.dev/i/696caa31493bbd4e)
 - **iOS:** Teams message to the TA: "As group 17, we are ready to have our apps tested by the TAs. We work in swift for iOS".
 - Any of us can run both apps on a real phone during the Viva Voce.
 
