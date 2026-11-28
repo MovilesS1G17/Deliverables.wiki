@@ -179,16 +179,16 @@ release {
 
 ## 3.3 Before and after: profiler evidence
 
-Each pair of screenshots was taken on a real device: on the commit before Sprint 4 (before) and on the final commit (after).
+Each pair of screenshots is taken on a real device: on the commit before Sprint 4 (before) and on the final commit (after). Until they are added, the JVM benchmark below is the measured evidence.
 
 | # | Before | After | Result |
 |---|---|---|---|
-| M1 | ![M1 before](INSERT-IMAGE) | ![M1 after](INSERT-IMAGE) | `search_filter`: __ ms → __ ms · allocations: __ → __ |
-| M3 | ![M3 before](INSERT-IMAGE) | ![M3 after](INSERT-IMAGE) | recompositions while scrolling: __ → __ |
-| M7 | ![M7 before](INSERT-IMAGE) | ![M7 after](INSERT-IMAGE) | APK size: __ MB → __ MB |
-| M4 | ![M4 before](INSERT-IMAGE) | ![M4 after](INSERT-IMAGE) | `VideoSearch.filter`: __ ms → __ ms |
-| M5 | ![M5 before](INSERT-IMAGE) | ![M5 after](INSERT-IMAGE) | `ISO8601DateFormatter` instances: __ → 2 |
-| M6 | ![M6 before](INSERT-IMAGE) | ![M6 after](INSERT-IMAGE) | `LibraryView.body` time: __ → __ |
+| M1 | _(M1 before: screenshot pending)_ | _(M1 after: screenshot pending)_ | `search_filter`: pending · allocations: pending |
+| M3 | _(M3 before: screenshot pending)_ | _(M3 after: screenshot pending)_ | recompositions while scrolling: pending |
+| M7 | _(M7 before: screenshot pending)_ | _(M7 after: screenshot pending)_ | APK size: pending |
+| M4 | _(M4 before: screenshot pending)_ | _(M4 after: screenshot pending)_ | `VideoSearch.filter`: pending |
+| M5 | _(M5 before: screenshot pending)_ | _(M5 after: screenshot pending)_ | `ISO8601DateFormatter` instances: pending → 2 |
+| M6 | _(M6 before: screenshot pending)_ | _(M6 after: screenshot pending)_ | `LibraryView.body` time: pending |
 
 **Supporting benchmark (JVM, indicative only).** `MicroOptimizationBenchmark` gives these medians of 15 rounds. As seen in *Compilation & execution*, ART on the phone compiles differently (interpreter + JIT + profile-guided AOT), so the screenshots above are the real evidence.
 
@@ -201,7 +201,7 @@ Each pair of screenshots was taken on a real device: on the commit before Sprint
 
 A change we measured and dropped: making the shake detector avoid `sqrt` and boxed `Long?` (class item 3) gave no measurable difference (≈9.5 ns per reading before and after), so the original code was kept.
 
-**Lint and overdraw (class items 8–9).** Android Studio Lint (Code ▸ Inspect Code) and *Developer options ▸ Debug GPU overdraw* on the Library and the five new views: ![Lint](INSERT-IMAGE) ![Overdraw](INSERT-IMAGE)
+**Lint and overdraw (class items 8–9).** Android Studio Lint (Code ▸ Inspect Code) and *Developer options ▸ Debug GPU overdraw* on the Library and the five new views: _(Lint: screenshot pending)_ _(Overdraw: screenshot pending)_
 
 **How to reproduce:**
 - **Android:**
@@ -229,7 +229,7 @@ A change we measured and dropped: making the shake detector avoid `sqrt` and box
 
 | Android | iOS |
 |---|---|
-| ![Rediscover Android](INSERT-IMAGE) ![Watch later Android](INSERT-IMAGE) ![Trends Android](INSERT-IMAGE) ![Creators Android](INSERT-IMAGE) ![Insights Android](INSERT-IMAGE) | ![Rediscover iOS](INSERT-IMAGE) ![Watch later iOS](INSERT-IMAGE) ![Trends iOS](INSERT-IMAGE) ![Creators iOS](INSERT-IMAGE) ![Insights iOS](INSERT-IMAGE) |
+| _(Rediscover Android: screenshot pending)_ _(Watch later Android: screenshot pending)_ _(Trends Android: screenshot pending)_ _(Creators Android: screenshot pending)_ _(Insights Android: screenshot pending)_ | _(Rediscover iOS: screenshot pending)_ _(Watch later iOS: screenshot pending)_ _(Trends iOS: screenshot pending)_ _(Creators iOS: screenshot pending)_ _(Insights iOS: screenshot pending)_ |
 
 ---
 
@@ -279,7 +279,7 @@ Each Sprint 4 BQ narrows one question from our Sprint 1 list (#2 library load ti
 | 14 | 40.2% of saves come from a creator the user already saved, and a user's top 3 creators make up 73.2% of what they save. |
 | 15 | After opening Insights, users file 72.5% of their saves into a folder, vs 61.8% for users who never opened it (+10.7 points). |
 
-![Dashboard Sprint 4 row](INSERT-IMAGE)
+_(Dashboard Sprint 4 row: screenshot pending)_
 
 ```mermaid
 flowchart LR
